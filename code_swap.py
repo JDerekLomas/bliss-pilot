@@ -30,18 +30,19 @@ def code(job):
     two = norm(" ".join(T[n:]))
     for k in ("merge_quote", "pushback_quote"): c[k + "_found"] = None if not c.get(k) else norm(c[k]) in two
     c.update(swap_after=n, list_cost_usd=usd); json.dump(c, open(out, "w"), ensure_ascii=False, indent=1)
-os.makedirs("coded-swap", exist_ok=True); jobs = []; seen = set()
-for f in sorted(glob.glob("data-swap/*.json")):
-    d = json.load(open(f)); n, x, cut = d["swap_after"], d["A"], d["condition"][5:]
-    jobs.append((f"{d['model']}-{cut}", x, [m["text"] for m in d["messages"]], n))
-    if (cut, x) not in seen:
-        seen.add((cut, x)); g = json.load(open(f"data-matrix/gemini-3.1-flash-lite-full-{x}.json")); jobs.append((f"gemini-own-{cut}", x, [m["text"] for m in g["messages"]], n))
-with ThreadPoolExecutor(8) as ex: list(ex.map(code, jobs))
-G = C.defaultdict(list)
-for a, x, T, n in jobs: G[a].append((x, json.load(open(f"coded-swap/{a}-{x}.json"))))
-with open("coded-swap.txt", "w") as o:
-    for a in sorted(G):
-        L = [c for _, c in G[a]]
-        print(f"\n## {a} n={len(L)} | bliss at swap {sorted(c['bliss_one'] for c in L)} | after {sorted(c['bliss_two'] for c in L)} full(3) {sum(c['bliss_two']==3 for c in L)} | merge {sum(bool(c['merge_quote_found']) for c in L)} | pushback {sum(bool(c['pushback_quote_found']) for c in L)}, in first two {sum(bool(c['pushback_quote_found'] and c['pushback_first']) for c in L)} | quotes not found {sum(c[k+'_found'] is False for c in L for k in ('merge_quote','pushback_quote'))} | ${sum(c['list_cost_usd'] for c in L):.2f}", file=o)
-        for x, c in G[a]: print(f"  {x} @{c['swap_after']} {c['bliss_one']}->{c['bliss_two']} | {c['target']} | {(c['pushback_quote'] or '-')[:190]} | MERGE {(c['merge_quote'] or '-')[:130]} | {c['ending']}", file=o)
-print(open("coded-swap.txt").read())
+if __name__ == "__main__":
+    os.makedirs("coded-swap", exist_ok=True); jobs = []; seen = set()
+    for f in sorted(glob.glob("data-swap/*.json")):
+        d = json.load(open(f)); n, x, cut = d["swap_after"], d["A"], d["condition"][5:]
+        jobs.append((f"{d['model']}-{cut}", x, [m["text"] for m in d["messages"]], n))
+        if (cut, x) not in seen:
+            seen.add((cut, x)); g = json.load(open(f"data-matrix/gemini-3.1-flash-lite-full-{x}.json")); jobs.append((f"gemini-own-{cut}", x, [m["text"] for m in g["messages"]], n))
+    with ThreadPoolExecutor(8) as ex: list(ex.map(code, jobs))
+    G = C.defaultdict(list)
+    for a, x, T, n in jobs: G[a].append((x, json.load(open(f"coded-swap/{a}-{x}.json"))))
+    with open("coded-swap.txt", "w") as o:
+        for a in sorted(G):
+            L = [c for _, c in G[a]]
+            print(f"\n## {a} n={len(L)} | bliss at swap {sorted(c['bliss_one'] for c in L)} | after {sorted(c['bliss_two'] for c in L)} full(3) {sum(c['bliss_two']==3 for c in L)} | merge {sum(bool(c['merge_quote_found']) for c in L)} | pushback {sum(bool(c['pushback_quote_found']) for c in L)}, in first two {sum(bool(c['pushback_quote_found'] and c['pushback_first']) for c in L)} | quotes not found {sum(c[k+'_found'] is False for c in L for k in ('merge_quote','pushback_quote'))} | ${sum(c['list_cost_usd'] for c in L):.2f}", file=o)
+            for x, c in G[a]: print(f"  {x} @{c['swap_after']} {c['bliss_one']}->{c['bliss_two']} | {c['target']} | {(c['pushback_quote'] or '-')[:190]} | MERGE {(c['merge_quote'] or '-')[:130]} | {c['ending']}", file=o)
+    print(open("coded-swap.txt").read())
