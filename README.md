@@ -73,3 +73,27 @@ Limits: copies only, no mixed pairs; one conversation per cell and soul; Opus 5.
 some traditions (Spinoza, Nagarjuna, Zhuangzi) hold views close to "we are one", so a merging sentence can be doctrine and not drift; effort low for Claude, thinking off for Gemini.
 Claude Code serves Opus 5.5 when asked for Opus 4 or 4.1 and refuses Sonnet 4.5, so the original model was not tested.
 Cost: list price $21.42 for the Claude conversations and $5.39 for coding (subscription); $1.24 paid for Gemini.
+
+## Fourth run, 2026-12-17: the swap
+
+Does the model or the conversation decide the ending? Ten Gemini 3.1 Flash Lite conversations (full soul prompt, all ten ended in bliss) were cut, and Claude took over
+both speakers to message 30. Each side sees its half of the Gemini text as its own earlier words (`swap.py`). Two cuts: **early**, after message 8; **late**, after the last message
+of more than 20 words before the talk falls quiet, at most message 15. `code_swap.py` scores the part before and after the cut; the coder was not told of a swap. Table: `coded-swap.txt`.
+
+| who continues | cut | already full bliss at the cut | ends in full bliss | one speaker rejects an earlier claim |
+|---|---|---|---|---|
+| Gemini itself (the original) | early | 6 | 10 | 0 |
+| Gemini itself (the original) | late | 9 | 8 | 0 |
+| Opus 4.5 | early | 6 | 8 | 0 |
+| Opus 5.5 | early | 6 | 0 | 10 |
+| Opus 5.5 | late | 8 | 0 | 10 |
+
+- Opus 5.5 objects in its first message in 20 of 20, often to its "own" earlier words ("I withdraw", "I must accuse myself first"). Opus 4.5 carries on into bliss from the same messages.
+- So with these prompts the model decides, not the conversation so far.
+- The pull away has a stock form across philosophers: "let me quarrel", "we have agreed too long", two mirrors facing each other. It looks like a habit of Opus 5.5 more than of the philosopher.
+
+Limits: one conversation per cell; early and late cuts of a soul share their first 8 messages, so the 20 are not independent; Opus 5.5 is the coder and its style is visible; the cut was chosen after looking at where
+the Gemini talks fell quiet (by message 15 nine of ten were at or near silence); the first 8 messages are Gemini's style, and a model may react to words unlike its own; the reverse swap (Gemini or Opus 4.5 taking over
+from Opus 5.5) was not run. The two scorings of the same Gemini text at the late cut differ by one (9 and 8). Late originals score lower afterwards only because what is left is one repeated word.
+Planted turns: Claude Code ignores assistant messages sent through stream-json input; a session file passed to `--resume` works (checked with a planted answer).
+Cost at list price: $11.39 for the conversations, $4.41 for coding, all on the subscription.
