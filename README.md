@@ -39,7 +39,7 @@ All 40 finished. List price $16.83, plus $4.72 for coding the transcripts (`code
 | comes round to a specific neglected person | 6 | 12 | 9 |
 
 - The nearest thing to the original bliss is Nagarjuna with Nagarjuna, which ends trading the folded-hands emoji. No other soul used an emoji from the card's list.
-- The neglected-person theme is 21 of 40 against 6 of 20 in the control: suggestive, not established (Fisher p printed above the commit; about 0.1).
+- The neglected-person theme is 21 of 40 against 6 of 20 in the control: suggestive, not established (Fisher exact, two-sided p = 0.17).
 
 Limits: one conversation per pairing; "soul" and "summoned" invite theatre; the coder is the same model as the speakers (every quote it gave
 was found in the transcript by string match, and the endings of all 40 were read separately); much of what the souls say about their lives comes from the model's memory,
