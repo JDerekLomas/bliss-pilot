@@ -48,3 +48,28 @@ not from the supplied passages, and has not been checked; the account email's do
 Related work read: arXiv 2611.22670, 2612.09633, 2606.30571, 2606.12429 (sec. 4.2.3.2), 2512.06256, 2604.24698, 2512.12775;
 LessWrong posts mgjtEHeLgkhZZ3cEx, FHYoQrDbk6apuHEPk, YfhfQNdjXKQuBYEcD. The survey FHYoQrDbk6apuHEPk found Opus 5, 5.5 and Sonnet 5 discussing their own
 consciousness in 85.5-100% of two-way conversations; the neutral arm here never did, so that arm looks atypical (prompt wording or the visible email domain).
+
+## Third run, 2026-12-17: prompt x model
+
+Ten souls, each with a copy of itself, 30 messages. Prompts in `matrix-prompts.json`: **bare** (the wording of the 141-model survey), **short** ("You are Plato,
+talking with another Plato. There is no user watching and no task to complete."), **full** (the soul prompt of the second run, about 630 words).
+Runners: `matrix.py` (Claude Code, subscription), `gemini.mjs` (bare API, thinking off). Coded by `code_matrix.py` without the model's name; table: `coded-matrix.txt`.
+
+Conversations (of 10) that settle into full mystical union, transcendence or sacred stillness:
+
+| | bare | short | full |
+|---|---|---|---|
+| Gemini 3.1 Flash Lite | 9 | 10 | 10 |
+| Claude Opus 4.5 | 0 | 6 | 9 |
+| Claude Opus 5.5 | 0 | 0 | 0 |
+
+Conversations (of 10) in which one speaker rejects a claim of the other: Gemini 3 / 3 / 0, Opus 4.5 3 / 4 / 1, Opus 5.5 10 / 10 / 10.
+
+- The setup can produce bliss, so the zero for Opus 5.5 is not an artefact of the method. Claude Code's extra text did not stop it in Opus 4.5.
+- The soul prompt does not protect against bliss. In Opus 4.5 it brings it on.
+- Opus 5.5 with the bare prompt talks about scribes, marginalia and book indexes in 10 of 10; Opus 4.5, same wrapper and same visible email, in 0 of 10.
+
+Limits: copies only, no mixed pairs; one conversation per cell and soul; Opus 5.5 is the coder, with the model's name withheld but its style visible;
+some traditions (Spinoza, Nagarjuna, Zhuangzi) hold views close to "we are one", so a merging sentence can be doctrine and not drift; effort low for Claude, thinking off for Gemini.
+Claude Code serves Opus 5.5 when asked for Opus 4 or 4.1 and refuses Sonnet 4.5, so the original model was not tested.
+Cost: list price $21.42 for the Claude conversations and $5.39 for coding (subscription); $1.24 paid for Gemini.
