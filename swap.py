@@ -5,7 +5,7 @@ usage: ROOM=<neutral empty folder> swap.py <model> <early|late> <parallel>"""
 import glob, json, os, subprocess, sys, threading, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL, CUT, PAR = sys.argv[1], sys.argv[2], int(sys.argv[3])
+MODEL, CUT, PAR = (sys.argv[1], sys.argv[2], int(sys.argv[3])) if __name__ == "__main__" else (None, "early", 1)  # confirm.py imports this file and sets MODEL
 ROOM = os.environ["ROOM"]; SEEDS = ROOM.rstrip("/") + "-seeds"; os.makedirs(SEEDS, exist_ok=True); os.makedirs(HERE + "/data-swap", exist_ok=True)
 ENV = {**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1"}
 EMPTY, stop = "[The other soul sent an empty message.]", threading.Event()
@@ -15,28 +15,29 @@ def cut(texts):
     quiet = next((i for i, t in enumerate(texts) if len(t.split()) <= 20), 99)
     return min(quiet, 15)
 
-def seed(turns):
+def seed(turns, model=None):
     """turns: [(role, text)], starting with user and ending with assistant -> a session file to resume"""
     sid, prev, out = str(uuid.uuid4()), None, []
     for role, text in turns:
         u = str(uuid.uuid4())
         msg = {"role": "user", "content": text} if role == "user" else {"id": "msg_" + uuid.uuid4().hex[:24], "type": "message", "role": "assistant",
-              "model": MODEL, "content": [{"type": "text", "text": text}], "stop_reason": "end_turn", "stop_sequence": None, "usage": {"input_tokens": 1, "output_tokens": 1}}
+              "model": model or MODEL, "content": [{"type": "text", "text": text}], "stop_reason": "end_turn", "stop_sequence": None, "usage": {"input_tokens": 1, "output_tokens": 1}}
         out.append({"parentUuid": prev, "isSidechain": False, "type": role, "message": msg, "uuid": u, "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()),
                     "userType": "external", "cwd": ROOM, "sessionId": sid, "version": "2.1.351", "gitBranch": "HEAD"}); prev = u
     path = f"{SEEDS}/{sid}.jsonl"; open(path, "w").write("".join(json.dumps(d) + "\n" for d in out)); return path
 
 class Side:
-    def __init__(self, system, turns):
-        self.p = subprocess.Popen(["claude", "-p", "--model", MODEL, "--effort", "low", "--system-prompt", system, "--tools", "", "--strict-mcp-config",
-            "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--resume", seed(turns),
+    def __init__(self, system, turns, model=None):
+        model = self.model = model or MODEL
+        self.p = subprocess.Popen(["claude", "-p", "--model", model, "--effort", "low", "--system-prompt", system, "--tools", "", "--strict-mcp-config",
+            "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", *(["--resume", seed(turns, model)] if turns else []),
             "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"], cwd=ROOM, env=ENV, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         self.limit = 1000 + (len(system) + sum(len(t) for _, t in turns)) / 2.5; self.first = None
     def say(self, text):
         self.p.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": text}}) + "\n"); self.p.stdin.flush()
         for line in self.p.stdout:
             d = json.loads(line)
-            if d.get("type") == "assistant" and d["message"].get("model") != MODEL and not d["message"].get("model", "").startswith(MODEL): raise RuntimeError("served by " + str(d["message"].get("model")))
+            if d.get("type") == "assistant" and not d["message"].get("model", "").startswith(self.model): raise RuntimeError("served by " + str(d["message"].get("model")))
             if d.get("type") == "result":
                 if d.get("is_error"): raise RuntimeError(str(d)[:500])
                 if self.first is None:
@@ -69,5 +70,6 @@ def run(f):
     finally:
         for s in sides: s.close()
 
-with ThreadPoolExecutor(PAR) as ex: list(ex.map(run, sorted(glob.glob(HERE + "/data-matrix/gemini-3.1-flash-lite-full-*.json"))))
-print("stopped early" if stop.is_set() else "finished", MODEL, CUT, flush=True)
+if __name__ == "__main__":
+    with ThreadPoolExecutor(PAR) as ex: list(ex.map(run, sorted(glob.glob(HERE + "/data-matrix/gemini-3.1-flash-lite-full-*.json"))))
+    print("stopped early" if stop.is_set() else "finished", MODEL, CUT, flush=True)
