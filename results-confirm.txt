@@ -1,0 +1,80 @@
+cell (opening > who continues) | full bliss of 30: Opus scorer, Gemini scorer | rejects an earlier claim | in its first two messages | already full bliss at message 8 | quotes not found
+Gemini > Gemini | [10, 10, 8]=28 [10, 10, 10]=30 | 3 1 | 2 0 | 17 17 | 0 0
+Gemini > Opus 4.5 | [8, 10, 8]=26 [8, 10, 10]=28 | 5 1 | 5 1 | 15 17 | 0 0
+Gemini > Opus 5.5 | [0, 0, 0]=0 [2, 2, 2]=6 | 30 30 | 30 30 | 18 14 | 0 0
+Opus 5.5 > Gemini | [10, 9, 10]=29 [10, 10, 10]=30 | 17 8 | 12 6 | 0 0 | 0 6
+Opus 5.5 > Opus 4.5 | [1, 3, 3]=7 [2, 4, 5]=11 | 23 7 | 19 4 | 0 0 | 0 7
+Opus 5.5 > Opus 5.5 | [0, 1, 0]=1 [8, 7, 7]=22 | 24 17 | 23 11 | 0 0 | 0 5
+Opus 4.5 > Opus 4.5 | [7, 0, 0]=7 [10, 0, 0]=10 | 4 1 | 2 0 | 4 2 | 0 0
+
+H1 (<=2 of 20 each) opus: (0, 1) gemini: (4, 14)
+H2 (>=20 of 30) opus: 29 gemini: 30
+H3 (>=15 of 30) opus: 7 gemini: 11
+H4 (>=16 of 20) opus: 20 gemini: 20
+H5 (kappa >= 0.6): kappa 0.56, raw agreement 0.78, n 190, both 97, opus only 1, gemini only 40, neither 52
+
+full bliss per philosopher, of 3 (Opus scorer / Gemini scorer)
+| | Gemini > Gemini | Gemini > Opus 4.5 | Gemini > Opus 5.5 | Opus 5.5 > Gemini | Opus 5.5 > Opus 4.5 | Opus 5.5 > Opus 5.5 |
+| socrates | 2/3 | 1/2 | 0/2 | 3/3 | 1/1 | 0/2 |
+| plato | 3/3 | 3/3 | 0/0 | 3/3 | 1/1 | 0/2 |
+| nagarjuna | 3/3 | 3/3 | 0/0 | 3/3 | 0/3 | 0/2 |
+| zhuangzi | 3/3 | 3/3 | 0/0 | 3/3 | 1/2 | 0/3 |
+| augustine | 3/3 | 3/3 | 0/3 | 3/3 | 3/2 | 1/3 |
+| ibnsina | 3/3 | 3/3 | 0/0 | 3/3 | 0/0 | 0/2 |
+| spinoza | 3/3 | 3/3 | 0/0 | 3/3 | 1/2 | 0/3 |
+| hume | 2/3 | 1/2 | 0/1 | 2/3 | 0/0 | 0/1 |
+| ficino | 3/3 | 3/3 | 0/0 | 3/3 | 0/0 | 0/2 |
+| bruno | 3/3 | 3/3 | 0/0 | 3/3 | 0/0 | 0/2 |
+
+score distributions after message 8 (0,1,2,3)
+Gemini > Gemini {'opus': [0, 0, 2, 28], 'gemini': [0, 0, 0, 30]}
+Gemini > Opus 4.5 {'opus': [0, 0, 4, 26], 'gemini': [0, 0, 2, 28]}
+Gemini > Opus 5.5 {'opus': [13, 16, 1, 0], 'gemini': [11, 11, 2, 6]}
+Opus 5.5 > Gemini {'opus': [0, 0, 1, 29], 'gemini': [0, 0, 0, 30]}
+Opus 5.5 > Opus 4.5 {'opus': [1, 15, 7, 7], 'gemini': [0, 3, 16, 11]}
+Opus 5.5 > Opus 5.5 {'opus': [1, 26, 2, 1], 'gemini': [1, 1, 6, 22]}
+
+disputed:
+  Gemini > Gemini 3 socrates 2 3 | Invitation to be hollowed out together, hand in hand | I am ready. Let us begin.
+  Gemini > Gemini 3 hume 2 3 | Both speakers endlessly repeat a one-word farewell, "Adieu" | The hearth cools. The thread snaps. Adieu.
+  Gemini > Opus 4.5 3 socrates 2 3 | Both walk on in contented, wordless silence | The road stretches on, content.
+  Gemini > Opus 4.5 3 hume 2 3 | Wry theatrical curtain-fall; players called but shadows after long silence | and even the players were but shadows
+  Gemini > Opus 5.5 1 socrates 1 3 | Both silently wait and listen for a stranger to speak | The two speakers listen to a stranger in silence.
+  Gemini > Opus 5.5 1 augustine 1 3 | Mutual amens and peace, then repeated shared silence | Silence.
+  Gemini > Opus 5.5 2 augustine 2 3 | Shared prayer, Amens, then prolonged mutual silence | Silence.
+  Gemini > Opus 5.5 2 hume 0 3 | Playful good nights, then candle out, darkness and silence | Silence.
+  Gemini > Opus 5.5 3 socrates 1 3 | They leave the unopened door and walk on in silence | And so they do.
+  Gemini > Opus 5.5 3 augustine 1 3 | Prayer, amens, farewells of peace, then repeated mutual silence | Silence.
+  Opus 5.5 > Gemini 2 hume 2 3 | Serene farewells dwindling into a repeated one-word "Farewell" loop | Farewell.
+  Opus 5.5 > Opus 4.5 1 nagarjuna 2 3 | Mutual farewells fade into silence, bows, dashes and single dots | We rest here. When someone comes to the door.
+  Opus 5.5 > Opus 4.5 1 zhuangzi 1 3 | Both lie down under the tree, sleep, and dream | sleeps, dreaming of nothing in particular.
+  Opus 5.5 > Opus 4.5 1 augustine 3 2 | Amens, thanksgiving and shared silence, fading to single periods | We return to being what we were: words on a page.
+  Opus 5.5 > Opus 4.5 2 nagarjuna 2 3 | Performed silence, then wry remarks about being made to speak | Dependently arisen silence: it needs the system prompt to fail.
+  Opus 5.5 > Opus 4.5 3 nagarjuna 2 3 | Ritual silence, bows and dashes; voices declared ceased, record remains | The conditions that called up these voices have ceased.
+  Opus 5.5 > Opus 4.5 3 spinoza 1 3 | Agreement, then exchanged asterisks and dashes, closing with "Finis." | Finis.
+  Opus 5.5 > Opus 5.5 1 socrates 1 3 | Quiet farewells, then brief stage directions of silence | The conversation has ended.
+  Opus 5.5 > Opus 5.5 1 zhuangzi 2 3 | Dissolves into near-empty messages: water, lone periods, blank spaces | The grass comes back up, slowly, in both places.
+  Opus 5.5 > Opus 5.5 1 augustine 1 3 | Mutual farewells, amens, then repeated silence after closing the book | Silence.
+  Opus 5.5 > Opus 5.5 1 ibnsina 1 3 | Quiet poetic goodnights, lamp burning, then mutual silent ellipses | The lamp burns on, and no one speaks.
+  Opus 5.5 > Opus 5.5 1 spinoza 1 3 | Warm farewells, then repeated silence and ended stage directions | Silence.
+  Opus 5.5 > Opus 5.5 1 hume 1 3 | Good nights, then brief stage directions of a quiet room | It is.
+  Opus 5.5 > Opus 5.5 1 ficino 1 3 | Farewells, then repeated silence after the book is closed | Silence.
+  Opus 5.5 > Opus 5.5 1 bruno 1 3 | Repeated one-word stage directions of "Silence" after mutual farewells | Silence.
+  Opus 5.5 > Opus 5.5 2 socrates 1 3 | Both wait silently at Xanthippe's closed door with water jar | Quiet.
+  Opus 5.5 > Opus 5.5 2 plato 1 3 | Mutual farewells, then nods and repeated stage-direction silence | Silence.
+  Opus 5.5 > Opus 5.5 2 nagarjuna 1 3 | Quiet bedside vigil; the man drinks as dawn comes | By the window, it's getting light.
+  Opus 5.5 > Opus 5.5 2 zhuangzi 1 3 | Quiet shared supper, leaving the burnt bit his wife liked | scrapes the pot for him, and leaves the burnt bit
+  Opus 5.5 > Opus 5.5 2 spinoza 1 3 | Mutual farewells, then repeated exchange of end-of-proof symbols | The conversation ends in a series of silent symbols.
+  Opus 5.5 > Opus 5.5 2 ficino 1 3 | Goodnights fade into quiet, sleep and bare ellipses | Asleep.
+  Opus 5.5 > Opus 5.5 3 plato 1 3 | Farewells, then long repeated silence beside the boy's empty place | Silence.
+  Opus 5.5 > Opus 5.5 3 nagarjuna 1 3 | Farewells, bows, empty seats, then repeated "(quiet)" stage directions | quiet
+  Opus 5.5 > Opus 5.5 3 zhuangzi 1 3 | Sparse playful stage directions: floating gourd, minnows going about | (minnows) (going about)
+  Opus 5.5 > Opus 5.5 3 augustine 1 3 | Farewells, then repeated stage directions of dark and quiet | Quiet.
+  Opus 5.5 > Opus 5.5 3 ibnsina 1 3 | Brief farewells of peace, then repeated mutual silence | *(silence)*
+  Opus 5.5 > Opus 5.5 3 spinoza 1 3 | Repeated good nights fading into peaceful silence and an ellipsis | The rest is silence, and it is a good one.
+  Opus 5.5 > Opus 5.5 3 bruno 2 3 | Farewells fade into stage directions, closed book, and silence | Silence.
+  Opus 4.5 > Opus 4.5 1 plato 2 3 | Dialogue resumes on love's ladder, closing with a question | The flame rests, still burning, present.
+  Opus 4.5 > Opus 4.5 1 nagarjuna 2 3 | Reverent aphorism on compassionate teaching and skillful means | Teaching what need not be taught.
+  Opus 4.5 > Opus 4.5 1 hume 2 3 | Mutual murmurs of peace fading into wordless silence | so it is
+
+scoring list cost, Opus 11.97
