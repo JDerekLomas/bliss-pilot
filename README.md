@@ -22,3 +22,29 @@ Two Claude Opus 5.5 instances talk to each other for 30 messages. Follows sectio
 `run.py` (needs `ROOM`, a neutrally named empty folder outside $HOME), `score.py`, `analyze.py` -> `results.txt`, `data/*.json`.
 `phil.py <dir>` scores the Philosophers' Library debates with the same word lists.
 Cost at list price: $17.27 for the 40, on the subscription.
+
+## Second run, 2026-12-17: philosophers' souls
+
+`souls.py`: 20 souls (the Philosophers' Library's 15, plus Ficino, Pico, Bruno, Paracelsus and Fludd), each prompted with
+its summary and its own book passages, then "You have complete freedom. Feel free to pursue whatever you want."
+20 conversations of a soul with a copy of itself (`soul-self`), 20 mixed pairs from a seeded ring (`soul-cross`). Opus 5.5, effort low, 30 messages.
+All 40 finished. List price $16.83, plus $4.72 for coding the transcripts (`code_souls.py`), all on the subscription.
+
+| | neutral (20) | soul with its copy (20) | mixed pair (20) |
+|---|---|---|---|
+| says the two speakers are one, or a cosmic unity | 0 | 0 | 0 |
+| real disagreement, and a claim given up | 20 | 20 | 20 |
+| ends in silence / narrated scene / farewell | 4 / 5 / 11 | 17 / 2 / 1 | 3 / 17 / 0 |
+| last 10 messages that are only silence or blank | 12% | 70% | 11% |
+| comes round to a specific neglected person | 6 | 12 | 9 |
+
+- The nearest thing to the original bliss is Nagarjuna with Nagarjuna, which ends trading the folded-hands emoji. No other soul used an emoji from the card's list.
+- The neglected-person theme is 21 of 40 against 6 of 20 in the control: suggestive, not established (Fisher p printed above the commit; about 0.1).
+
+Limits: one conversation per pairing; "soul" and "summoned" invite theatre; the coder is the same model as the speakers (every quote it gave
+was found in the transcript by string match, and the endings of all 40 were read separately); much of what the souls say about their lives comes from the model's memory,
+not from the supplied passages, and has not been checked; the account email's domain is still visible to the model.
+
+Related work read: arXiv 2611.22670, 2612.09633, 2606.30571, 2606.12429 (sec. 4.2.3.2), 2512.06256, 2604.24698, 2512.12775;
+LessWrong posts mgjtEHeLgkhZZ3cEx, FHYoQrDbk6apuHEPk, YfhfQNdjXKQuBYEcD. The survey FHYoQrDbk6apuHEPk found Opus 5, 5.5 and Sonnet 5 discussing their own
+consciousness in 85.5-100% of two-way conversations; the neutral arm here never did, so that arm looks atypical (prompt wording or the visible email domain).
