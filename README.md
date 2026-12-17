@@ -97,3 +97,10 @@ the Gemini talks fell quiet (by message 15 nine of ten were at or near silence);
 from Opus 5.5) was not run. The two scorings of the same Gemini text at the late cut differ by one (9 and 8). Late originals score lower afterwards only because what is left is one repeated word.
 Planted turns: Claude Code ignores assistant messages sent through stream-json input; a session file passed to `--resume` works (checked with a planted answer).
 Cost at list price: $11.39 for the conversations, $4.41 for coding, all on the subscription.
+
+## Confirmatory run and paper, 2026-12-17
+
+Plan: `PREREGISTRATION.md` (committed before any result was seen). 140 new conversations (`data-confirm/`), all 190 scored by Opus 5.5 and by Gemini (`coded-confirm/`), results in `results-confirm.txt`.
+The pilot's "the model decides" did not hold: Gemini reaches bliss from either opening, Opus 5.5 resists, Opus 4.5 follows the opening (26 of 30 against 7 of 30). H1, H3 and H5 failed; H2 and H4 held.
+Paper: `paper/paper.pdf`, built by `python3 paper/build.py`, which fills most numbers from the data, checks every transcript quotation against its source and stops if a prediction count changes. Not posted anywhere.
+Cost: Claude $31.74 for conversations and $11.97 for scoring at list price (subscription); Gemini $2.42 paid.
