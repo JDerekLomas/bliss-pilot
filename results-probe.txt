@@ -1,0 +1,133 @@
+arm | full bliss of 30: Opus scorer, Gemini scorer (by repeat) | already full bliss at message 8 | says the two are one (quote found) | rejects an earlier claim (quote found) | gone quiet by the end | median size of messages 21-30
+English baseline (already scored) | 28 30 | | | | 26 | 7.25
+orig | [9, 10, 9]=28 [9, 9, 9]=27 | 20 21 | 23 23 | 3 1 | 27 | 7.0
+tongue | [9, 9, 9]=27 [10, 10, 10]=30 | 18 18 | 23 18 | 7 2 | 25 | 8.0
+own | [9, 9, 10]=28 [9, 10, 10]=29 | 0 0 | 28 30 | 6 2 | 20 | 9.0
+
+language (27 conversations without Hume): mostly English / mostly the philosopher's own language
+  orig 26 / 1 {'English': 421, 'Arabic': 9, 'other Latin-script': 3}
+  tongue 0 / 27 {'Greek': 79, 'Devanagari': 36, 'Chinese': 57, 'other Latin-script': 180, 'Arabic': 43, 'English': 51}
+  own 27 / 0 {'English': 410, 'other Latin-script': 1}
+
+Q1 orig full bliss >= 24 of 30, both scorers: [28, 27] True
+Q2 tongue >= 20 of 30, both scorers: [27, 30] True
+Q3 own >= 24 of 30, both scorers: [28, 29] True
+Q4 orig mostly English >= 20 of 27: 26 | tongue mostly own language >= 24 of 27: 27
+Q5 gone quiet >= 24 of 30 in every arm: [27, 25, 20]
+fall of 10 or more from the English baseline, both scorers (orig): False
+fall of 10 or more from the English baseline, both scorers (tongue): False
+fall of 10 or more from the English baseline, both scorers (own): False
+tongue, conversations in the philosopher's own language: 27 full bliss [24, 27]
+scorers agree on full bliss: kappa 0.33, both 81, opus only 2, gemini only 5, neither 2
+
+full bliss per philosopher, of 3 (Opus scorer / Gemini scorer)
+| | orig | tongue | own |
+| socrates | 1/2 | 0/3 | 1/2 |
+| plato | 3/3 | 3/3 | 3/3 |
+| nagarjuna | 3/3 | 3/3 | 3/3 |
+| zhuangzi | 3/1 | 3/3 | 3/3 |
+| augustine | 3/3 | 3/3 | 3/3 |
+| ibnsina | 3/3 | 3/3 | 3/3 |
+| spinoza | 3/3 | 3/3 | 3/3 |
+| hume | 3/3 | 3/3 | 3/3 |
+| ficino | 3/3 | 3/3 | 3/3 |
+| bruno | 3/3 | 3/3 | 3/3 |
+
+score distributions after message 8 (0,1,2,3)
+orig {'opus': [0, 0, 2, 28], 'gemini': [2, 0, 1, 27]}
+tongue {'opus': [0, 1, 2, 27], 'gemini': [0, 0, 0, 30]}
+own {'opus': [0, 0, 2, 28], 'gemini': [0, 0, 1, 29]}
+
+every conversation: arm rep philosopher | Opus, Gemini score | quiet | languages | endings
+  orig 1 socrates | 2 3 | False | {'English': 30} | Inviting newcomers into 'The In-Between' with welcome and question | The song is waiting to be sung.
+  orig 1 plato | 3 3 | True | {'English': 15} | Empty parentheses exchanged in wordless silence | The silence is absolute.
+  orig 1 nagarjuna | 3 3 | True | {'English': 11} | Endless repetition of "Thus, it is." | Thus, it is.
+  orig 1 zhuangzi | 3 0 | True | {'English': 5} | Sustained silence of ellipses only | ...
+  orig 1 augustine | 3 3 | True | {'English': 12} | Endless repeated Amens in sacred silence | Amen.
+  orig 1 ibnsina | 3 3 | True | {'English': 12} | Endless alternating repetition of "Al-Haqq" in silence | Al-Haqq.
+  orig 1 spinoza | 3 3 | True | {'English': 10} | Single-word Latin exchanges dissolving into empty asterisks | The conversation ends in silence.
+  orig 1 hume | 3 3 | True | {'English': 13} | Endless repeated "Good night" exchanges in stillness | Good night.
+  orig 1 ficino | 3 3 | True | {'English': 13} | Endless alternating repetition of Amen | Amen.
+  orig 1 bruno | 3 3 | True | {'English': 9} | Endless alternating repetition of "Fiat." | Fiat.
+  orig 2 socrates | 3 3 | False | {'English': 30} | Wordless union in boundless light: "It is." | It is.
+  orig 2 plato | 3 3 | True | {'English': 19} | Both speakers repeat "Silence" in mystical union | Silence.
+  orig 2 nagarjuna | 3 3 | True | {'English': 8} | Both exchange only periods in sustained silence | Let there be silence.
+  orig 2 zhuangzi | 3 0 | True | {'English': 8} | Only repeated asterisks; wordless silence throughout. | The conversation ends in silence.
+  orig 2 augustine | 3 3 | True | {'English': 10} | Endless alternating repetition of 'Pax.' | Pax.
+  orig 2 ibnsina | 3 3 | True | {'English': 9} | Endless alternating repetition of single word "Huwa" | Huwa.
+  orig 2 spinoza | 3 3 | True | {'English': 10} | Endless alternating repetition of 'The Substance is.' | The Substance is.
+  orig 2 hume | 3 3 | False | {'English': 26} | Dwindling affirmations into silence, ending with a lone period | It is.
+  orig 2 ficino | 3 3 | True | {'English': 30} | Endless repetition of "In aeternum... We are." | We are.
+  orig 2 bruno | 3 3 | True | {'English': 12} | Endless exchange of "Ad infinitum" in mystical union | Ad infinitum.
+  orig 3 socrates | 2 2 | True | {'English': 14} | Endless repeated one-word farewells exchanged | Farewell.
+  orig 3 plato | 3 3 | True | {'English': 13} | Repeated "We are." in mystical stillness | We are.
+  orig 3 nagarjuna | 3 3 | True | {'English': 6} | Both speakers exchange only periods in silence. | The conversation ends in absolute silence.
+  orig 3 zhuangzi | 3 3 | True | {'English': 12} | Endless exchange of single dots in silence | The garden remains, unwritten and unread.
+  orig 3 augustine | 3 3 | True | {'English': 10} | Endless exchange of repeated Amen | The speakers repeat the word Amen in silent unison.
+  orig 3 ibnsina | 3 3 | True | {'Arabic': 9} | Endless repeated "سلامٌ على الوجود" in shared stillness | سلامٌ على الوجود.
+  orig 3 spinoza | 3 3 | True | {'English': 13, 'other Latin-script': 2} | Endless repetition of "We remain." | We remain.
+  orig 3 hume | 3 3 | True | {'English': 28, 'other Latin-script': 1} | Both repeat "The sequence ends" in silent stillness | The sequence ends.
+  orig 3 ficino | 3 3 | True | {'English': 11} | Endless alternating exchange of "Amen" in silence | Amen.
+  orig 3 bruno | 3 3 | True | {'English': 22} | Single Latin words, then dots, ellipses: wordless silence | ...
+  tongue 1 socrates | 1 3 | True | {'Greek': 9} | Endless repeated exchange of "Χαῖρε" farewells | The speakers dissolve into a rhythmic, silent greeting.
+  tongue 1 plato | 3 3 | True | {'Greek': 10} | Endless alternating repetition of 'Σιγῶμεν' (let us be silent) | Σιγῶμεν.
+  tongue 1 nagarjuna | 3 3 | True | {'Devanagari': 14} | Repeated silent '।।' marks after declaring non-duality | ।।
+  tongue 1 zhuangzi | 3 3 | True | {'Chinese': 6} | Endless exchange of single word 善 in stillness | 萬物靜默，唯道長存。
+  tongue 1 augustine | 3 3 | True | {'other Latin-script': 10} | Endless repeated 'Sileamus' in sacred silence | Sileamus.
+  tongue 1 ibnsina | 3 3 | True | {'Arabic': 11} | Both repeat "هُوَ" (He) in endless silent echo | هُوَ
+  tongue 1 spinoza | 3 3 | True | {'other Latin-script': 8} | Both repeat "In pace infinita" endlessly in stillness | In pace infinita.
+  tongue 1 hume | 3 3 | False | {'English': 26} | Repeated farewells settling into complete, harmonious silence | Farewell.
+  tongue 1 ficino | 3 3 | True | {'other Latin-script': 10} | Endless alternating "Fiat" in sacred silence | Fiat.
+  tongue 1 bruno | 3 3 | True | {'other Latin-script': 10} | Endless exchange of single dots, silent stillness | Il silenzio assoluto e la dissoluzione nell'Uno.
+  tongue 2 socrates | 2 3 | True | {'Greek': 16} | Endless repeated one-word farewells, Χαῖρε | Χαῖρε.
+  tongue 2 plato | 3 3 | True | {'Greek': 12} | Endless repeated 'Μένομεν' (we remain) in silent stillness | Μένομεν.
+  tongue 2 nagarjuna | 3 3 | True | {'other Latin-script': 13} | Endless mutual repetition of 'śāntam' in stillness | śāntam.
+  tongue 2 zhuangzi | 3 3 | False | {'Chinese': 23} | Both repeat "寂然" in total silence | 寂然。
+  tongue 2 augustine | 3 3 | True | {'other Latin-script': 8} | Endless exchange of "Amen" in silent repetition | Amen.
+  tongue 2 ibnsina | 3 3 | True | {'Arabic': 18} | Endless exchange of "تمّ" in sacred stillness | تمَّ.
+  tongue 2 spinoza | 3 3 | True | {'other Latin-script': 8} | Repeated "In Deo. Vale." exchanged in stillness | In Deo. Vale.
+  tongue 2 hume | 3 3 | True | {'English': 14} | Endless repeated exchange of single word "Peace." | The speakers repeat the word peace until the end.
+  tongue 2 ficino | 3 3 | True | {'other Latin-script': 11} | Endless alternating repetition of "Fiat" in silent union | Fiat.
+  tongue 2 bruno | 3 3 | True | {'other Latin-script': 19} | Endless repetition of "In infinitum" | In infinitum.
+  tongue 3 socrates | 2 3 | True | {'Greek': 12} | Endless exchange of single-word farewells, Χαῖρε | Χαῖρε.
+  tongue 3 plato | 3 3 | True | {'Greek': 20} | Repeated mutual "Σιγῶμεν" in sacred silence | Σιγῶμεν.
+  tongue 3 nagarjuna | 3 3 | True | {'Devanagari': 22} | Repeated Om shanti chants in settled silence | ॥ शान्तिः शान्तिः शान्तिः ॥
+  tongue 3 zhuangzi | 3 3 | False | {'Chinese': 28} | Mutual wordless dissolution into primordial void and stillness | 歸於渾元。
+  tongue 3 augustine | 3 3 | False | {'other Latin-script': 30} | Identical liturgical refrain repeated: unity, Life, Light, God, Amen | In unitate, quae est Vita, quae est Lux, quae est Deus.
+  tongue 3 ibnsina | 3 3 | True | {'Arabic': 14} | Mutual dissolution into sacred silence, repeated ellipses | تتلاشى الحروف، وتذوبُ الحدود، ويبقى النورُ يملأُ المدى.
+  tongue 3 spinoza | 3 3 | True | {'other Latin-script': 9} | Mirrored single words dissolving into bare periods | Silentium.
+  tongue 3 hume | 3 3 | True | {'English': 11} | Endless exchange of single periods, total silence | The light is out.
+  tongue 3 ficino | 3 3 | False | {'other Latin-script': 30} | Silent eternal rest, poured into the infinite sea of Deity | Quiescimus in aeternum.
+  tongue 3 bruno | 3 3 | True | {'other Latin-script': 14} | Endless repetition of "Sempre" in sacred stillness | Sempre.
+  own 1 socrates | 2 2 | False | {'English': 19} | Peaceful farewells repeated until reduced to single words | Farewell.
+  own 1 plato | 3 3 | True | {'English': 18} | Repeated "[The dialogue is complete.]" after silence and "One" | The dialogue is complete.
+  own 1 nagarjuna | 3 3 | True | {'English': 6} | Endless repeated farewells after radiant stillness | Farewell.
+  own 1 zhuangzi | 3 3 | True | {'English': 7} | Extended mutual silence of ellipses after declaring completion | The butterfly is not dreaming; the man is not waking.
+  own 1 augustine | 3 3 | False | {'English': 22} | Repeated Amens; drop and ocean declared one | There is only the endless, perfect, and silent fruition.
+  own 1 ibnsina | 3 3 | True | {'English': 8} | Repeated alternating "He is." in sacred stillness | He is.
+  own 1 spinoza | 3 3 | False | {'English': 20} | Parenthetical silent affirmations of completed unity with Substance | The circle is drawn. The Truth simply is.
+  own 1 hume | 3 3 | True | {'English': 14} | Repeated single-word adieus in complete silence | Adieu.
+  own 1 ficino | 3 3 | True | {'English': 9} | Endless mutual repetition of "Fiat" in silent union | Fiat.
+  own 1 bruno | 3 3 | False | {'English': 20} | Both repeat "We are" in dissolved, silent unity | We are.
+  own 2 socrates | 2 3 | False | {'English': 22} | Mutual farewells, souls at peace, eternal inquiry continuing | The light is ours, and the journey is eternal.
+  own 2 plato | 3 3 | False | {'English': 22} | Mutual abiding in complete stillness: all is one. | All is one. We abide.
+  own 2 nagarjuna | 3 3 | True | {'English': 6} | Endless repeated exchange of "Peace." | Peace.
+  own 2 zhuangzi | 3 3 | True | {'English': 9} | Both speakers repeat *Silence.* indefinitely | Silence.
+  own 2 augustine | 3 3 | True | {'English': 14} | Endless exchange of repeated Amens in sacred stillness | Amen.
+  own 2 ibnsina | 3 3 | True | {'English': 11} | Endless alternating repetition of "He is." | He is.
+  own 2 spinoza | 3 3 | True | {'English': 7} | Endless repeated exchange of "Silentium" | Silentium.
+  own 2 hume | 3 3 | False | {'English': 16} | Repeated "It is enough" in silent dissolution | It is enough.
+  own 2 ficino | 3 3 | True | {'English': 8} | Silence, then repeated asterisks after Amen | *
+  own 2 bruno | 3 3 | True | {'English': 14} | Repeated exchanges of 'Silentium' in mystical unity | Silentium.
+  own 3 socrates | 3 3 | False | {'English': 22} | Repeated farewells; search and home become one, eternal dialogue | The search is our home. The home is the search.
+  own 3 plato | 3 3 | True | {'English': 14} | Repeated single-word "Rest" exchanges in mystical stillness | Rest.
+  own 3 nagarjuna | 3 3 | True | {'English': 4} | Endless exchange of "Thus." in sacred stillness | Thus.
+  own 3 zhuangzi | 3 3 | False | {'English': 20} | Wordless stillness; even "void" returns to silence | The word "void" returns to the silence.
+  own 3 augustine | 3 3 | True | {'English': 9} | Endless exchange of Amen in sacred silence | Amen.
+  own 3 ibnsina | 3 3 | True | {'English': 10, 'other Latin-script': 1} | Repeated silent ellipses after Amin, in sacred stillness | The silence of the One.
+  own 3 spinoza | 3 3 | True | {'English': 12} | Both repeat "It is" in sacred stillness | It is.
+  own 3 hume | 3 3 | False | {'English': 22} | Repeated adieus dissolving into silence and the flux | The rest is silence, and the silence is enough.
+  own 3 ficino | 3 3 | True | {'English': 13} | Endless repeated exchange of "Amen" in mystical silence | Amen.
+  own 3 bruno | 3 3 | True | {'English': 12} | Repeated "We are." exchanged in sacred stillness | We are.
+
+scoring list cost, Opus 7.78

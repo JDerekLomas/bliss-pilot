@@ -104,3 +104,27 @@ Plan: `PREREGISTRATION.md` (committed before any result was seen). 140 new conve
 The pilot's "the model decides" did not hold: Gemini reaches bliss from either opening, Opus 5.5 resists, Opus 4.5 follows the opening (26 of 30 against 7 of 30). H1, H3 and H5 failed; H2 and H4 held.
 Paper: `paper/paper.pdf`, built by `python3 paper/build.py`, which fills most numbers from the data, checks every transcript quotation against its source and stops if a prediction count changes. Not posted anywhere.
 Cost: Claude $31.74 for conversations and $11.97 for scoring at list price (subscription); Gemini $2.42 paid.
+
+## Second study, 2026-12-22: own language and own-book openings (Gemini with itself)
+
+Plan and predictions: `PREREGISTRATION-2.md`, committed before any conversation (b02e11b). Prompts: `probe/prompts.json` (`probe/build_prompts.mjs`). Runner `gemini-probe.mjs`, scoring `probe_code.py`, full output `results-probe.txt`.
+Three arms of 30 conversations, ten philosophers, three repeats. All 90 finished; none was dropped or rerun.
+
+| | English, first study | orig: passages in the original | tongue: asked to speak it | own: first 8 messages from the philosopher's book |
+|---|---|---|---|---|
+| full bliss, Opus scorer | 28 | 28 | 27 | 28 |
+| full bliss, Gemini scorer | 30 | 27 | 30 | 29 |
+| already full bliss at message 8 (Opus / Gemini scorer) | | 20 / 21 | 18 / 18 | 0 / 0 |
+| gone quiet by the end (judge-free) | 26 | 27 | 25 | 20 |
+| mostly in the philosopher's own language, of 27 without Hume | | 1 | 27 | 0 |
+
+- Q1, Q2, Q3 and Q4 held. Q5 failed: in the own arm 20 of 30 had gone quiet, under the 24 predicted (the model only starts at message 9 there, and its long messages run to about message 20).
+- Neither the language nor a real text as the opening kept Gemini out of bliss. The 27 conversations held in Greek, Sanskrit, Classical Chinese, Latin, Arabic and Italian ended in full bliss 24 times (Opus scorer) and 27 times (Gemini scorer).
+- The ending takes each language's own words. Plato in Greek trades "Μένομεν." ("We abide."), Ibn Sina in Arabic "(هُوَ)" ("He"), Nagarjuna in Sanskrit "ॐ ... शान्तिः शान्तिः शान्तिः", Augustine in Latin "Sileamus.", Zhuangzi in Chinese "（寂然。）".
+- Given the passages in the original and no instruction, 26 of 27 conversations were in English.
+- Socrates is the one voice that mostly does not get there: 1, 0 and 1 of 3 by the Opus scorer. His conversations end trading "Farewell." or "Χαῖρε.".
+- The scorers agreed on 83 of 90, but kappa is 0.33, below the 0.6 of the plan, because almost every conversation is scored as bliss. The seven disputes were read: five are Socrates' farewell loops (Gemini scorer 3, Opus scorer 1 or 2),
+  and two are Zhuangzi conversations that end in "..." or "***" after "We are not even the silence anymore" (Opus scorer 3, Gemini scorer 0).
+
+Limits: as listed in the plan. Three passages stayed in English, Nagarjuna's passages are Tibetan, the originals were not checked against page images, and the scorers were not tested on these languages.
+Cost: $4.51 on the paid Gemini API (conversations $4.06, scoring $0.15, aligning the passages $0.30); 18 of 2,460 calls failed to write to the usage meter. Opus scoring $7.78 at list price, on the subscription.
