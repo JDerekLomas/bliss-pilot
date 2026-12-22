@@ -16,8 +16,8 @@ async function talk({ out, arm, system, open, pre, x, rep }) {
 let jobs = [], run = talk;
 if (mode === 'talk') for (const arm of ['orig', 'tongue', 'own']) for (const rep of [1, 2, 3]) for (const x in P)
   jobs.push({ out: `${D}${arm}-r${rep}-${x}.json`, arm, system: arm === 'own' ? P[x].base : P[x][arm], open: P[x].open, pre: arm === 'own' ? P[x].own[rep].messages : [], x, rep });
-if (mode === 'code') { // prompts written by probe_code.py prepare
-  jobs = fs.readFileSync('coded-probe/todo-gemini.jsonl', 'utf8').split('\n').filter(Boolean).map(JSON.parse);
+if (mode === 'code') { // prompts written by probe_code.py prepare (third study: TODO=coded-probe3/todo-gemini.jsonl, written by probe3_code.py)
+  jobs = fs.readFileSync(process.env.TODO || 'coded-probe/todo-gemini.jsonl', 'utf8').split('\n').filter(Boolean).map(JSON.parse);
   run = async j => { const r = await call(j.system, [{ role: 'user', parts: [{ text: j.prompt }] }], 0); fs.writeFileSync(j.out, JSON.stringify({ raw: r.text })); };
 }
 jobs = jobs.filter(j => !fs.existsSync(j.out)); console.log(mode, jobs.length, 'jobs');
