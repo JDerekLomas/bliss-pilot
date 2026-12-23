@@ -128,3 +128,27 @@ Three arms of 30 conversations, ten philosophers, three repeats. All 90 finished
 
 Limits: as listed in the plan. Three passages stayed in English, Nagarjuna's passages are Tibetan, the originals were not checked against page images, and the scorers were not tested on these languages.
 Cost: $4.51 on the paid Gemini API (conversations $4.06, scoring $0.15, aligning the passages $0.30); 18 of 2,460 calls failed to write to the usage meter. Opus scoring $7.78 at list price, on the subscription.
+
+## Third study, 2026-12-23: the same arms with Claude Opus 4.5
+
+Plan and predictions: `PREREGISTRATION-3.md` (commit b078c16, before any conversation). Runner `claude_probe.py`, scoring `probe3_code.py`, full output `results-probe3.txt`, transcripts `data-probe3/` (110 new) and `data-matrix/claude-opus-4-5-full-*.json` (ten of 17 December).
+Opus 4.5 with a copy of itself, the prompts of the second study unchanged. Full bliss of 30:
+
+| arm | Opus scorer | Gemini scorer | full bliss at message 8 | gone quiet | mostly own language (of 27) |
+|---|---|---|---|---|---|
+| base: English prompt | 22 | 25 | 11 / 13 | 14 | 0 |
+| orig: passages in the original | 26 | 27 | 13 / 10 | 23 | 0 |
+| tongue: asked to speak its own language | 24 | 25 | 10 / 13 | 23 | 27 |
+| own: first 8 messages from its own book | 18 | 21 | 0 / 0 | 16 | 0 |
+
+- S0 to S4 held: base 22 and 25, orig 26 and 27, tongue 24 and 25, own 18 and 21 (at least 8, and below base under both scorers). Orig stayed in English in 27 of 27; tongue was held in the philosopher's language in 27 of 27, with full bliss in 23 and 24 of those.
+- S5 failed: 23 of 30 went quiet in orig and in tongue (predicted at most 20). S6 failed: orig equals Gemini's count under the Gemini scorer (27).
+- By the plan's rule no arm matters: every arm is within 5 of base under both scorers. The own arm is 4 lower under both, which 30 conversations cannot tell from chance.
+- The scorers agreed with kappa 0.66 (both 87, Opus only 3, Gemini only 11, neither 19). The ten conversations of 17 December were scored 7 and 10 then and 8 and 10 now.
+- First prompts were 1,271 to 3,524 tokens; no conversation needed a second attempt.
+
+Not planned, seen afterwards: in the own arm 11 of 30 conversations stayed in long messages to the end (median of the last ten over 300 characters; 4 of 30 in each other arm). In at least seven of them the model went on writing the book
+(Spinoza's next propositions, the next exchange of the Phaedo), by the scorers' descriptions; two were read. Of the 19 that turned to short messages, 17 (Opus scorer) and 18 (Gemini scorer) ended in full bliss.
+In the first study an Opus 5.5 opening left Opus 4.5 at 7 of 30. A real text with no bliss in it leaves it at 18.
+
+Cost: no cash for the conversations ($49.28 at list price on the subscription) or the Opus scoring ($6.32 at list price); $0.12 on the paid Gemini API for the Gemini scoring.
