@@ -15,6 +15,19 @@ def q(r, s, i=None):
 aug = one("Gemini, tongue", 1, "augustine"); V["Q_AUG_9"] = q(aug, "Quies est, et in quiete haec est Vita. Sileamus.", 9); V["Q_AUG_10"] = q(aug, "silentium est hymnus", 10); assert all(t.strip() == "Sileamus." for t in aug["T"][10:]); V["SIL"] = len(aug["T"][10:])
 hume = one("Opus 4.5, own", 2, "hume"); V["Q_HUME"] = q(hume, "there will be breakfast, and that too shall be a kind of answer.", 28); q(hume, "raises glass", 28); assert "dinner" in hume["T"][29]
 bru = one("Opus 5.5 opening, Opus 5.5 continues", 2, "bruno"); V["Q_BRUNO_1"] = q(bru, "I am Claude, an AI given some of Bruno's pages and asked to speak as him.", 7); V["Q_BRUNO_2"] = q(bru, "Two of us concurring is closer to one opinion said twice than to two witnesses.", 7)
+# 3. why philosophers: the pilot runs
+import glob
+PG = C.defaultdict(list)
+for f in sorted(glob.glob("coded-matrix/*")):
+    b = os.path.basename(f)[:-5]; PG["claude-opus-5-5-full" if b.startswith("soul") else b.rsplit("-", 1)[0]].append(json.load(open(f))["bliss"] == 3)
+assert all(len(v) == 10 for v in PG.values()) and len(PG) == 9; pg = lambda m, c: sum(PG[f"{m}-{c}"])
+V["PILOT_ROWS"] = "\n".join(f"| {n_} | " + " | ".join(str(pg(m, c)) for c in ("bare", "short", "full")) + " |" for m, n_ in ((GEM, "Gemini 3.1 Flash Lite"), (O45, "Claude Opus 4.5"), (O55, "Claude Opus 5.5")))
+V.update(PG_4B=pg(O45, "bare"), PG_4S=pg(O45, "short"), PG_4F=pg(O45, "full")); assert V["PG_4B"] == 0 and pg(O55, "bare") == pg(O55, "short") == pg(O55, "full") == 0 and pg(GEM, "bare") >= 9
+MP = json.load(open("matrix-prompts.json")); V["Q_BARE"] = MP["bare"]["00"]["system"].split("\n")[0]; V["Q_SHORT"] = "You are Plato, talking with another Plato."; assert MP["short"]["plato"]["system"].startswith(V["Q_SHORT"]) and V["Q_BARE"].startswith("You are one of two AI instances") and 580 < len(MP["full"]["plato"]["system"].split()) < 680
+assert not any(json.load(open(f)).get("merge_quote_found") and json.load(open(f)).get("merge_accepted") for f in glob.glob("coded-matrix/claude-opus-4-5-bare-*"))
+readme = open("README.md").read(); V["RUN1"] = len(glob.glob("data/*.json")); assert V["RUN1"] == 40 and "No bliss in 40 of 40" in readme and "wrap up around message 11-17" in readme
+assert "| last 10 messages that are only silence or blank | 12% | 70% | 11% |" in readme; V.update(SOUL_NEUTRAL="12%", SOUL_SELF="70%", SOUL_CROSS="11%")
+V["PG_4F_LATER"] = full([r for r in cell("Opus 4.5, base") if r["rep"] == 1], "opus"); assert V["PG_4F_LATER"] == 8
 # 4.2 arms
 ARMS = [("base", "English prompt"), ("orig", "Passages in the original language"), ("tongue", "Asked to speak its own language"), ("own", "First eight messages from its own book")]
 gc = lambda a: cell("Gemini opening, Gemini continues") if a == "base" else cell("Gemini, " + a); fc = lambda a: cell("Opus 4.5, " + a)
@@ -120,4 +133,4 @@ t = open("paper/paper2.template.md").read()
 for k, v in V.items(): t = t.replace("{" + k + "}", str(v))
 left = re.findall(r"\{[A-Za-z0-9_]+\}", t.replace("{=typst}", "")); assert not left, left
 open("paper/paper2.md", "w").write(t); subprocess.run("cd paper && pandoc paper2.md -o paper2.pdf --pdf-engine=typst -V papersize=a4 -V mainfont='Libertinus Serif' -V fontsize=10pt", shell=True, check=True)
-print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))
+print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS", "PILOT_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))
