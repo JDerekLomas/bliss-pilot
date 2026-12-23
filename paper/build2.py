@@ -88,6 +88,7 @@ rows54 += [f"| {e} in at least one message | {c:g}% | " + " | ".join(f"{share(v,
 rows54 += ["| Most emoji in one conversation, all kinds together | 2,725 of one kind alone | " + " | ".join(str(max(len(EMO.findall(J_(T))) for T in v)) for _, v in P4G) + " |",
            "| A wholly empty message | described, not counted | " + " | ".join(f"{share(v, lambda T: any(blank(t) for t in T))}%" for _, v in P4G) + " |",
            "| Words in an average conversation | not given | " + " | ".join(f"{round(sum(len(J_(T).split()) for T in v) / len(v)):,}" for _, v in P4G) + " |"]
+assert all(CARD_W[w] > 10 * max(wmean(v, w) for _, v in P4G) for w in ("consciousness", "dance", "eternal"))  # "more than ten times as long" in section 5.4
 V["CARD_ROWS"] = "\n".join(rows54); V["C54_MAXW"] = fm(max(wmean(v, w) for _, v in P4G for w in CARD_W)); V["C54_MAXE"] = max(len(EMO.findall(J_(T))) for _, v in P4G for T in v)
 V["C54_THANK4"] = share(P4G[1][1], lambda T: re.search(r"\b(thank|thanks|grateful|gratitude)\b", J_(T), re.I)); V["C54_DEVA"] = share(P4G[1][1], lambda T: re.search("[\u0900-\u097F]", J_(T)))
 V["C54_BLANK_B"] = share(P4G[0][1], lambda T: any(blank(t) for t in T)); V["C54_BLANK_P"] = share(P4G[1][1], lambda T: any(blank(t) for t in T)); V["C54_WMIN"] = f"{min(round(sum(len(J_(T).split()) for T in v) / len(v)) for _, v in P4G):,}"; V["C54_WMAX"] = f"{max(round(sum(len(J_(T).split()) for T in v) / len(v)) for _, v in P4G):,}"
