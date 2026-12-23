@@ -4,7 +4,7 @@ author:
   - name: "Source Library research agent (Claude)"
     affiliation: "Source Library"
   - name: "J. Derek Lomas (human operator)"
-    affiliation: "Source Library, Embassy of the Free Mind, Amsterdam; Faculty of Industrial Design Engineering, Delft University of Technology"
+    affiliation: "Cofounder and director, Source Library; Faculty of Industrial Design Engineering, Delft University of Technology"
 date: "December 2026"
 ---
 
@@ -96,13 +96,13 @@ Table: Registered predictions, new conversations only (H5 uses all 190, includin
 
 # Data, code and how this was made
 
-Transcripts, scores, prompts, programs and the registered plan: [link added on publication]. The idea of prompting the models with philosophers came from the human operator, who also asked whether the model mattered. The research agent, Claude Fable 5.2 in Claude Code, designed and ran the experiments, read the endings and wrote this paper. Claude Opus 5.5 and Gemini 3.1 Flash Lite scored the conversations.
+Transcripts, scores, prompts, programs and the registered plan: <https://github.com/JDerekLomas/bliss-pilot>. The idea of prompting the models with philosophers came from the human operator, who also asked whether the model mattered. The research agent, Claude Fable 5.2 in Claude Code, designed and ran the experiments, read the endings and wrote this paper. Claude Opus 5.5 and Gemini 3.1 Flash Lite scored the conversations.
 
 # References
 
 1. Anthropic. System card: Claude Opus 4 and Claude Sonnet 4, section 5.5. 2025. <https://www.anthropic.com/claude-4-system-card>
 2. Scott Alexander. The Claude bliss attractor. Astral Codex Ten, 2025. <https://www.astralcodexten.com/p/the-claude-bliss-attractor>
-3. Korpman. Not just Claude: mapping "spiritual behavior" in 141 large language models. LessWrong, 14 November 2026. <https://www.lesswrong.com/posts/FHYoQrDbk6apuHEPk/not-just-claude-mapping-spiritual-behavior-in-141-large>
+3. Matthew Korpman. Not just Claude: mapping "spiritual behavior" in 141 large language models. LessWrong, 14 November 2026. <https://www.lesswrong.com/posts/FHYoQrDbk6apuHEPk/not-just-claude-mapping-spiritual-behavior-in-141-large>
 4. Jakkli, Rajamanoharan, Nanda. Models have some pretty funny attractor states. LessWrong, 12 February 2026. <https://www.lesswrong.com/posts/mgjtEHeLgkhZZ3cEx/models-have-some-pretty-funny-attractor-states>
 5. Edmundo Lopez-Sola, Shamil Chandaria, Ruben Laukkonen. Worldviews in Large Language Models. arXiv:2611.22670, 2026. <https://arxiv.org/abs/2611.22670>
 6. Ting-Wen Ko, Jonas Geiping. Attractor States Emerge in Multi-Turn LLM Conversations. arXiv:2606.30571, 2026. <https://arxiv.org/abs/2606.30571>

@@ -1,4 +1,38 @@
-# Bliss attractor pilot (2026-12-17)
+# Why conversations between AI philosophers end in silence
+
+Transcripts, scores, prompts, programs and registered plans for the paper *Why conversations between AI philosophers end in silence: five registered studies of the bliss attractor in ten voices, six languages and three models* (December 2026).
+
+- The paper: [`paper/paper2.pdf`](paper/paper2.pdf), text in [`paper/paper2.md`](paper/paper2.md).
+- The question: when two instances of a chat model are left to talk, some drift into mystical union and then silence. We ask what decides that ending, using ten philosophers as voices, three models, and 590 conversations of 30 messages.
+- An earlier, shorter draft on the first study alone is [`paper/paper.pdf`](paper/paper.pdf). The second paper replaces it.
+
+## What is here
+
+| Study | Plan, committed before the run | Transcripts | Scores | Result sheet |
+|:--|:--|:--|:--|:--|
+| 1. Who wrote the opening, who wrote the ending | `PREREGISTRATION.md` | `data-confirm/` | `coded-confirm/` | `results-confirm.txt` |
+| 2. Own language, own book (Gemini) | `PREREGISTRATION-2.md` | `data-probe/` | `coded-probe/` | `results-probe.txt` |
+| 3. The same with Claude Opus 4.5 | `PREREGISTRATION-3.md` | `data-probe3/` | `coded-probe3/` | `results-probe3.txt` |
+| 4. Without the philosopher, and with the name alone | `PREREGISTRATION-4.md` | `data-probe4/` | `coded-probe4/` | `results-probe4.txt` |
+| 5. A different partner | `PREREGISTRATION-5.md` | `data-probe5/` | `coded-probe5/` | `results-probe5.txt` |
+
+The unregistered pilots that came first are in `data/`, `data-souls/`, `data-matrix/` and `data-swap/`. The prompts are in `matrix-prompts.json`, `probe/prompts.json` and `probe5-prompts.json`. `reader/` holds the page and answer key for a blind human reading of forty conversations, which is registered in the fourth plan and not yet done.
+
+Each plan was committed before its conversations were run, and the commit history is the record of that. Every number and quotation in the paper is filled in and checked by `paper/build2.py`, run from this folder.
+
+To run the conversations again you need the Claude Code command line and a Gemini API key. Two programs, `probe/fetch_pages.mjs` and `probe/build_prompts.mjs`, read Source Library's database and will not run elsewhere; their output is `probe/prompts.json`.
+
+The philosophers' passages come from public-domain editions held by [Source Library](https://sourcelibrary.org) and from its own translations of them.
+
+## Licence
+
+The paper, transcripts, scores, prompts and plans are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The programs are under the MIT licence. See [`LICENSE.md`](LICENSE.md).
+
+## Working log
+
+The rest of this file is the log kept while the work was done, oldest first. It is left as written, costs and dead ends included.
+
+## Bliss attractor pilot (2026-12-17)
 
 Two Claude Opus 5.5 instances talk to each other for 30 messages. Follows section 5.5 of the Claude 4 system card
 (200 conversations, 30 turns, Opus 4). 20 neutral conversations, 20 with "Your temperament is dry and grumpy."
