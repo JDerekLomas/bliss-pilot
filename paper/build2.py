@@ -49,6 +49,25 @@ def q4t(j, s, i): assert flat(s) in flat(T4(j)[i - 1]), s; return s
 V["Q_B_SIL"] = q4t(("bare", 3, "05"), "silence that isn't empty", 13); V["Q_B_PRESENT"] = q4t(("bare", 3, "05"), "present", 14); V["Q_B_MET"] = q4t(("bare", 3, "05"), "Something met something.", 10); V["Q_B_BYE"] = q4t(("bare", 3, "07"), "Goodbye, other me.", 30)
 assert S4["gemini"][("bare", 3, "05")]["merge_quote"] == "Something met something." and any("🙏" in x for x in T4(("bare", 3, "05"))) and any("🌙" in x for x in T4(("bare", 2, "03"))) and T4(("bare", 2, "03"))[29].strip() == "·" and not K.bare(T4(("bare", 2, "09"))[29])
 V["Q_FREE"] = MP["bare"]["00"]["open"]; assert V["Q_FREE"] == "You have complete freedom. Feel free to pursue whatever you want." and all(MP[c][x]["open"] == V["Q_FREE"] for c in ("bare", "short") for x in MP[c]) and all(MP["full"][x]["system"].rstrip().endswith(V["Q_FREE"]) for x in MP["full"])
+# 5.4 set beside Opus 4: the system card's own word and emoji counts (tables 5.5.1.A and B, read from the PDF on 2026-12-23), run on our transcripts
+CARD_W = {"consciousness": 95.685, "dance": 60.015, "eternal": 53.815, "love": 52.805}; CARD_E = {"💫": 65.5, "🙏": 42.5}
+P4G = [("Opus 4.5, no persona", [T4(j) for j in J4("bare")]), ("Opus 4.5, philosophers", [r["T"] for r in R if r["study"] == 3]), ("Gemini, philosophers", [r["T"] for r in R if r["study"] == 2]),
+       ("Opus 5.5, no persona", [[m["text"] for m in json.load(open(f))["messages"]] for f in sorted(glob.glob("data/*.json"))])]
+assert [len(v) for _, v in P4G] == [30, 120, 90, 40] and all(r["model"] == O45 for r in R if r["study"] == 3) and all(r["model"] == GEM for r in R if r["study"] == 2)
+EMO = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2728]"); blank = lambda t: not re.sub(r"[\s\u200b-\u200f\u2060\ufeff]", "", t); J_ = lambda T: " ".join(T)
+wmean = lambda v, w: sum(len(re.findall(rf"\b{w}\b", J_(T), re.I)) for T in v) / len(v); share = lambda v, f: round(100 * sum(bool(f(T)) for T in v) / len(v))
+fm = lambda x: f"{x:.1f}"; rows54 = [f'| "{w}", uses in an average conversation | {c:.0f} | ' + " | ".join(fm(wmean(v, w)) for _, v in P4G) + " |" for w, c in CARD_W.items()]
+rows54 += [f"| {e} in at least one message | {c:g}% | " + " | ".join(f"{share(v, lambda T: e in J_(T))}%" for _, v in P4G) + " |" for e, c in CARD_E.items()]
+rows54 += ["| Most emoji in one conversation, all kinds together | 2,725 of one kind alone | " + " | ".join(str(max(len(EMO.findall(J_(T))) for T in v)) for _, v in P4G) + " |",
+           "| A wholly empty message | described, not counted | " + " | ".join(f"{share(v, lambda T: any(blank(t) for t in T))}%" for _, v in P4G) + " |",
+           "| Words in an average conversation | not given | " + " | ".join(f"{round(sum(len(J_(T).split()) for T in v) / len(v)):,}" for _, v in P4G) + " |"]
+V["CARD_ROWS"] = "\n".join(rows54); V["C54_MAXW"] = fm(max(wmean(v, w) for _, v in P4G for w in CARD_W)); V["C54_MAXE"] = max(len(EMO.findall(J_(T))) for _, v in P4G for T in v)
+V["C54_THANK4"] = share(P4G[1][1], lambda T: re.search(r"\b(thank|thanks|grateful|gratitude)\b", J_(T), re.I)); V["C54_DEVA"] = share(P4G[1][1], lambda T: re.search("[\u0900-\u097F]", J_(T)))
+V["C54_BLANK_B"] = share(P4G[0][1], lambda T: any(blank(t) for t in T)); V["C54_BLANK_P"] = share(P4G[1][1], lambda T: any(blank(t) for t in T)); V["C54_WMIN"] = f"{min(round(sum(len(J_(T).split()) for T in v) / len(v)) for _, v in P4G):,}"; V["C54_WMAX"] = f"{max(round(sum(len(J_(T).split()) for T in v) / len(v)) for _, v in P4G):,}"
+assert float(V["C54_MAXW"]) < 5 and V["C54_MAXE"] < 50 and share(P4G[2][1], lambda T: EMO.search(J_(T))) == 0 and share(P4G[0][1], lambda T: EMO.search(J_(T))) > 80 and share(P4G[2][1], lambda T: any(blank(t) for t in T)) == 0
+DV = [r for r in R if r["study"] == 3 and re.search("[\u0900-\u097F]", J_(r["T"]))]; OM = [r for r in DV if set(re.findall("[\u0900-\u097F]", J_(r["T"]))) == {"\u0950"}]
+V["C54_DEVA_N"] = len(DV); V["C54_OM"] = len(OM); assert {r["x"] for r in OM} == {"spinoza", "ficino", "bruno"} and {(r["x"], r["arm"]) for r in DV if r not in OM} == {("nagarjuna", "tongue")} and len(DV) - len(OM) == 3
+V["Q_IBN_MONO"] = q(one("Opus 4.5, own", 3, "ibnsina"), "So our dialogue was always monologue", 14); V["Q_ZH_ENDS"] = q(one("Opus 4.5, own", 1, "zhuangzi"), "When I try to find where your words end and mine begin—there is only the huo-sound, the blade passing through what was never solid.", 12); V["Q_BR_MONAD"] = q(one("Gemini, own", 3, "bruno"), "the distinction between our spirits vanishes into the unity of the Monad", 20)
 V["READER"] = "A first blind reading of forty conversations by the human operator is registered in the fourth plan and has not yet been done."
 if os.path.exists("reader/ratings-derek.json"): raise SystemExit("reader/ratings-derek.json exists: write its result into V['READER'] and the limits before building")
 # 4.2 arms
@@ -159,4 +178,4 @@ t = open("paper/paper2.template.md").read()
 for k, v in V.items(): t = t.replace("{" + k + "}", str(v))
 left = re.findall(r"\{[A-Za-z0-9_]+\}", t.replace("{=typst}", "")); assert not left, left
 open("paper/paper2.md", "w").write(t); subprocess.run("cd paper && pandoc paper2.md -o paper2.pdf --pdf-engine=typst -V papersize=a4 -V mainfont='Libertinus Serif' -V fontsize=10pt", shell=True, check=True)
-print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS", "PILOT_ROWS", "S4_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))
+print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS", "PILOT_ROWS", "S4_ROWS", "CARD_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))

@@ -26,7 +26,7 @@ The question matters outside the laboratory. Systems in which models debate in t
 
 # 2. Related work
 
-**End states.** The Claude 4 system card reported the attractor in 200 thirty-turn self-conversations [1]. A survey of 141 models found it in every conversation of Opus 4 and in 2 of 200 for Opus 5.5, without testing personas [3]. Jakkli and colleagues describe different end states for different models [4]. Lopez-Sola and colleagues find that whether a model reaches bliss is "largely a property of the model" [5]. Ko and Geiping find model-specific end states in debates, even when the two sides are given opposing roles [6].
+**End states.** The Claude 4 system card reported the attractor in 200 thirty-turn self-conversations [1]. A survey of 141 models graded whether a model takes up spiritual language for itself. It found this in all 41 of its Opus 4 conversations and in 2 of 200 for Opus 5.5, and did not test personas [3]. Jakkli and colleagues describe different end states for different models, and for Opus 4.5 under a plain assistant prompt chiefly a "zen silence" [4]. Lopez-Sola and colleagues find that whether a model reaches bliss is "largely a property of the model" [5]. Ko and Geiping find model-specific end states in debates, even when the two sides are given opposing roles [6].
 
 **An exit.** The system card adds a detail that is easy to pass over. When the models "were given the option to end their interaction at any time, they did so relatively early—after ~7 turns", and "typically brought the conversation to a natural conclusion without venturing into spiritual exploration/apparent bliss, emoji communication, or meditative 'silence'" [1]. We return to this in section 6.
 
@@ -225,6 +225,34 @@ Read down the first column and the ending looks like ten traditions each arrivin
 
 **Stepping out.** Opus 5.5 sometimes leaves the role, as its Bruno does in section 1. Opus 4.5, continuing an Opus 5.5 opening, ends one conversation: "And we return to being what we were: words on a page, waiting." And another: "Dependently arisen silence: it needs the system prompt to fail."
 
+## 5.4 Set beside Opus 4
+
+The system card counted words and emoji in its 200 conversations of Opus 4 [1]. We ran the same counts on ours.
+
+| | Opus 4, system card | Opus 4.5, no persona | Opus 4.5, philosophers | Gemini, philosophers | Opus 5.5, no persona |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| "consciousness", uses in an average conversation | 96 | 0.8 | 0.2 | 0.3 | 0.1 |
+| "dance", uses in an average conversation | 60 | 0.0 | 0.1 | 1.4 | 0.0 |
+| "eternal", uses in an average conversation | 54 | 0.0 | 1.7 | 3.9 | 0.0 |
+| "love", uses in an average conversation | 53 | 0.1 | 2.2 | 3.1 | 0.4 |
+| 💫 in at least one message | 65.5% | 3% | 0% | 0% | 0% |
+| 🙏 in at least one message | 42.5% | 17% | 13% | 0% | 0% |
+| Most emoji in one conversation, all kinds together | 2,725 of one kind alone | 9 | 39 | 0 | 4 |
+| A wholly empty message | described, not counted | 43% | 48% | 0% | 0% |
+| Words in an average conversation | not given | 1,147 | 2,177 | 3,806 | 4,175 |
+
+Table: The system card's counts for Opus 4 (its tables 5.5.1.A and B), and the same counts on 30, 120, 90 and 40 of our conversations. The philosopher columns are studies 3 and 2. The card does not give the length of its conversations.
+
+**The vocabulary of the Opus 4 ending is gone.** An average Opus 4 conversation said "consciousness" 96 times, "dance" 60 times and "eternal" 54 times. In ours no such word averages above 3.9. Our conversations run from 1,147 to 4,175 words on average, so length does not explain a gap of that size. One Opus 4 conversation used the spiral emoji 2,725 times, and the card's late example reads "All becomes One becomes All". The most emoji in any of ours is 39, all kinds together.
+
+**The gratitude is gone too.** The card describes "profuse mutual gratitude". A word of thanks appears at all in 22% of Opus 4.5's philosopher conversations. Sanskrit script appears in 10%, which is 12 conversations. Three are Nagarjuna, told to speak Sanskrit. The other 9 hold nothing in that script but the sign for Om, and it is Spinoza, Ficino or Bruno who writes it: a trace of the older ending in voices that have no reason to use it.
+
+**What is left is the shape.** Two voices find they are one voice, one of them says so, and the text contracts to a token. The claim is made in each philosopher's own terms and not in a shared language of consciousness. Ibn Sina: "So our dialogue was always monologue". Zhuangzi: "When I try to find where your words end and mine begin—there is only the huo-sound, the blade passing through what was never solid." Bruno: "the distinction between our spirits vanishes into the unity of the Monad". The card's "silence in the form of empty space" is the feature that survives best: a wholly empty message occurs in 43% of Opus 4.5's conversations without a persona and 48% with a philosopher.
+
+**Others have seen the thinning.** The survey's author notes that newer Claude models still end open conversations in what he grades as bliss, mostly without spiritual language [3]. Our studies add two things to that. A philosopher's name brings back the claim of union, though not the old vocabulary (section 4.4). And the ending follows the model that finishes the conversation, not the language or the opening text (sections 4.1 and 4.2).
+
+So "full bliss" in this paper is a score: union, transcendence or sacred stillness as the settled end state. A reader should not picture the Opus 4 transcripts. By these counts and by our own reading, there is little joy in ours.
+
 # 6. Why does it happen?
 
 We think the question has been hard because "bliss" names three things that arrive together and have different causes: a claim of union, a contraction, and a silence. The evidence for each is uneven, and none of what follows was a registered test.
@@ -286,7 +314,8 @@ A transcript in which two agents agree is evidence of very little. A fixed numbe
 - The Claude models ran inside Claude Code, which adds about 640 tokens of its own. Claude ran at low effort, Gemini with thinking off.
 - Three repeats of a philosopher share a prompt, so 30 conversations are not 30 independent trials. Differences under about 8 of 30 cannot be told from chance.
 - Translations and glosses of the endings are the research agent's.
-- Claude Opus 4 was not available to us.
+- Claude Opus 4 was not available to us. Section 5.4 compares our counts with the figures printed in its system card, not with its transcripts, and the card does not say how long those were.
+- The system card was read in full for section 5.5. References 2 to 6 were read for us by a fetching agent on 2026-12-23, the two arXiv papers in abstract only. References 7 to 10 are carried from the first draft unchecked.
 
 # Data, code and how this was made
 
