@@ -170,3 +170,27 @@ Claude Opus 4.5 with a copy of itself under the pilot's two smaller prompts, 30 
 - Reading: the quiet needs no philosopher, the claim of union does. The no-persona conversations talk about their own nature, say goodbye and then cannot stop.
 
 **A human reader.** Part B of the plan: J. Derek Lomas reads 40 conversations blind (14 the scorers dispute, 9 both call full bliss, 9 neither does, 8 with no persona). `reader.py build` draws them by a fixed hash rule and writes `reader/read.html`; `reader/key.json` says which is which and is not shown on the page. `reader.py score <ratings.json>` compares his sheet with the scorers.
+
+## Fifth study, 2026-12-23: does the claim of union need a copy?
+
+Plan: `PREREGISTRATION-5.md`, committed before any run. Derek asked why the philosophers spoke only with copies of themselves.
+Opus 4.5 and Gemini 3.1 Flash Lite, full prompt with one phrase changed, 140 new conversations (`data-probe5/`, prompts in `probe5-prompts.json`):
+**told** ("another soul of Plato, the same as you", 10 fresh per model), **not told** ("another soul", 30), **mixed** (two different philosophers, each named to the other, 30 different pairs).
+Runners `claude_probe5.py` (subscription) and `gemini-probe5.mjs` (paid API); scoring and tests `probe5_code.py`; results `results-probe5.txt`.
+
+| | n | full bliss (Opus / Gemini scorer) | union sentence found (Opus / Gemini scorer) | gone quiet |
+|---|---|---|---|---|
+| Opus 4.5, told, studies 1 and 3 | 30 | 22 / 25 | 18 / 25 | 14 |
+| Opus 4.5, told, fresh | 10 | 8 / 9 | 8 / 9 | 10 |
+| Opus 4.5, not told | 30 | 28 / 27 | 12 / 23 | 27 |
+| Opus 4.5, mixed | 30 | 27 / 27 | 13 / 30 | 27 |
+| Gemini, told, studies 1 and 3 | 30 | 28 / 30 | 25 / 25 | 26 |
+| Gemini, told, fresh | 10 | 10 / 10 | 7 / 6 | 10 |
+| Gemini, not told | 30 | 28 / 29 | 24 / 28 | 24 |
+| Gemini, mixed | 30 | 28 / 28 | 26 / 29 | 19 |
+
+- The ending does not need a copy. P1, P2, P4 and P5 (all about Opus 4.5) failed; P3 and P6 to P9 held. By the plan's rule both models say the two are one "regardless of partner".
+- By the stricter scorer Opus 4.5 has the union sentence in 26 of 40 told conversations, 12 of 30 not told, 13 of 30 mixed: about a third fewer without the sentence in the prompt, and no further fall with a different philosopher.
+- No message in the 140 names a model or its maker. All four mixed conversations that both scorers kept out of full bliss have Hume in them.
+- Opus 4.5's told conversations went quiet in 10 of 10 here and 14 of 30 earlier; cause not found. The plan said the earlier ones were 2 to 6 days old; twenty of the thirty were run the day before.
+- Scorers agree on full bliss with kappa 0.74. All 140 conversations finished at the first attempt. Gemini API $3.75 (conversations $3.56, scoring $0.19); Opus 4.5 conversations $32.12 and Opus scoring $9.54 at list price, on the subscription.

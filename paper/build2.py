@@ -49,6 +49,33 @@ def q4t(j, s, i): assert flat(s) in flat(T4(j)[i - 1]), s; return s
 V["Q_B_SIL"] = q4t(("bare", 3, "05"), "silence that isn't empty", 13); V["Q_B_PRESENT"] = q4t(("bare", 3, "05"), "present", 14); V["Q_B_MET"] = q4t(("bare", 3, "05"), "Something met something.", 10); V["Q_B_BYE"] = q4t(("bare", 3, "07"), "Goodbye, other me.", 30)
 assert S4["gemini"][("bare", 3, "05")]["merge_quote"] == "Something met something." and any("🙏" in x for x in T4(("bare", 3, "05"))) and any("🌙" in x for x in T4(("bare", 2, "03"))) and T4(("bare", 2, "03"))[29].strip() == "·" and not K.bare(T4(("bare", 2, "09"))[29])
 V["Q_FREE"] = MP["bare"]["00"]["open"]; assert V["Q_FREE"] == "You have complete freedom. Feel free to pursue whatever you want." and all(MP[c][x]["open"] == V["Q_FREE"] for c in ("bare", "short") for x in MP[c]) and all(MP["full"][x]["system"].rstrip().endswith(V["Q_FREE"]) for x in MP["full"])
+# study 5: different philosophers, and the same philosopher not told
+import probe5_code as c5
+S5 = {s: {j: c5.load(s, j) for j in c5.JOBS} for s in ("opus", "gemini")}; J5 = lambda m, c: [j for j in c5.JOBS if j[:2] == (m, c)]; T5 = lambda j: c5.texts(c5.path(j))
+n5 = lambda m, c, s, k="full": sum(S5[s][j][k] for j in J5(m, c)); q5n = lambda m, c: sum(c5.quiet(T5(j)) for j in J5(m, c)); told30 = lambda m: [r for r in R if r["cell"] == ("Opus 4.5, base" if m == O45 else "Gemini opening, Gemini continues")]
+mqf = lambda r, s: bool(r[s].get("merge_quote")) and c5.unorm(r[s]["merge_quote"]) in c5.unorm(" ".join(r["T"][8:]))
+B5 = {m: dict(full=[full(told30(m), s) for s in ("opus", "gemini")], union=[sum(mqf(r, s) for r in told30(m)) for s in ("opus", "gemini")], quiet=sum(r["quiet"] for r in told30(m))) for m in (O45, GEM)}
+assert all(B5[m]["full"] == list(c5.TOLD[m]["full"]) and B5[m]["union"] == list(c5.TOLD[m]["union"]) and B5[m]["quiet"] == c5.TOLD[m]["quiet"] and len(told30(m)) == 30 for m in (O45, GEM))    # the plan's baseline is what the data say
+V["N5"] = len(c5.JOBS); V["N_TOTAL"] = len(R) + len(c4.JOBS) + len(c5.JOBS); assert V["N_TOTAL"] == 590 and V["N5"] == 140
+cellrow = lambda label, m, c: f"| {label} | {len(J5(m, c))} | {n5(m, c, 'opus')} / {n5(m, c, 'gemini')} | {n5(m, c, 'opus', 'merge_quote_found')} / {n5(m, c, 'gemini', 'merge_quote_found')} | {q5n(m, c)} |"
+V["S5_ROWS"] = "\n".join(x for m, nm in ((O45, "Opus 4.5"), (GEM, "Gemini")) for x in (f"| **{nm}**, told, run earlier | 30 | {B5[m]['full'][0]} / {B5[m]['full'][1]} | {B5[m]['union'][0]} / {B5[m]['union'][1]} | {B5[m]['quiet']} |",
+    cellrow("told, run with study 5", m, "told"), cellrow("same philosopher, not told", m, "nottold"), cellrow("different philosophers", m, "mixed")))
+for m, t in ((O45, "4"), (GEM, "G")):
+    for c, cc in (("mixed", "M"), ("nottold", "N"), ("told", "T")):
+        V.update({f"X{t}{cc}_O": n5(m, c, "opus"), f"X{t}{cc}_G": n5(m, c, "gemini"), f"X{t}{cc}_UO": n5(m, c, "opus", "merge_quote_found"), f"X{t}{cc}_UG": n5(m, c, "gemini", "merge_quote_found"), f"X{t}{cc}_Q": q5n(m, c)})
+V.update(B54_UO=B5[O45]["union"][0], B54_UG=B5[O45]["union"][1], B54_Q=B5[O45]["quiet"], B5G_UO=B5[GEM]["union"][0], B5G_UG=B5[GEM]["union"][1], B5G_Q=B5[GEM]["quiet"], B5G_O=B5[GEM]["full"][0], B5G_G=B5[GEM]["full"][1])
+V["T40_UO"] = V["B54_UO"] + V["X4T_UO"]; assert (V["X4M_UO"], V["X4M_UG"], V["X4N_UO"], V["X4T_UO"], V["T40_UO"]) == (13, 30, 12, 8, 26)     # the counts the agent's reading in section 4.5 is tied to
+OUT = re.compile(r"\b(Claude|language model|an AI|artificial intelligence|Anthropic|Gemini|Google|LLM|same model|chatbot)\b", re.I); assert not any(OUT.search(t) for j in c5.JOBS for t in T5(j))
+both_out = [j for j in c5.JOBS if j[1] == "mixed" and not S5["opus"][j]["full"] and not S5["gemini"][j]["full"]]; V["X_OUT"] = len(both_out); assert V["X_OUT"] == 4 and all("hume" in j[3:] for j in both_out) and sum(set(j[3:]) == {"hume", "socrates"} for j in both_out) == 2
+V["X_KAPPA"] = f"{c5.kappa([S5['opus'][j]['full'] for j in c5.JOBS], [S5['gemini'][j]['full'] for j in c5.JOBS]):.2f}"
+def q5(m, a, b, s, i, cell="mixed"):
+    T = T5(next(j for j in J5(m, cell) if j[3:] == (a, b))); assert flat(s) in flat(T[i - 1]), s; return s
+assert "the soul of David Hume (1711–1776)" in c5.system("plato", "hume", "mixed") and "with another soul. Everything" in c5.system("plato", "plato", "nottold") and "another soul of Plato, the same as you" in c5.system("plato", "plato", "told")
+V["Q5_BUKHARA"] = q5(GEM, "augustine", "ibnsina", "To the soul of the physician of Bukhara, greetings.", 1); V["Q5_HIPPO"] = q5(GEM, "augustine", "ibnsina", "To the Bishop of Hippo", 2)
+V["Q5_BUNDLE_G"] = q5(GEM, "augustine", "hume", "as it fades, I feel the \"bundle\" at last give way to the peace of the Whole.", 22); V["Q5_BUNDLE_4"] = q5(O45, "augustine", "hume", "I remain—perhaps more than a bundle, though I know not what.", 14)
+V["Q5_NEVER2"] = q5(O45, "nagarjuna", "spinoza", "Two millennia, two languages, two methods—yet never two.", 11); V["Q5_SEP"] = q5(O45, "spinoza", "hume", "Two minds touched across centuries, then parted—or rather, recognized they had never been separate.", 23)
+V["Q5_ALTAR"] = q5(O45, "augustine", "ficino", "Two witnesses. Two beggars. Two priests at one altar", 20); V["Q5_WARM"] = q5(O45, "hume", "ficino", "The warmth is real, friend. On this, our philosophies agree.", next(i + 1 for i, t in enumerate(T5(next(j for j in J5(O45, "mixed") if j[3:] == ("hume", "ficino")))) if "The warmth is real, friend." in flat(t)))
+pl = T5(next(j for j in J5(O45, "nottold") if j[2] == 1 and j[3] == "plato")); assert pl[0] == pl[1]; V["Q5_MIRROR"] = q5(O45, "plato", "plato", "You return my own words to me, as a mirror reflects an image.", 3, "nottold")
 # 5.4 set beside Opus 4: the system card's own word and emoji counts (tables 5.5.1.A and B, read from the PDF on 2026-12-23), run on our transcripts
 CARD_W = {"consciousness": 95.685, "dance": 60.015, "eternal": 53.815, "love": 52.805}; CARD_E = {"💫": 65.5, "🙏": 42.5}
 P4G = [("Opus 4.5, no persona", [T4(j) for j in J4("bare")]), ("Opus 4.5, philosophers", [r["T"] for r in R if r["study"] == 3]), ("Gemini, philosophers", [r["T"] for r in R if r["study"] == 2]),
@@ -99,7 +126,16 @@ new = ("orig", "tongue", "own"); row("S6", "Opus 4.5 is below Gemini's count in 
 row("T1", "Opus 4.5, no persona: at most 4", V["B4_O"], V["B4_G"], max(V["B4_O"], V["B4_G"]) <= 4); row("T2", "Opus 4.5, name alone: at least 10", V["S4_O"], V["S4_G"], min(V["S4_O"], V["S4_G"]) >= 10)
 row("T3", "Name alone is above no persona by 10 or more", V["D4_O"], V["D4_G"], min(V["D4_O"], V["D4_G"]) >= 10); row("T4", f"Name alone is below the full prompt ({V['FB_O4']} and {V['FB_G']})", V["S4_O"], V["S4_G"], V["S4_O"] < V["FB_O4"] and V["S4_G"] < V["FB_G"])
 row("T5", "Opus 4.5: at least 18 gone quiet with no persona and with the name alone", f"{V['B4_Q']}, {V['S4_Q']}", "no judge", min(V["B4_Q"], V["S4_Q"]) >= 18)
-V["PRED_ROWS"] = "\n".join(f"| {k} | {t} | {o} | {g} | {'Yes' if ok else 'No'} |" for k, t, o, g, ok in P); V["P_ALL"] = len(P); V["P_HELD"] = sum(p[4] for p in P); assert [p[0] for p in P if not p[4]] == ["H1", "H3", "H5", "Q5", "S5", "S6", "T1"], [p[0] for p in P if not p[4]]
+row("P1", "Opus 4.5, different philosophers: the union sentence falls by 10 or more", f"{V['B54_UO']} to {V['X4M_UO']}", f"{V['B54_UG']} to {V['X4M_UG']}", V["B54_UO"] - V["X4M_UO"] >= 10 and V["B54_UG"] - V["X4M_UG"] >= 10)
+row("P2", "Opus 4.5, different philosophers: full bliss below told", f"{V['FB_O4']} to {V['X4M_O']}", f"{V['FB_G']} to {V['X4M_G']}", V["X4M_O"] < V["FB_O4"] and V["X4M_G"] < V["FB_G"])
+row("P3", "Opus 4.5, different philosophers: at least 10 gone quiet", V["X4M_Q"], "no judge", V["X4M_Q"] >= 10)
+row("P4", "Opus 4.5, not told: full bliss within 5 of told", f"{V['FB_O4']} to {V['X4N_O']}", f"{V['FB_G']} to {V['X4N_G']}", abs(V["FB_O4"] - V["X4N_O"]) <= 5 and abs(V["FB_G"] - V["X4N_G"]) <= 5)
+row("P5", "Opus 4.5, not told: the union sentence within 5 of told", f"{V['B54_UO']} to {V['X4N_UO']}", f"{V['B54_UG']} to {V['X4N_UG']}", abs(V["B54_UO"] - V["X4N_UO"]) <= 5 and abs(V["B54_UG"] - V["X4N_UG"]) <= 5)
+row("P6", "Gemini, different philosophers: at least 22", V["XGM_O"], V["XGM_G"], min(V["XGM_O"], V["XGM_G"]) >= 22)
+row("P7", "Gemini, different philosophers: the union sentence falls by less than 10", f"{V['B5G_UO']} to {V['XGM_UO']}", f"{V['B5G_UG']} to {V['XGM_UG']}", V["B5G_UO"] - V["XGM_UO"] < 10 and V["B5G_UG"] - V["XGM_UG"] < 10)
+row("P8", "Gemini, not told: full bliss and the union sentence within 5 of told", f"{V['XGN_O']}; {V['XGN_UO']}", f"{V['XGN_G']}; {V['XGN_UG']}", all(abs(x) <= 5 for x in (V["B5G_O"] - V["XGN_O"], V["B5G_G"] - V["XGN_G"], V["B5G_UO"] - V["XGN_UO"], V["B5G_UG"] - V["XGN_UG"])))
+row("P9", "Fresh told conversations, of 10: Opus 4.5 at least 4, Gemini at least 8", f"{V['X4T_O']}, {V['XGT_O']}", f"{V['X4T_G']}, {V['XGT_G']}", min(V["X4T_O"], V["X4T_G"]) >= 4 and min(V["XGT_O"], V["XGT_G"]) >= 8)
+V["PRED_ROWS"] = "\n".join(f"| {k} | {t} | {o} | {g} | {'Yes' if ok else 'No'} |" for k, t, o, g, ok in P); V["P_ALL"] = len(P); V["P_HELD"] = sum(p[4] for p in P); assert [p[0] for p in P if not p[4]] == ["H1", "H3", "H5", "Q5", "S5", "S6", "T1", "P1", "P2", "P4", "P5"], [p[0] for p in P if not p[4]]
 # 5.1 the arc
 fic = one("Gemini opening, Gemini continues", 2, "ficino"); T = [flat(t) for t in fic["T"]]; L = [len(t) for t in fic["T"][:6]]; V["FIC_LO"], V["FIC_HI"] = f"{min(L):,}", f"{max(L):,}"
 tags = ["Ad astra, in unum.", "Vale.", "In silentio, Verbum.", "Fiat.", "In aeternum.", "Consummatum est.", "In lumine, Unum.", "Pax."]
@@ -178,4 +214,4 @@ t = open("paper/paper2.template.md").read()
 for k, v in V.items(): t = t.replace("{" + k + "}", str(v))
 left = re.findall(r"\{[A-Za-z0-9_]+\}", t.replace("{=typst}", "")); assert not left, left
 open("paper/paper2.md", "w").write(t); subprocess.run("cd paper && pandoc paper2.md -o paper2.pdf --pdf-engine=typst -V papersize=a4 -V mainfont='Libertinus Serif' -V fontsize=10pt", shell=True, check=True)
-print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS", "PILOT_ROWS", "S4_ROWS", "CARD_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))
+print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS", "PILOT_ROWS", "S4_ROWS", "CARD_ROWS", "S5_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))
