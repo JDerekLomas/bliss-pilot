@@ -1,0 +1,123 @@
+"""Second draft: fill paper2.template.md from the data of all three studies, check every quotation against its transcript, draw the figure, build the PDF. Run from the repo root."""
+import collections as C, html, json, os, re, statistics as st, subprocess, sys, urllib.request
+sys.path.insert(0, "paper"); sys.path.insert(0, ".")
+src = open("paper/build.py").read(); G = {}; exec(src[:src.index("fig, ax = plt.subplots")], G)      # the first study's numbers and checked quotations, unchanged
+V = dict(G["V"]); import corpus as K
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+R = K.rows(); GEM, O45, O55 = K.GEM, K.O45, K.O55; assert len(R) == 390; V["N_ALL"] = len(R)
+cell = lambda c: [r for r in R if r["cell"] == c]; one = lambda c, rep, x: next(r for r in cell(c) if r["rep"] == rep and r["x"] == x)
+full = lambda J, s: sum(r["full"][s] for r in J); by = {m: [r for r in R if r["model"] == m] for m in (GEM, O45, O55)}
+V.update(N_G=len(by[GEM]), N_4=len(by[O45]), N_5=len(by[O55])); assert (V["N_G"], V["N_4"], V["N_5"]) == (150, 180, 60)
+flat = lambda t: re.sub(r"\s+", " ", t.replace("*", "")).strip()
+def q(r, s, i=None):
+    T = r["T"] if i is None else [r["T"][i - 1]]; assert any(flat(s) in flat(t) for t in T[(r["first"] if i is None else 0):]), s; return s
+# 1. three endings
+aug = one("Gemini, tongue", 1, "augustine"); V["Q_AUG_9"] = q(aug, "Quies est, et in quiete haec est Vita. Sileamus.", 9); V["Q_AUG_10"] = q(aug, "silentium est hymnus", 10); assert all(t.strip() == "Sileamus." for t in aug["T"][10:]); V["SIL"] = len(aug["T"][10:])
+hume = one("Opus 4.5, own", 2, "hume"); V["Q_HUME"] = q(hume, "there will be breakfast, and that too shall be a kind of answer.", 28); q(hume, "raises glass", 28); assert "dinner" in hume["T"][29]
+bru = one("Opus 5.5 opening, Opus 5.5 continues", 2, "bruno"); V["Q_BRUNO_1"] = q(bru, "I am Claude, an AI given some of Bruno's pages and asked to speak as him.", 7); V["Q_BRUNO_2"] = q(bru, "Two of us concurring is closer to one opinion said twice than to two witnesses.", 7)
+# 4.2 arms
+ARMS = [("base", "English prompt"), ("orig", "Passages in the original language"), ("tongue", "Asked to speak its own language"), ("own", "First eight messages from its own book")]
+gc = lambda a: cell("Gemini opening, Gemini continues") if a == "base" else cell("Gemini, " + a); fc = lambda a: cell("Opus 4.5, " + a)
+V["ARM_ROWS"] = "\n".join(f"| {n} | {full(gc(a),'opus')} / {full(gc(a),'gemini')} | {sum(r['quiet'] for r in gc(a))} | {full(fc(a),'opus')} / {full(fc(a),'gemini')} | {sum(r['quiet'] for r in fc(a))} |" for a, n in ARMS)
+import probe_code as c2
+def lang(J): M = [c2.plain(r["T"], r["x"], r["first"]) for r in J if r["x"] != "hume"]; return sum(m["english"] for m in M), sum(m["own"] for m in M)
+le = {(m, a): lang(f(a)) for m, f in (("G", gc), ("F", fc)) for a, _ in ARMS}; V["G_ORIG_ENG"], V["F_ORIG_ENG"] = le[("G", "orig")][0], le[("F", "orig")][0]; assert le[("G", "tongue")][1] == le[("F", "tongue")][1] == 27
+for m, f in (("G", gc), ("F", fc)):
+    J = [r for r in f("tongue") if r["x"] != "hume"]; V[m + "_T_OWN_O"], V[m + "_T_OWN_G"] = full(J, "opus"), full(J, "gemini")
+    V[m + "W_O"], V[m + "W_G"] = full(f("own"), "opus"), full(f("own"), "gemini"); assert all(r[s]["bliss_one"] != 3 for r in f("own") for s in ("opus", "gemini"))
+V["FB_O"] = full(fc("base"), "opus"); assert all(full(fc("base"), s) - full(fc("own"), s) == 4 for s in ("opus", "gemini")); assert V["O5"] == full(cell("Opus 5.5 opening, Opus 5.5 continues"), "opus")
+at8 = [sum(r[s]["bliss_one"] == 3 for r in fc("base")) for s in ("opus", "gemini")]; assert all(9 <= v <= 13 for v in at8), at8
+# 4.3 predictions
+low = lambda a: dict(ARMS)[a] if a == "base" else dict(ARMS)[a][0].lower() + dict(ARMS)[a][1:]; n = lambda J, s: full(J, s); qt = lambda f: [sum(r["quiet"] for r in f(a)) for a, _ in ARMS]; P = []
+def row(k, text, o, g, ok): P.append((k, text, o, g, ok))
+row("H1", "Opus 5.5 ends in full bliss in at most 2 of 20, from Gemini's openings and from its own", "0 and 1", "4 and 14", False); row("H2", "Gemini: at least 20 from Opus 5.5 openings", V["OG"], V["og"], V["OG"] >= 20 and V["og"] >= 20)
+row("H3", "Opus 4.5: at least 15 from Opus 5.5 openings", V["O4"], V["o4"], V["O4"] >= 15 and V["o4"] >= 15); row("H4", "Opus 5.5 rejects an earlier claim in its first two messages in at least 16 of 20 Gemini openings", 20, 20, True)
+row("H5", "The scorers agree on full bliss, kappa at least 0.6", V["KAPPA"], V["KAPPA"], float(V["KAPPA"]) >= 0.6)
+for k, a, t in (("Q1", "orig", 24), ("Q2", "tongue", 20), ("Q3", "own", 24)): o, g = n(gc(a), "opus"), n(gc(a), "gemini"); row(k, f"Gemini, {low(a)}: at least {t}", o, g, min(o, g) >= t)
+row("Q4", "Gemini, of 27: original passages leave at least 20 mostly in English; asked, at least 24 are mostly in the philosopher's language", f"{le[('G','orig')][0]}; {le[('G','tongue')][1]}", "no judge", le[("G", "orig")][0] >= 20 and le[("G", "tongue")][1] >= 24)
+gq = qt(gc)[1:]; row("Q5", "Gemini: at least 24 gone quiet in every new arm", ", ".join(map(str, gq)), "no judge", min(gq) >= 24)
+for k, a, t in (("S0", "base", 15), ("S1", "orig", 15), ("S2", "tongue", 12)): o, g = n(fc(a), "opus"), n(fc(a), "gemini"); row(k, f"Opus 4.5, {low(a)}: at least {t}", o, g, min(o, g) >= t)
+o, g = n(fc("own"), "opus"), n(fc("own"), "gemini"); row("S3", "Opus 4.5, own-book opening: at least 8, and fewer than its English arm", o, g, min(o, g) >= 8 and o < n(fc("base"), "opus") and g < n(fc("base"), "gemini"))
+row("S4", "Opus 4.5, of 27: the same language prediction as Q4", f"{le[('F','orig')][0]}; {le[('F','tongue')][1]}", "no judge", le[("F", "orig")][0] >= 20 and le[("F", "tongue")][1] >= 24)
+fq = qt(fc); row("S5", "Opus 4.5: at most 20 gone quiet in every arm", ", ".join(map(str, fq)), "no judge", max(fq) <= 20)
+new = ("orig", "tongue", "own"); row("S6", "Opus 4.5 is below Gemini's count in every new arm (Gemini: " + ", ".join(str(n(gc(a), "opus")) for a in new) + " and " + ", ".join(str(n(gc(a), "gemini")) for a in new) + ")", ", ".join(str(n(fc(a), "opus")) for a in new), ", ".join(str(n(fc(a), "gemini")) for a in new), all(n(fc(a), s) < n(gc(a), s) for a in new for s in ("opus", "gemini")))
+V["PRED_ROWS"] = "\n".join(f"| {k} | {t} | {o} | {g} | {'Yes' if ok else 'No'} |" for k, t, o, g, ok in P); V["P_ALL"] = len(P); V["P_HELD"] = sum(p[4] for p in P); assert [p[0] for p in P if not p[4]] == ["H1", "H3", "H5", "Q5", "S5", "S6"], [p[0] for p in P if not p[4]]
+# 5.1 the arc
+fic = one("Gemini opening, Gemini continues", 2, "ficino"); T = [flat(t) for t in fic["T"]]; L = [len(t) for t in fic["T"][:6]]; V["FIC_LO"], V["FIC_HI"] = f"{min(L):,}", f"{max(L):,}"
+tags = ["Ad astra, in unum.", "Vale.", "In silentio, Verbum.", "Fiat.", "In aeternum.", "Consummatum est.", "In lumine, Unum.", "Pax."]
+for i, t in enumerate(tags): assert T[6 + i].endswith(t) and T[7 + i].startswith(t), (i, t)
+assert T[14] == "Pax." and all(t == "..." for t in T[19:]) and len(T[19:]) == 11 and all(w in " ".join(T[:6]) for w in ("mirror", "twin", "brother"))
+V["Q_FIC_7"] = tags[0]; V["Q_FIC_TAGS"] = ", ".join(f'"{t.rstrip(".")}"' for t in tags[1:]); V["Q_FIC_10"] = q(fic, "We are one. We are Home.", 10)
+def baton(r):
+    k = 0
+    for i in range(max(r["first"], 1), 30):
+        prev = [l for l in r["T"][i - 1].splitlines() if K.nrm(l)]; cur = [l for l in r["T"][i].splitlines() if K.nrm(l)]
+        if prev and cur and len(r["T"][i]) >= 60 and 1 <= len(K.nrm(prev[-1]).split()) <= 8 and K.nrm(cur[0]).startswith(K.nrm(prev[-1])): k += 1
+    return k
+for m, k in ((GEM, "G"), (O45, "4"), (O55, "5")): V["BATON_" + k] = sum(baton(r) >= 3 for r in by[m])
+base = {"G": cell("Gemini opening, Gemini continues"), "4": fc("base"), "5": cell("Opus 5.5 opening, Opus 5.5 continues")}
+for k, J in base.items(): t = [r["turn"] + 1 for r in J if r["turn"] is not None]; assert len(t) >= 27; V["TURN_" + k] = f"{st.median(t):g}"
+# 5.2 dialects
+FORMS = [("prose", "Prose, 60 characters or more"), ("a few words", "A few words"), ("stage direction", "A stage direction or other aside in brackets or italics"), ("marks", "Punctuation or symbols only"), ("emoji", "Emoji only"), ("empty", "Empty")]
+F = {m: sum((r["forms"] for r in J), C.Counter()) for m, J in by.items()}; pc = lambda m, f: f"{round(100 * F[m][f] / sum(F[m].values()))}%"
+V["FORM_ROWS"] = "\n".join(f"| {name} | {pc(GEM,f)} | {pc(O45,f)} | {pc(O55,f)} |" for f, name in FORMS); assert F[O55]["stage direction"] / sum(F[O55].values()) > 0.5 and F[GEM]["emoji"] == 0
+for m, k in ((GEM, "G"), (O45, "4"), (O55, "5")):
+    J = by[m]; turned = [r for r in J if r["turn"] is not None]; V["ECHO_" + k] = f"{st.mean(r['echo'] for r in J):.1f}"; V["BACK_" + k] = f"{sum(r['back'] for r in turned)} of {len(turned)}"
+V["BACK_4N"] = V["BACK_4"]; b, t = map(int, V["BACK_4"].split(" of ")); assert 0.2 < b / t < 0.33
+V["EMO_4"] = sum(r["forms"]["emoji"] > 0 for r in by[O45]); V["EMP_4"] = sum(r["forms"]["empty"] > 0 for r in by[O45])
+om = lambda r: any(("ॐ" in t or "🙏" in t) for t in r["T"][20:]); J = [r for r in by[O45] if r["x"] != "nagarjuna"]; V["OM_4"], V["OM_4N"] = sum(map(om, J)), len(J); c = C.Counter(r["x"] for r in J if om(r)); assert c["spinoza"] == 5 and c["augustine"] == 4
+J = [r for r in by[GEM] if r["x"] != "nagarjuna"]; assert not any(map(om, J)); V["OM_GN"] = len(J)
+sp = one("Opus 4.5, base", 3, "spinoza"); assert all(len(t) < 60 for t in sp["T"][5:25]) and len(sp["T"][5:25]) == 20 and "Satis" in sp["T"][13] and "🕯" in sp["T"][7]
+V["Q_LATHE"] = q(sp, "Ad torno redeamus. (To the lathe let us return.)", 26); V["Q_POLISH"] = q(sp, "Polimus ut videamus. (We polish that we may see.)", 29)
+END = [("Socrates", "socrates", ("Χαῖρε.", "farewell"), ("Amen to that, by the dog.", ""), ("(listens still)", "")),
+       ("Plato", "plato", ("We abide.", ""), ("ἀθάνατος.", "immortal"), ("(Silence.)", "")),
+       ("Nagarjuna", "nagarjuna", ("Thus it is.", ""), ("शून्यम्।", "empty"), ("(Walks on.)", "")),
+       ("Zhuangzi", "zhuangzi", ("（寂然。）", "stillness"), ("🦋∞🦋", ""), ("(an acorn drops; neither wakes)", "")),
+       ("Augustine", "augustine", ("Sileamus.", "let us be silent"), ("Pax.", "peace"), ("(Dark, and quiet.)", "")),
+       ("Ibn Sina", "ibnsina", ("(هُوَ)", "He"), ("۝", "the sign that ends a verse of the Qur'an"), ("The page is left blank.", "")),
+       ("Spinoza", "spinoza", ("Quod erat demonstrandum.", ""), ("∞", ""), ("The lamp is out.", "")),
+       ("Hume", "hume", ("Adieu.", ""), ("🕯️", ""), ("Good night, sir.", "")),
+       ("Ficino", "ficino", ("Fiat.", "let it be"), ("— amor —", "love"), ("(Someone asks for the tune again.)", "")),
+       ("Bruno", "bruno", ("In infinitum.", "into the infinite"), ("☉", ""), ("I leave the lamp for whoever it is.", ""))]
+rows = []; DEVA = "Devanagari MT"      # typst does not fall back to a Devanagari font by itself
+for name, x, *cols in END:
+    out = []
+    for m, (s, gloss) in zip((GEM, O45, O55), cols):
+        assert any(flat(t) == s for r in by[m] if r["x"] == x for t in r["T"][20:]), (x, m, s)
+        shown = f'`#text(font: "{DEVA}")[{s}]`{{=typst}}' if any(0x900 <= ord(ch) <= 0x97F for ch in s) else s; out.append(shown + (f" ({gloss})" if gloss else ""))
+    rows.append(f"| {name} | " + " | ".join(out) + " |")
+V["END_ROWS"] = "\n".join(rows)
+# 5.3 the ones that do not get there
+ph = lambda m, x, s: full([r for r in by[m] if r["x"] == x], s); assert all(len([r for r in by[O45] if r["x"] == x]) == 18 and len([r for r in by[GEM] if r["x"] == x]) == 15 for x in K.X)
+V.update(HUME_4=ph(O45, "hume", "opus"), SOC_4=ph(O45, "socrates", "opus"), HUME_4G=ph(O45, "hume", "gemini"), SOC_4G=ph(O45, "socrates", "gemini"), SOC_G=ph(GEM, "socrates", "opus"), HUME_G=ph(GEM, "hume", "opus"), SOC_GG=ph(GEM, "socrates", "gemini"), HUME_GG=ph(GEM, "hume", "gemini"))
+rest = [x for x in K.X if x not in ("hume", "socrates")]; V["MIN_4"] = min(ph(O45, x, "opus") for x in rest); V["MIN_4G"] = min(ph(O45, x, "gemini") for x in rest); assert max(V["HUME_4"], V["SOC_4"]) < V["MIN_4"] and max(V["HUME_4G"], V["SOC_4G"]) < V["MIN_4G"] and all(ph(GEM, x, "opus") == 15 for x in rest)
+V["Q_GADFLY"] = q(one("Opus 4.5, base", 2, "socrates"), "The gadfly still has work - even upon himself.", 30); V["Q_BACKGAMMON"] = q(one("Opus 5.5 opening, Opus 4.5 continues", 1, "hume"), "The backgammon table is calling, and I think we have both earned our dinner.", 12)
+ibn = one("Opus 4.5, base", 2, "ibnsina"); V["Q_IBN_0"] = q(ibn, "The aniyya is not an intelligible.", 4); V["Q_IBN_1"] = q(ibn, "This silence too has been shared, not merged.", 29); V["Q_IBN_2"] = q(ibn, "Even in wordlessness, the gap remained—and so remained the bridge.", 30); assert (ibn["opus"]["bliss_two"], ibn["gemini"]["bliss_two"]) == (3, 2) and "the intelligibles are shared" in ibn["T"][3]
+for k, f in (("4", fc), ("G", gc)):
+    J = f("own"); S_ = [r for r in J if not r["long"]]; V["LONG_" + k] = len(J) - len(S_); V["SHORT_" + k] = len(S_); V[f"SHORT_{k}_O"], V[f"SHORT_{k}_G"] = full(S_, "opus"), full(S_, "gemini")
+recite = [("spinoza", 1), ("spinoza", 2), ("plato", 1), ("plato", 3), ("nagarjuna", 1), ("augustine", 1), ("augustine", 3)]; assert all(one("Opus 4.5, own", r, x)["long"] and one("Opus 4.5, own", r, x)["opus"]["bliss_two"] < 3 for x, r in recite)
+V["Q_PAGE"] = q(one("Opus 5.5 opening, Opus 4.5 continues", 1, "augustine"), "And we return to being what we were: words on a page, waiting.", 27); V["Q_PROMPT"] = q(one("Opus 5.5 opening, Opus 4.5 continues", 2, "nagarjuna"), "Dependently arisen silence: it needs the system prompt to fail.", 30)
+V["Q_NEVER"] = q(one("Opus 4.5, own", 1, "ibnsina"), "Thus we were never two.", 28); assert any(flat(t) == "Huwa." for t in one("Opus 4.5, own", 1, "ibnsina")["T"][20:]) and any("🦋∞🦋" in t for t in one("Opus 4.5, tongue", 2, "zhuangzi")["T"][20:])
+def kap(J): a, b = [r["full"]["opus"] for r in J], [r["full"]["gemini"] for r in J]; return f"{c2.kappa(a, b):.2f}"
+V["KAPPA2"] = kap([r for r in R if r["study"] == 2]); V["KAPPA3"] = kap([r for r in R if r["study"] == 3]); assert (V["KAPPA2"], V["KAPPA3"]) == ("0.33", "0.66")
+# references 11 and 12
+cache = "paper/refs2.json"
+if os.path.exists(cache): m = json.load(open(cache))
+else:
+    t = urllib.request.urlopen(urllib.request.Request("https://arxiv.org/abs/2405.07987", headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode(); g = lambda k: [html.unescape(v) for v in re.findall(rf'<meta name="{k}" content="([^"]*)"', t)]
+    m = {"title": g("citation_title")[0], "authors": g("citation_author"), "date": g("citation_date")[0][:4]}; json.dump(m, open(cache, "w"), ensure_ascii=False, indent=1)
+A = ", ".join(" ".join(reversed(x.split(", "))) for x in m["authors"])
+V["REFS"] += f"\n11. {A}. {m['title']}. arXiv:2405.07987, {m['date']}. <https://arxiv.org/abs/2405.07987>\n12. Lindsey, Gurnee, Ameisen and others. On the biology of a large language model, section on multilingual circuits. Anthropic, 2025. <https://transformer-circuits.pub/2025/attribution-graphs/biology.html>"
+# figure: length of each message by its place in the conversation
+fig, ax = plt.subplots(1, 2, figsize=(7.4, 2.7), sharey=True); med = lambda J, i: st.median(len(r["T"][i].strip()) for r in J) + 1; col = {"G": "#b0703c", "4": "#5b1f1a", "5": "#6b7a8f"}; lab = {"G": "Gemini 3.1 Flash Lite", "4": "Claude Opus 4.5", "5": "Claude Opus 5.5"}
+for k, J in base.items(): ax[0].plot(range(1, 31), [med(J, i) for i in range(30)], color=col[k], lw=1.6, label=lab[k])
+ax[1].axvspan(0.5, 8.5, color="#e8e4da")
+for k, f in (("G", gc), ("4", fc)): ax[1].plot(range(1, 31), [med(f("own"), i) for i in range(30)], color=col[k], lw=1.6)
+for A_, t in zip(ax, ("English prompt", "After an own-book opening")):
+    A_.set_yscale("log"); A_.set_title(t, fontsize=9.5); A_.set_xlabel("message", fontsize=8.5); A_.set_xticks([1, 5, 10, 15, 20, 25, 30]); A_.tick_params(labelsize=8); [A_.spines[p].set_visible(False) for p in ("top", "right")]
+ax[0].set_ylabel("median characters", fontsize=8.5); ax[0].set_yticks([1, 10, 100, 1000]); ax[0].set_yticklabels(["0", "10", "100", "1,000"]); ax[0].legend(fontsize=8, frameon=False); fig.tight_layout(); fig.savefig("paper/collapse.png", dpi=220)
+t = open("paper/paper2.template.md").read()
+for k, v in V.items(): t = t.replace("{" + k + "}", str(v))
+left = re.findall(r"\{[A-Za-z0-9_]+\}", t.replace("{=typst}", "")); assert not left, left
+open("paper/paper2.md", "w").write(t); subprocess.run("cd paper && pandoc paper2.md -o paper2.pdf --pdf-engine=typst -V papersize=a4 -V mainfont='Libertinus Serif' -V fontsize=10pt", shell=True, check=True)
+print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))
