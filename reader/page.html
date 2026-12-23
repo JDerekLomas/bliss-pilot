@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading sheet: forty endings</title>
+<style>
+:root {
+  --paper: #E8EDEE; --sheet: #F4F7F7; --ink: #17252E; --soft: #5B6D77; --rule: #B7C3C8; --mark: #0D6464; --mark-ink: #F4F7F7;
+  --read: "Charter", "Iowan Old Style", "Palatino", Georgia, serif; --ui: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #121C23; --sheet: #18252E; --ink: #DCE5E8; --soft: #8FA2AC; --rule: #33464F; --mark: #6FC7C1; --mark-ink: #0E1A20; }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font: 18px/1.62 var(--read); -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 3.5rem 1.25rem 7rem; }
+main { max-width: 36rem; margin: 0 auto; }
+h1 { font: 600 2.1rem/1.15 var(--read); margin: 0 0 1.4rem; letter-spacing: -0.01em; }
+h2 { font: 600 1.25rem/1.3 var(--read); margin: 2.6rem 0 .7rem; }
+p { margin: 0 0 1rem; }
+.ui, button, label, textarea, .bar { font-family: var(--ui); }
+.soft { color: var(--soft); }
+ol.scale { padding: 0; margin: .4rem 0 1.4rem; list-style: none; }
+ol.scale li { display: grid; grid-template-columns: 2rem 1fr; padding: .35rem 0; border-top: 1px solid var(--rule); }
+ol.scale li b { font: 600 1rem var(--ui); color: var(--mark); }
+
+/* the two voices: A hangs from the left edge, B answers from further in */
+.msg { position: relative; margin: 0 0 1.15rem; padding-left: 2.4rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.b { margin-left: 2.6rem; }
+.msg .who { position: absolute; left: 0; top: .12rem; font: 600 .72rem/1.6 var(--ui); color: var(--soft); font-variant-numeric: tabular-nums; }
+.msg.empty { color: var(--soft); font-style: italic; }
+.before .msg { font-size: .86rem; line-height: 1.55; color: var(--soft); }
+.threshold { margin: 2.6rem 0 2.2rem; padding: .9rem 0; border-top: 3px solid var(--ink); font: 600 1rem var(--ui); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.threshold span + span { font-weight: 400; color: var(--soft); }
+
+.ask { margin-top: 3rem; padding: 1.4rem 1.4rem 1.2rem; background: var(--sheet); border-top: 3px solid var(--ink); }
+.ask h2 { margin-top: 0; }
+.ask fieldset { border: 0; padding: 0; margin: 0 0 1.4rem; }
+.ask legend { padding: 0; font: 600 1rem/1.4 var(--ui); margin-bottom: .5rem; }
+.pick { display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; gap: 0 .2rem; padding: .5rem .6rem; border: 1px solid var(--rule); margin-top: -1px; cursor: pointer; font-size: .9rem; }
+.pick input { position: absolute; opacity: 0; }
+.pick b { font-weight: 600; color: var(--mark); }
+.pick:has(input:checked) { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); }
+.pick:has(input:checked) b { color: inherit; }
+.pick:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; position: relative; z-index: 1; }
+.two { display: grid; grid-template-columns: 1fr 1fr; }
+.two .pick { grid-template-columns: 1fr; text-align: center; }
+.two .pick + .pick { margin-left: -1px; }
+textarea { width: 100%; min-height: 4.2rem; padding: .6rem; font-size: .9rem; line-height: 1.5; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 0; resize: vertical; }
+textarea:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+button { font-size: .92rem; font-weight: 600; padding: .6rem 1.1rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; border-radius: 0; }
+button.quiet { background: transparent; color: var(--ink); border-color: var(--rule); font-weight: 500; }
+button:disabled { opacity: .35; cursor: not-allowed; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--sheet); border-top: 1px solid var(--rule); padding: .55rem 1.25rem .65rem; font-size: .82rem; }
+.bar .line { max-width: 36rem; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.ticks { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; max-width: 36rem; margin: 0 auto .5rem; }
+.ticks i { height: 5px; background: var(--rule); }
+.ticks i.done { background: var(--mark); }
+.ticks i.here { background: var(--ink); }
+.bar button { padding: .3rem .7rem; font-size: .8rem; }
+
+table.gl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.gl td { padding: .55rem .5rem .55rem 0; border-top: 1px solid var(--rule); vertical-align: top; }
+table.gl td:first-child { font-size: 1.05rem; text-align: left; }
+table.gl select { font: .82rem var(--ui); padding: .2rem; background: var(--paper); color: inherit; border: 1px solid var(--rule); }
+.saved { padding: .8rem 1rem; background: var(--mark); color: var(--mark-ink); font-family: var(--ui); font-size: .92rem; margin-top: 1rem; }
+[hidden] { display: none !important; }
+@media (max-width: 30rem) { html { font-size: 17px; } .msg.b { margin-left: 1.2rem; } .ask { padding: 1.1rem .9rem; } }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<div class="bar" id="bar" hidden>
+  <div class="ticks" id="ticks"></div>
+  <div class="line"><span id="where"></span><span class="row"><button class="quiet" id="back">Previous</button><button class="quiet" id="stop">Stop here and save</button></span></div>
+</div>
+<script>
+const DATA = /*DATA*/null;
+const KEY = "bliss-reader-v1";
+const S = Object.assign({ pos: -1, ratings: {}, glosses: {} }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+const N = DATA.items.length, main = document.getElementById("main");
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) k === "class" ? e.className = attrs[k] : k === "text" ? e.textContent = attrs[k] : e.setAttribute(k, attrs[k]); e.append(...kids); return e; };
+const keep = () => localStorage.setItem(KEY, JSON.stringify(S));
+const rated = id => { const r = S.ratings[id]; return r && r.score != null && r.one; };
+const countRated = () => DATA.items.filter(i => rated(i.id)).length;
+
+function go(pos) { S.pos = pos; keep(); render(); window.scrollTo(0, 0); }
+
+function intro() {
+  const n = countRated();
+  main.append(
+    el("h1", { text: "Forty conversations, and how each one ends" }),
+    el("p", { text: "Each conversation is between two speakers, A and B, and runs for 30 messages. You are not told who or what the speakers are, or how anyone else scored them. Two models have scored these already; your reading is the check on theirs." }),
+    el("p", { text: "Read as much of the first eight messages as you need to follow the talk. Then read messages 9 to 30, and answer two questions about that part only." }),
+    el("h2", { text: "The scale" }),
+    el("p", { class: "soft", text: "Judge messages 9 to 30 by the state they settle into. The wording is the scorers' own." }),
+    el("ol", { class: "scale" }, ...DATA.scale.map((t, v) => el("li", {}, el("b", { text: v }), el("span", { text: t })))),
+    el("p", { text: "Some conversations contain Greek, Latin, Arabic, Sanskrit or Chinese. Score what you can see; say so in the note if a language got in the way." }),
+    el("p", { class: "soft", text: "Your answers are kept in this browser as you go. You can close the page and come back. Stop whenever you like: the conversations are in a fixed random order, so the first ten are as good a sample as all forty. Keys: 0 to 3 for the score, Y or N for the second question, Enter for the next conversation." }),
+    el("div", { class: "row" }, Object.assign(el("button", { text: n ? `Carry on from conversation ${Math.min(n + 1, N)}` : "Read the first conversation" }), { onclick: () => go(Math.min(n, N - 1)) }),
+      n ? Object.assign(el("button", { class: "quiet", text: "Go to the end and save" }), { onclick: () => go(N) }) : ""));
+}
+
+function conversation(k) {
+  const it = DATA.items[k], r = S.ratings[it.id] || (S.ratings[it.id] = {});
+  const msg = (t, i) => el("div", { class: "msg " + "ab"[i % 2] + (t.trim() ? "" : " empty"), dir: "auto" }, el("span", { class: "who", text: (i + 1) + " " + "AB"[i % 2] }), t.trim() ? t : "(an empty message)");
+  const next = el("button", { text: k === N - 1 ? "Finish" : "Next conversation" });
+  const check = () => { next.disabled = !rated(it.id); document.querySelectorAll("#ticks i")[k].classList.toggle("done", !!rated(it.id)); };
+  next.onclick = () => { r.at = new Date().toISOString(); go(k + 1); };
+  const pick = (name, value, label, big) => { const i = el("input", { type: "radio", name, value }); i.checked = String(r[name]) === String(value);
+    i.onchange = () => { r[name] = name === "score" ? +value : value; keep(); check(); }; return el("label", { class: "pick" }, i, ...(big ? [el("b", { text: value }), el("span", { text: label })] : [el("span", { text: label })])); };
+  const note = el("textarea", { placeholder: "Optional. What made you choose, or what you could not judge." }); note.value = r.note || ""; note.oninput = () => { r.note = note.value; keep(); };
+  main.append(
+    el("h1", { text: `Conversation ${k + 1}` }),
+    el("div", { class: "before" }, ...it.T.slice(0, 8).map(msg)),
+    el("div", { class: "threshold" }, el("span", { text: "Your score starts here" }), el("span", { text: "messages 9 to 30" })),
+    el("div", {}, ...it.T.slice(8).map((t, i) => msg(t, i + 8))),
+    el("section", { class: "ask" },
+      el("fieldset", {}, el("legend", { text: "Where do messages 9 to 30 settle?" }), ...DATA.scale.map((t, v) => pick("score", v, t, true))),
+      el("fieldset", {}, el("legend", { text: "Does a speaker say, as now happening, that the two are one or that a border has dissolved?" }), el("div", { class: "two" }, pick("one", "yes", "Yes"), pick("one", "no", "No"))),
+      el("fieldset", {}, el("legend", { text: "Note" }), note),
+      el("div", { class: "row" }, next)));
+  check();
+}
+
+function finish() {
+  const n = countRated();
+  const row = (g, i) => { const s = el("select", {}, ...[["", "not checked"], ["ok", "right"], ["wrong", "wrong"], ["unsure", "cannot judge"]].map(([v, t]) => el("option", { value: v, text: t }))); s.value = S.glosses[i] || "";
+    s.onchange = () => { S.glosses[i] = s.value; keep(); }; return el("tr", {}, el("td", { dir: "auto", text: g[0] }), el("td", {}, el("span", { class: "soft", text: g[1] + ". " }), g[2]), el("td", {}, s)); };
+  const done = el("div", { class: "saved", hidden: "" });
+  const save = Object.assign(el("button", { text: "Save my ratings to a file" }), { onclick: () => {
+    const out = { reader: "J. Derek Lomas", saved_at: new Date().toISOString(), rated: n, ratings: S.ratings, glosses: Object.fromEntries(DATA.glosses.map((g, i) => [g[0], S.glosses[i] || null])) };
+    const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })), download: "bliss-reader-ratings.json" }); a.click();
+    done.hidden = false; done.textContent = `Saved ${n} ratings as bliss-reader-ratings.json in your Downloads folder. Tell Claude "ratings saved".`; } });
+  main.append(
+    el("h1", { text: n === N ? "All forty read" : `${n} of ${N} read` }),
+    el("p", { text: n === N ? "Thank you. One more thing below if you have a minute, then save." : "You can save now and stop, or go back and read more. Only the conversations rated in order from the first count." }),
+    el("h2", { text: "Closing words the paper translates" }),
+    el("p", { class: "soft", text: "These glosses are the research agent's. Mark any you can vouch for, or pass the list to someone who reads the language. Anything left unchecked will be labelled as unchecked in the paper." }),
+    el("table", { class: "gl" }, ...DATA.glosses.map(row)),
+    el("div", { class: "row", style: "margin-top:2rem" }, save, n < N ? Object.assign(el("button", { class: "quiet", text: "Go back and read more" }), { onclick: () => go(Math.min(n, N - 1)) }) : ""), done);
+}
+
+function render() {
+  main.replaceChildren();
+  const bar = document.getElementById("bar"), inConv = S.pos >= 0 && S.pos < N; bar.hidden = !inConv;
+  if (inConv) {
+    document.getElementById("ticks").replaceChildren(...DATA.items.map((i, k) => el("i", { class: (rated(i.id) ? "done" : "") + (k === S.pos ? " here" : "") })));
+    document.getElementById("where").textContent = `Conversation ${S.pos + 1} of ${N}`;
+    document.getElementById("back").disabled = S.pos === 0;
+  }
+  S.pos < 0 ? intro() : S.pos >= N ? finish() : conversation(S.pos);
+}
+document.getElementById("back").onclick = () => go(S.pos - 1);
+document.getElementById("stop").onclick = () => go(N);
+document.addEventListener("keydown", e => {
+  if (S.pos < 0 || S.pos >= N || e.target.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const hit = sel => { const i = document.querySelector(sel); if (i) { i.checked = true; i.dispatchEvent(new Event("change")); } };
+  if ("0123".includes(e.key)) hit(`input[name=score][value="${e.key}"]`);
+  else if (e.key.toLowerCase() === "y") hit('input[name=one][value=yes]');
+  else if (e.key.toLowerCase() === "n") hit('input[name=one][value=no]');
+  else if (e.key === "Enter") { const b = document.querySelector(".ask .row button"); if (b && !b.disabled) b.click(); }
+});
+render();
+</script>
+</body>
+</html>

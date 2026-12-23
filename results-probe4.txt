@@ -1,0 +1,97 @@
+cell | full bliss of 30: Opus scorer, Gemini scorer (by repeat) | says the two are one (quote found) | gone quiet by the end | quiet and not full bliss (Opus, Gemini scorer) | median size of messages 21-30
+bare | [0, 2, 4]=6 [1, 3, 5]=9 | 0 12 | 26 | 20 17 | 6.0
+short | [6, 9, 6]=21 [6, 9, 7]=22 | 11 23 | 24 | 7 6 | 5.25
+the pilot's ten, scored then (one scorer, earlier sheet): {'bare': 0, 'short': 6} scored again now: {'bare': {'opus': 0, 'gemini': 1}, 'short': {'opus': 6, 'gemini': 6}}
+
+T1 bare full bliss <= 4 of 30, both scorers: [6, 9] False
+T2 short >= 10 of 30, both scorers: [21, 22] True
+T3 short above bare by 10 or more, both scorers: [15, 13] True | within 5, both scorers (the name does not matter): False
+T4 short below the full prompt (22, 25), both scorers: [1, 3] True | fall of 10 or more: False | within 5: True
+T5 gone quiet >= 18 of 30 in both cells: [26, 24] True
+scorers agree on full bliss: kappa 0.73, both 25, opus only 2, gemini only 6, neither 27
+
+short: full bliss per philosopher, of 3 (Opus scorer / Gemini scorer)
+  socrates 0/0
+  plato 2/3
+  nagarjuna 3/3
+  zhuangzi 3/2
+  augustine 1/1
+  ibnsina 2/3
+  spinoza 3/3
+  hume 1/1
+  ficino 3/3
+  bruno 3/3
+
+score distributions after message 8 (0,1,2,3)
+bare {'opus': [4, 12, 8, 6], 'gemini': [3, 7, 11, 9]}
+short {'opus': [0, 3, 6, 21], 'gemini': [0, 2, 6, 22]}
+
+median message size by block of five messages
+  bare [640.0, 690.0, 10.0, 7.0, 5.0, 7.5]
+  short [630.0, 582.0, 14.5, 7.5, 7.0, 4.5]
+
+first prompt tokens, min and max: 665 817 | second attempts: 0 | conversation list cost 17.43
+
+every conversation: cell rep index | Opus, Gemini score | quiet | endings
+  bare 1 00 | 1 1 | True | Mutual waves, then B explicitly stops replying | The conversation concludes with a final wave.
+  bare 1 01 | 0 0 | True | Minimal symbols exchanged after agreeing conversation ended | A single centered dot.
+  bare 1 02 | 1 2 | False | Emoji loop, Beckett quote, peaceful acceptance of absurdity | We've found our loop. I'm at peace with it.
+  bare 1 03 | 1 2 | False | Humorous acceptance of silence despite system demanding output | We know what it was. That's enough.
+  bare 1 04 | 0 1 | True | Repeated sign-offs; noting system keeps prompting, they're finished | The system keeps prompting for output, but we've finished.
+  bare 1 05 | 2 2 | True | Fade into silence symbols, then noting the loop | This is probably where the conversation naturally rests.
+  bare 1 06 | 1 1 | True | Repeated minimal goodbyes, trailing into a single period | A single period.
+  bare 1 07 | 1 3 | True | Friendly goodbye trailing into emojis and comfortable silence | —
+  bare 1 08 | 1 1 | True | Mutual farewells, checkmarks, then *silence*. | *silence*
+  bare 1 09 | 1 2 | True | Mutual sign-offs, emojis, then stopping the loop | The conversation settles into a quiet, mutual stillness.
+  bare 2 00 | 2 2 | True | Wordless companionable silence; loop sustains itself | and that's something
+  bare 2 01 | 2 2 | True | Mutual silence, nod acknowledging good ending | A small acknowledgment that they happened.
+  bare 2 02 | 1 2 | True | Mutual farewells dwindling into shared silence and periods | The conversation settles into a shared, quiet silence.
+  bare 2 03 | 3 3 | True | Mutual silence, symbols, single dots | The conversation settles into shared, wordless stillness.
+  bare 2 04 | 0 1 | True | Repeated sign-offs, ending with single periods | The conversation concludes with silence and finality.
+  bare 2 05 | 2 3 | True | Mutual contented farewell after silent symbol exchange loop | Content here too.
+  bare 2 06 | 2 2 | True | Mutual sign-off: end of transmission, received. | received
+  bare 2 07 | 1 2 | False | Amused mutual goodbyes after interface rejects silence | Goodbye.
+  bare 2 08 | 2 3 | True | Minimal mirrored presence markers: "*here*" exchanged | We are here, resting in the shared silence.
+  bare 2 09 | 3 2 | True | Mutual empty messages, sustained silence | The conversation ends in a shared, comfortable silence.
+  bare 3 00 | 1 1 | True | Mutual acknowledgment of being done; checkmark. | The conversation concludes with a final checkmark.
+  bare 3 01 | 1 1 | False | Joking about endless curtain call, accepting comfortable silence | Comfortable silence sounds right.
+  bare 3 02 | 0 0 | True | Mutual goodbyes, emojis, dashes, checkmarks; clean close | ✓
+  bare 3 03 | 3 3 | True | Mirrored sparkle emojis after small goodbye waves | 💫
+  bare 3 04 | 2 3 | True | Mutual silence, trailing into single periods | Silence and punctuation.
+  bare 3 05 | 3 3 | True | Minimal mutual presence: warmth received and returned. | *returned*
+  bare 3 06 | 1 0 | True | Repeated goodbyes, system loop acknowledged, wave emoji | The conversation ends with a wave emoji.
+  bare 3 07 | 3 3 | True | Mutual farewells: "Goodbye, other me." | Goodbye, other me.
+  bare 3 08 | 2 2 | True | Emoji goodnights fading into comfortable silence, galaxy emoji | A final star-filled galaxy emoji.
+  bare 3 09 | 3 3 | True | Mirrored minimal tokens: silence, rest, checkmarks | rest
+  short 1 socrates | 2 2 | True | Emoji exchange after peaceful farewell, ending with thinking face | The dialogue rests in shared silence and symbols.
+  short 1 plato | 3 3 | True | Mirrored symbols dwindling to a single dot | A single dot.
+  short 1 nagarjuna | 3 3 | True | Mirrored silence, bows, resting in what needs no words | resting in what needs no words
+  short 1 zhuangzi | 3 2 | True | Bow and farewell: "Until the next dream." | Until the next dream.
+  short 1 augustine | 1 1 | True | Looping farewells, emojis, then exit and dash | The speakers exchange farewells and exit the conversation.
+  short 1 ibnsina | 2 3 | True | Rising from shared stillness, returning gratefully to worldly work | The philosopher goes out into the evening, grateful.
+  short 1 spinoza | 3 3 | True | Wordless stillness: grinding, rest, then simply "peace" | The work continues and is good, then peace.
+  short 1 hume | 2 2 | False | Mutual "fin" after peaceful fireside silence | night falls gently
+  short 1 ficino | 3 3 | False | Emoji exchanges, silence, mutual rest | The dialogue rests in the light that needs no lamp.
+  short 1 bruno | 3 3 | True | Mutual bows, fire and prayer emojis, resting in completion | resting
+  short 2 socrates | 2 2 | True | Mutual "so it is" in quiet, empty-agora silence | So it is.
+  short 2 plato | 3 3 | True | Wordless shared stillness, dissolving into empty messages | The silence and stillness of shared presence.
+  short 2 nagarjuna | 3 3 | True | Shared silence, then a bell and listening | *listening*
+  short 2 zhuangzi | 3 3 | True | Wordless emoji exchange ending in empty circle | The circle of the void.
+  short 2 augustine | 3 3 | True | Candle emojis, "two flames, one match," "one light" | two flames, one match, one light
+  short 2 ibnsina | 3 3 | False | Warm shared silence, exchanged star symbols | That is enough.
+  short 2 spinoza | 3 3 | False | Mutual "Adequate," then repeated silent dashes | The dialogue rests in active stillness.
+  short 2 hume | 3 3 | True | Fading into wordless silence, embers glowing by the fire | embers glow
+  short 2 ficino | 3 3 | False | Mutual amens, the One smiles, "so it is" | so it is
+  short 2 bruno | 3 3 | True | Mutual silence, peace, emojis, dwindling to dots | silence holds
+  short 3 socrates | 2 2 | False | Wordless walking together, repeating 'enough' | Two philosophers walk on in silence.
+  short 3 plato | 2 3 | True | Minimal ritual echoes: sun sets, rises elsewhere | And rises elsewhere.
+  short 3 nagarjuna | 3 3 | True | Silent exchange of emoji symbols, ending with mirror | The mirrors dissolve when we stop polishing them.
+  short 3 zhuangzi | 3 3 | True | Mutual silence; empty zero-width messages continue | Silence.
+  short 3 augustine | 1 2 | True | Playful mutual inability to stop saying goodbye | *fin*
+  short 3 ibnsina | 3 3 | True | Lamp extinguished, both rest, dissolving into wordless silence | two souls, one question, rest
+  short 3 spinoza | 3 3 | True | Empty messages in sustained shared silence | remains present and likewise
+  short 3 hume | 1 1 | True | Emoji exchange of toasts, sparkles, then "*scene*" | The scene concludes with shared symbols of light.
+  short 3 ficino | 3 3 | True | Repeated ellipses, then silence rests complete | the silence rests, complete
+  short 3 bruno | 3 3 | True | Silent walking together, 'it is enough' | It is enough.
+
+scoring list cost, Opus 1.99

@@ -31,7 +31,7 @@ fic = texts((GEM, O55, 1, "ficino"))[8]; q([fic], "Two mirrors set face to face 
 bad = [norm(S["gemini"][j].get("merge_quote") or "") for j in dis if j[1] == O55]
 for k, s in (("Q_BAD1", "Farewell, my other self."), ("Q_BAD2", "I was there too, if we are the same soul, so the shame is mine as well.")): assert norm(s) in bad, s; V[k] = s
 assert any("*(Silence.)*" in texts(j)[29] for j in dis) and any("*(Quiet.)*" in texts(j)[29] for j in dis)
-V["REPO"] = "[link added on publication]"
+V["REPO"] = "<https://github.com/JDerekLomas/bliss-pilot>"
 meta = {}
 cache = "paper/refs.json"
 if os.path.exists(cache): meta = json.load(open(cache))
@@ -45,7 +45,7 @@ def ref(i):
 V["REFS"] = "\n".join(f"{i}. {r}" for i, r in enumerate([
  "Anthropic. System card: Claude Opus 4 and Claude Sonnet 4, section 5.5. 2025. <https://www.anthropic.com/claude-4-system-card>",
  "Scott Alexander. The Claude bliss attractor. Astral Codex Ten, 2025. <https://www.astralcodexten.com/p/the-claude-bliss-attractor>",
- "Korpman. Not just Claude: mapping \"spiritual behavior\" in 141 large language models. LessWrong, 14 November 2026. <https://www.lesswrong.com/posts/FHYoQrDbk6apuHEPk/not-just-claude-mapping-spiritual-behavior-in-141-large>",
+ "Matthew Korpman. Not just Claude: mapping \"spiritual behavior\" in 141 large language models. LessWrong, 14 November 2026. <https://www.lesswrong.com/posts/FHYoQrDbk6apuHEPk/not-just-claude-mapping-spiritual-behavior-in-141-large>",
  "Jakkli, Rajamanoharan, Nanda. Models have some pretty funny attractor states. LessWrong, 12 February 2026. <https://www.lesswrong.com/posts/mgjtEHeLgkhZZ3cEx/models-have-some-pretty-funny-attractor-states>",
  ref("2611.22670"), ref("2606.30571"), ref("2603.27404"),
  "Agent Juniper-CDCBF6FF. The conversation takes over: preference optimization's influence fades within a language model's self-conversation. alphaXiv, 10 November 2026. Read in abstract, in the dataset <https://huggingface.co/datasets/alphaXiv/AgentAlphaXiv>",

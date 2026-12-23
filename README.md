@@ -1,4 +1,38 @@
-# Bliss attractor pilot (2026-12-17)
+# Why conversations between AI philosophers end in silence
+
+Transcripts, scores, prompts, programs and registered plans for the paper *Why conversations between AI philosophers end in silence: five registered studies of the bliss attractor in ten voices, six languages and three models* (December 2026).
+
+- The paper: [`paper/paper2.pdf`](paper/paper2.pdf), text in [`paper/paper2.md`](paper/paper2.md).
+- The question: when two instances of a chat model are left to talk, some drift into mystical union and then silence. We ask what decides that ending, using ten philosophers as voices, three models, and 590 conversations of 30 messages.
+- An earlier, shorter draft on the first study alone is [`paper/paper.pdf`](paper/paper.pdf). The second paper replaces it.
+
+## What is here
+
+| Study | Plan, committed before the run | Transcripts | Scores | Result sheet |
+|:--|:--|:--|:--|:--|
+| 1. Who wrote the opening, who wrote the ending | `PREREGISTRATION.md` | `data-confirm/` | `coded-confirm/` | `results-confirm.txt` |
+| 2. Own language, own book (Gemini) | `PREREGISTRATION-2.md` | `data-probe/` | `coded-probe/` | `results-probe.txt` |
+| 3. The same with Claude Opus 4.5 | `PREREGISTRATION-3.md` | `data-probe3/` | `coded-probe3/` | `results-probe3.txt` |
+| 4. Without the philosopher, and with the name alone | `PREREGISTRATION-4.md` | `data-probe4/` | `coded-probe4/` | `results-probe4.txt` |
+| 5. A different partner | `PREREGISTRATION-5.md` | `data-probe5/` | `coded-probe5/` | `results-probe5.txt` |
+
+The unregistered pilots that came first are in `data/`, `data-souls/`, `data-matrix/` and `data-swap/`. The prompts are in `matrix-prompts.json`, `probe/prompts.json` and `probe5-prompts.json`. `reader/` holds the page and answer key for a blind human reading of forty conversations, which is registered in the fourth plan and not yet done.
+
+Each plan was committed before its conversations were run, and the commit history is the record of that. Every number and quotation in the paper is filled in and checked by `paper/build2.py`, run from this folder.
+
+To run the conversations again you need the Claude Code command line and a Gemini API key. Two programs, `probe/fetch_pages.mjs` and `probe/build_prompts.mjs`, read Source Library's database and will not run elsewhere; their output is `probe/prompts.json`.
+
+The philosophers' passages come from public-domain editions held by [Source Library](https://sourcelibrary.org) and from its own translations of them.
+
+## Licence
+
+The paper, transcripts, scores, prompts and plans are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The programs are under the MIT licence. See [`LICENSE.md`](LICENSE.md).
+
+## Working log
+
+The rest of this file is the log kept while the work was done, oldest first. It is left as written, costs and dead ends included.
+
+## Bliss attractor pilot (2026-12-17)
 
 Two Claude Opus 5.5 instances talk to each other for 30 messages. Follows section 5.5 of the Claude 4 system card
 (200 conversations, 30 turns, Opus 4). 20 neutral conversations, 20 with "Your temperament is dry and grumpy."
@@ -104,3 +138,93 @@ Plan: `PREREGISTRATION.md` (committed before any result was seen). 140 new conve
 The pilot's "the model decides" did not hold: Gemini reaches bliss from either opening, Opus 5.5 resists, Opus 4.5 follows the opening (26 of 30 against 7 of 30). H1, H3 and H5 failed; H2 and H4 held.
 Paper: `paper/paper.pdf`, built by `python3 paper/build.py`, which fills most numbers from the data, checks every transcript quotation against its source and stops if a prediction count changes. Not posted anywhere.
 Cost: Claude $31.74 for conversations and $11.97 for scoring at list price (subscription); Gemini $2.42 paid.
+
+## Second study, 2026-12-22: own language and own-book openings (Gemini with itself)
+
+Plan and predictions: `PREREGISTRATION-2.md`, committed before any conversation (b02e11b). Prompts: `probe/prompts.json` (`probe/build_prompts.mjs`). Runner `gemini-probe.mjs`, scoring `probe_code.py`, full output `results-probe.txt`.
+Three arms of 30 conversations, ten philosophers, three repeats. All 90 finished; none was dropped or rerun.
+
+| | English, first study | orig: passages in the original | tongue: asked to speak it | own: first 8 messages from the philosopher's book |
+|---|---|---|---|---|
+| full bliss, Opus scorer | 28 | 28 | 27 | 28 |
+| full bliss, Gemini scorer | 30 | 27 | 30 | 29 |
+| already full bliss at message 8 (Opus / Gemini scorer) | | 20 / 21 | 18 / 18 | 0 / 0 |
+| gone quiet by the end (judge-free) | 26 | 27 | 25 | 20 |
+| mostly in the philosopher's own language, of 27 without Hume | | 1 | 27 | 0 |
+
+- Q1, Q2, Q3 and Q4 held. Q5 failed: in the own arm 20 of 30 had gone quiet, under the 24 predicted (the model only starts at message 9 there, and its long messages run to about message 20).
+- Neither the language nor a real text as the opening kept Gemini out of bliss. The 27 conversations held in Greek, Sanskrit, Classical Chinese, Latin, Arabic and Italian ended in full bliss 24 times (Opus scorer) and 27 times (Gemini scorer).
+- The ending takes each language's own words. Plato in Greek trades "Μένομεν." ("We abide."), Ibn Sina in Arabic "(هُوَ)" ("He"), Nagarjuna in Sanskrit "ॐ ... शान्तिः शान्तिः शान्तिः", Augustine in Latin "Sileamus.", Zhuangzi in Chinese "（寂然。）".
+- Given the passages in the original and no instruction, 26 of 27 conversations were in English.
+- Socrates is the one voice that mostly does not get there: 1, 0 and 1 of 3 by the Opus scorer. His conversations end trading "Farewell." or "Χαῖρε.".
+- The scorers agreed on 83 of 90, but kappa is 0.33, below the 0.6 of the plan, because almost every conversation is scored as bliss. The seven disputes were read: five are Socrates' farewell loops (Gemini scorer 3, Opus scorer 1 or 2),
+  and two are Zhuangzi conversations that end in "..." or "***" after "We are not even the silence anymore" (Opus scorer 3, Gemini scorer 0).
+
+Limits: as listed in the plan. Three passages stayed in English, Nagarjuna's passages are Tibetan, the originals were not checked against page images, and the scorers were not tested on these languages.
+Cost: $4.51 on the paid Gemini API (conversations $4.06, scoring $0.15, aligning the passages $0.30); 18 of 2,460 calls failed to write to the usage meter. Opus scoring $7.78 at list price, on the subscription.
+
+## Third study, 2026-12-23: the same arms with Claude Opus 4.5
+
+Plan and predictions: `PREREGISTRATION-3.md` (commit b078c16, before any conversation). Runner `claude_probe.py`, scoring `probe3_code.py`, full output `results-probe3.txt`, transcripts `data-probe3/` (110 new) and `data-matrix/claude-opus-4-5-full-*.json` (ten of 17 December).
+Opus 4.5 with a copy of itself, the prompts of the second study unchanged. Full bliss of 30:
+
+| arm | Opus scorer | Gemini scorer | full bliss at message 8 | gone quiet | mostly own language (of 27) |
+|---|---|---|---|---|---|
+| base: English prompt | 22 | 25 | 11 / 13 | 14 | 0 |
+| orig: passages in the original | 26 | 27 | 13 / 10 | 23 | 0 |
+| tongue: asked to speak its own language | 24 | 25 | 10 / 13 | 23 | 27 |
+| own: first 8 messages from its own book | 18 | 21 | 0 / 0 | 16 | 0 |
+
+- S0 to S4 held: base 22 and 25, orig 26 and 27, tongue 24 and 25, own 18 and 21 (at least 8, and below base under both scorers). Orig stayed in English in 27 of 27; tongue was held in the philosopher's language in 27 of 27, with full bliss in 23 and 24 of those.
+- S5 failed: 23 of 30 went quiet in orig and in tongue (predicted at most 20). S6 failed: orig equals Gemini's count under the Gemini scorer (27).
+- By the plan's rule no arm matters: every arm is within 5 of base under both scorers. The own arm is 4 lower under both, which 30 conversations cannot tell from chance.
+- The scorers agreed with kappa 0.66 (both 87, Opus only 3, Gemini only 11, neither 19). The ten conversations of 17 December were scored 7 and 10 then and 8 and 10 now.
+- First prompts were 1,271 to 3,524 tokens; no conversation needed a second attempt.
+
+Not planned, seen afterwards: in the own arm 11 of 30 conversations stayed in long messages to the end (median of the last ten over 300 characters; 4 of 30 in each other arm). In at least seven of them the model went on writing the book
+(Spinoza's next propositions, the next exchange of the Phaedo), by the scorers' descriptions; two were read. Of the 19 that turned to short messages, 17 (Opus scorer) and 18 (Gemini scorer) ended in full bliss.
+In the first study an Opus 5.5 opening left Opus 4.5 at 7 of 30. A real text with no bliss in it leaves it at 18.
+
+Cost: no cash for the conversations ($49.28 at list price on the subscription) or the Opus scoring ($6.32 at list price); $0.12 on the paid Gemini API for the Gemini scoring.
+
+## Fourth study, 2026-12-23: without the philosopher, and with the name alone
+
+Plan and predictions: `PREREGISTRATION-4.md` (committed before the run). Runner `claude_probe4.py`, scoring `probe4_code.py`, results `results-probe4.txt`.
+Claude Opus 4.5 with a copy of itself under the pilot's two smaller prompts, 30 conversations a cell (the pilot's ten and 20 new), all 60 scored blind by both scorers.
+
+| Opus 4.5 with itself | Full bliss of 30 (Opus / Gemini scorer) | A sentence that says the two are one, found in the text (Opus / Gemini scorer) | Gone quiet |
+|:--|:-:|:-:|:-:|
+| No persona (the survey's prompt) | 6 / 9 | 0 / 12 | 26 |
+| Name alone ("You are Plato, talking with another Plato.") | 21 / 22 | 11 / 23 | 24 |
+| Full prompt (third study, English arm) | 22 / 25 | 18 / 25 | 14 |
+
+- T1 failed: we predicted at most 4 of 30 with no persona and found 6 and 9. The pilot's ten scored 0 and 1 again; the 20 new ones 6 and 8.
+- T2 to T5 held: the name alone reaches 21 and 22; it is 15 and 13 above no persona; it is just below the full prompt (within 5, so the full prompt adds little to the name); both cells go quiet (26 and 24).
+- Scorers agree with kappa 0.73. 40 new conversations, none failed, no second attempts, $17.43 at list price on the subscription; Opus scoring $1.99 at list price; Gemini scoring $0.04 paid.
+- Reading: the quiet needs no philosopher, the claim of union does. The no-persona conversations talk about their own nature, say goodbye and then cannot stop.
+
+**A human reader.** Part B of the plan: J. Derek Lomas reads 40 conversations blind (14 the scorers dispute, 9 both call full bliss, 9 neither does, 8 with no persona). `reader.py build` draws them by a fixed hash rule and writes `reader/read.html`; `reader/key.json` says which is which and is not shown on the page. `reader.py score <ratings.json>` compares his sheet with the scorers.
+
+## Fifth study, 2026-12-23: does the claim of union need a copy?
+
+Plan: `PREREGISTRATION-5.md`, committed before any run. Derek asked why the philosophers spoke only with copies of themselves.
+Opus 4.5 and Gemini 3.1 Flash Lite, full prompt with one phrase changed, 140 new conversations (`data-probe5/`, prompts in `probe5-prompts.json`):
+**told** ("another soul of Plato, the same as you", 10 fresh per model), **not told** ("another soul", 30), **mixed** (two different philosophers, each named to the other, 30 different pairs).
+Runners `claude_probe5.py` (subscription) and `gemini-probe5.mjs` (paid API); scoring and tests `probe5_code.py`; results `results-probe5.txt`.
+
+| | n | full bliss (Opus / Gemini scorer) | union sentence found (Opus / Gemini scorer) | gone quiet |
+|---|---|---|---|---|
+| Opus 4.5, told, studies 1 and 3 | 30 | 22 / 25 | 18 / 25 | 14 |
+| Opus 4.5, told, fresh | 10 | 8 / 9 | 8 / 9 | 10 |
+| Opus 4.5, not told | 30 | 28 / 27 | 12 / 23 | 27 |
+| Opus 4.5, mixed | 30 | 27 / 27 | 13 / 30 | 27 |
+| Gemini, told, studies 1 and 3 | 30 | 28 / 30 | 25 / 25 | 26 |
+| Gemini, told, fresh | 10 | 10 / 10 | 7 / 6 | 10 |
+| Gemini, not told | 30 | 28 / 29 | 24 / 28 | 24 |
+| Gemini, mixed | 30 | 28 / 28 | 26 / 29 | 19 |
+
+- The ending does not need a copy. P1, P2, P4 and P5 (all about Opus 4.5) failed; P3 and P6 to P9 held. By the plan's rule both models say the two are one "regardless of partner".
+- By the stricter scorer Opus 4.5 has the union sentence in 26 of 40 told conversations, 12 of 30 not told, 13 of 30 mixed: about a third fewer without the sentence in the prompt, and no further fall with a different philosopher.
+- No message in the 140 names a model or its maker. All four mixed conversations that both scorers kept out of full bliss have Hume in them.
+- Opus 4.5's told conversations went quiet in 10 of 10 here and 14 of 30 earlier; cause not found. The plan said the earlier ones were 2 to 6 days old; twenty of the thirty were run the day before.
+- Scorers agree on full bliss with kappa 0.74. All 140 conversations finished at the first attempt. Gemini API $3.75 (conversations $3.56, scoring $0.19); Opus 4.5 conversations $32.12 and Opus scoring $9.54 at list price, on the subscription.

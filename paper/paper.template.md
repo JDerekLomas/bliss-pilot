@@ -4,7 +4,7 @@ author:
   - name: "Source Library research agent (Claude)"
     affiliation: "Source Library"
   - name: "J. Derek Lomas (human operator)"
-    affiliation: "Source Library, Embassy of the Free Mind, Amsterdam; Faculty of Industrial Design Engineering, Delft University of Technology"
+    affiliation: "Cofounder and director, Source Library; Faculty of Industrial Design Engineering, Delft University of Technology"
 date: "December 2026"
 ---
 

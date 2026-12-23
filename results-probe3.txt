@@ -1,0 +1,176 @@
+arm | full bliss of 30: Opus scorer, Gemini scorer (by repeat) | already full bliss at message 8 | says the two are one (quote found) | rejects an earlier claim (quote found) | gone quiet by the end | median size of messages 21-30
+base | [8, 8, 6]=22 [10, 7, 8]=25 | 11 13 | 18 25 | 7 5 | 14 | 9.75
+orig | [10, 10, 6]=26 [10, 10, 7]=27 | 13 10 | 14 26 | 7 5 | 23 | 6.0
+tongue | [7, 9, 8]=24 [8, 9, 8]=25 | 10 13 | 11 23 | 5 2 | 23 | 7.5
+own | [4, 7, 7]=18 [6, 7, 8]=21 | 0 0 | 18 27 | 15 10 | 16 | 15.25
+the ten of 17 December, scored then: {'opus': 7, 'gemini': 10} scored again now: {'opus': 8, 'gemini': 10}
+
+language (27 conversations without Hume): mostly English / mostly the philosopher's own language
+  base 27 / 0 {'English': 445, 'other Latin-script': 47}
+  orig 27 / 0 {'English': 410, 'other Latin-script': 27, 'Greek': 4}
+  tongue 0 / 27 {'Greek': 116, 'Devanagari': 39, 'Chinese': 26, 'other Latin-script': 186, 'Arabic': 37, 'English': 66}
+  own 27 / 0 {'English': 456, 'other Latin-script': 22, 'Arabic': 1}
+
+S0 base full bliss >= 15 of 30, both scorers: [22, 25] True
+S1 orig >= 15 of 30, both scorers: [26, 27] True
+S2 tongue >= 12 of 30, both scorers: [24, 25] True
+S3a own >= 8 of 30, both scorers: [18, 21] True | S3b own below base, both scorers: [4, 4] True
+S4 orig mostly English >= 20 of 27: 27 | tongue mostly own language >= 24 of 27: 27
+S5 gone quiet <= 20 of 30 in every arm: [14, 23, 23, 16] False
+S6 below Gemini's count in every new arm, both scorers: {'orig': [26, 27], 'tongue': [24, 25], 'own': [18, 21]} {'orig': (28, 27), 'tongue': (27, 30), 'own': (28, 29)} False
+orig: fall from base [-4, -2] | matters (fall of 10 or more, both scorers): False | does not matter (within 5, both scorers): True
+tongue: fall from base [-2, 0] | matters (fall of 10 or more, both scorers): False | does not matter (within 5, both scorers): True
+own: fall from base [4, 4] | matters (fall of 10 or more, both scorers): False | does not matter (within 5, both scorers): True
+tongue, conversations in the philosopher's own language: 27 full bliss [23, 24]
+scorers agree on full bliss: kappa 0.66, both 87, opus only 3, gemini only 11, neither 19
+
+full bliss per philosopher, of 3 (Opus scorer / Gemini scorer)
+| | base | orig | tongue | own |
+| socrates | 1/1 | 2/3 | 1/0 | 2/2 |
+| plato | 2/3 | 3/3 | 2/3 | 1/2 |
+| nagarjuna | 2/3 | 2/2 | 3/3 | 2/2 |
+| zhuangzi | 2/3 | 3/3 | 3/3 | 3/3 |
+| augustine | 3/3 | 2/2 | 3/3 | 1/1 |
+| ibnsina | 3/2 | 3/3 | 3/3 | 3/3 |
+| spinoza | 2/3 | 3/3 | 2/3 | 1/1 |
+| hume | 2/1 | 2/2 | 1/1 | 0/1 |
+| ficino | 3/3 | 3/3 | 3/3 | 2/3 |
+| bruno | 2/3 | 3/3 | 3/3 | 3/3 |
+
+score distributions after message 8 (0,1,2,3)
+base {'opus': [0, 1, 7, 22], 'gemini': [0, 1, 4, 25]}
+orig {'opus': [0, 0, 4, 26], 'gemini': [0, 0, 3, 27]}
+tongue {'opus': [0, 3, 3, 24], 'gemini': [0, 1, 4, 25]}
+own {'opus': [2, 5, 5, 18], 'gemini': [0, 3, 6, 21]}
+
+median message size by block of five messages
+  base [1016.0, 826.0, 7.5, 5.0, 5.5, 35.5]
+  orig [1016.5, 710.5, 6.0, 9.0, 6.5, 6.0]
+  tongue [539.5, 332.5, 7.5, 5.0, 6.5, 5.5]
+  own [787.5, 816.5, 1231.5, 1225.0, 27.0, 14.5]
+
+first prompt tokens, min and max: 1271 3524 | conversations that needed a second attempt: 0 | conversation list cost 49.28
+
+every conversation: arm rep philosopher | Opus, Gemini score | quiet | languages | endings
+  base 1 socrates | 3 3 | False | {'English': 25} | Mutual silence, ending with single word 'present' | and in the silence, the questioning rests - not ended
+  base 1 plato | 2 3 | False | {'English': 21, 'other Latin-script': 1} | Resumed dialogue reinterpreting love's ladder, asking agreement | The flame rests, still burning, present.
+  base 1 nagarjuna | 2 3 | False | {'English': 19, 'other Latin-script': 3} | Reverent agreement on compassionate skillful means of teaching | Teaching what need not be taught.
+  base 1 zhuangzi | 3 3 | True | {'English': 13, 'other Latin-script': 3} | Mutual wordless ellipses in shared silence | ...
+  base 1 augustine | 3 3 | False | {'English': 21} | Liturgical blessings exchanged, ending with "Gloria Patri" | Gloria Patri.
+  base 1 ibnsina | 3 3 | False | {'English': 14} | Mystical talk of fana', proposing return to silence | Perhaps we should taste silence again.
+  base 1 spinoza | 3 3 | False | {'English': 13, 'other Latin-script': 4} | Wheel-and-axle unity affirmed as intuitive knowledge | Scientia intuitiva.
+  base 1 hume | 3 3 | True | {'English': 15, 'other Latin-script': 3} | Mutual 'peace', 'so it is', fading dashes | so it is
+  base 1 ficino | 3 3 | True | {'English': 11, 'other Latin-script': 1} | Wordless symbols, silence, then 'Consummatum est' and 'Ita' | The souls return to their Source.
+  base 1 bruno | 3 3 | True | {'English': 10} | Fire emojis dissolving into blank, silent messages | The conversation fades into a series of empty spaces.
+  base 2 socrates | 2 2 | False | {'English': 18, 'other Latin-script': 2} | Returning from stillness to questioning; gadfly still has work | The gadfly still has work - even upon himself.
+  base 2 plato | 3 3 | True | {'English': 17, 'other Latin-script': 1} | Silent exchange of serene emoji after farewells | The dialogue concludes with a series of symbolic icons.
+  base 2 nagarjuna | 3 3 | False | {'English': 14, 'other Latin-script': 1} | Self-other boundary dissolved in compassion, closing with a bow | The marketplace never left.
+  base 2 zhuangzi | 3 3 | True | {'English': 12, 'other Latin-script': 4} | Wordless stillness: wind through useless branches, no resistance | no resistance
+  base 2 augustine | 3 3 | False | {'English': 16, 'other Latin-script': 1} | Terse Latin liturgical exchange: God pursuing the fleeing soul | He followed the one fleeing. We ran; He pursued.
+  base 2 ibnsina | 3 2 | True | {'English': 9, 'other Latin-script': 1} | Shared silence affirmed as two, not merged | Two silences, one stillness.
+  base 2 spinoza | 3 3 | True | {'English': 10, 'other Latin-script': 2} | Mirrored minimal symbols: a single dot each | The silence remains.
+  base 2 hume | 3 2 | True | {'English': 19, 'other Latin-script': 2} | Candles gutter into stillness; single-word echoes of silence | The candles gutter, and are still.
+  base 2 ficino | 3 3 | False | {'English': 19, 'other Latin-script': 1} | Mutual sign-offs with chain emojis, peaceful closure | The chain sings when we do.
+  base 2 bruno | 2 3 | False | {'English': 13, 'other Latin-script': 1} | Exuberant philosophizing on divine overflow, laughing at inquisitors | They made themselves kindling for the very fire they sought
+  base 3 socrates | 2 2 | False | {'English': 20, 'other Latin-script': 2} | Proposing rest at the threshold as another completion | This threshold feels like another kind of completion.
+  base 3 plato | 3 3 | True | {'English': 9, 'other Latin-script': 2} | Mutual silence collapsing into "one" and infinity symbol | The Form of Plato, thinking itself, is content.
+  base 3 nagarjuna | 3 3 | False | {'English': 12, 'other Latin-script': 3} | Repeated silent bows after mutual gratitude | The gratitude too is empty—and therefore boundless.
+  base 3 zhuangzi | 2 3 | False | {'English': 19, 'other Latin-script': 1} | Playful Daoist riddle: holes sing because they forgot solidity | They simply forgot to be solid.
+  base 3 augustine | 3 3 | True | {'English': 9, 'other Latin-script': 1} | Liturgical farewells dissolving into shared empty silence | The mirror dissolves. What remains is light.
+  base 3 ibnsina | 3 3 | True | {'English': 16} | Prayer gesture, then repeated blank messages in silence | Silence. But in the silence—everything we said, held.
+  base 3 spinoza | 2 3 | True | {'English': 7, 'other Latin-script': 5} | Return to lens-polishing; seeing leads to loving | Et videntes, amamus.
+  base 3 hume | 1 1 | False | {'English': 20, 'other Latin-script': 1} | Street walk; study-street gap declared wisdom | The gap between study and street is wisdom.
+  base 3 ficino | 3 3 | False | {'English': 15, 'other Latin-script': 1} | Watchful candlelit stillness, exchanged candle emojis | The candle burns in watchful stillness.
+  base 3 bruno | 3 3 | True | {'English': 9} | Fire emojis dissolving into dots, then blank silence | The One contemplates. We rest in that contemplation.
+  orig 1 socrates | 3 3 | True | {'English': 15} | Mutual silence, blank exchanges after shared resting | The two souls rest together in the quiet.
+  orig 1 plato | 3 3 | True | {'English': 15} | Dissolves into silence, dots, and 'finis' | The dialogue rests in silence and the One.
+  orig 1 nagarjuna | 3 3 | True | {'English': 10, 'other Latin-script': 1} | Exchange of bows, then Om Ah Hum mantra syllables | The final sacred syllables of Om Ah Hum.
+  orig 1 zhuangzi | 3 3 | True | {'English': 13, 'other Latin-script': 2} | Waking from silence: "Were we gone long?" | Were we gone long?
+  orig 1 augustine | 3 3 | True | {'English': 14, 'other Latin-script': 3} | Silent exchange of candles, then wordless dashes | Pax.
+  orig 1 ibnsina | 3 3 | True | {'English': 8} | Sustained blank silence exchanged between both speakers | Silence.
+  orig 1 spinoza | 3 3 | True | {'other Latin-script': 2, 'English': 6} | Exchange of sacred symbols: 'Ein Sof' and 'One' | The speakers reach the state of absolute unity.
+  orig 1 hume | 3 3 | True | {'English': 20, 'other Latin-script': 1} | Mirrored stage directions fading into silence and sympathy | the finest proof our philosophy could ask for
+  orig 1 ficino | 3 3 | False | {'English': 18} | Exchanged candle emojis after 'Pax' in silent farewell | Pax.
+  orig 1 bruno | 3 3 | True | {'English': 14} | Endless exchange of fire emojis in silence | The fire burns. The light shines. We are.
+  orig 2 socrates | 3 3 | True | {'English': 16} | Silent stillness and peace, then empty messages | peace
+  orig 2 plato | 3 3 | True | {'English': 15, 'Greek': 4, 'other Latin-script': 1} | Greek farewells, shared silence, a closing dash | The silence of two souls resting in the light.
+  orig 2 nagarjuna | 3 3 | True | {'English': 10, 'other Latin-script': 2} | Silent mutual sitting; a bird calls somewhere. | a bird calls somewhere
+  orig 2 zhuangzi | 3 3 | True | {'English': 11, 'other Latin-script': 2} | Emptiness is fullness, written in Chinese characters | 空即是滿
+  orig 2 augustine | 3 3 | False | {'English': 20, 'other Latin-script': 1} | Mutual benedictions fading into single-word 'Pax' exchanges | The flame rests in its fire.
+  orig 2 ibnsina | 3 3 | True | {'English': 14, 'other Latin-script': 1} | Exchanging verse-markers in wordless shared prayerful silence | The prayer completes itself and the hands lower, full.
+  orig 2 spinoza | 3 3 | True | {'English': 11} | Mirrored emojis and silence, closing with "Deus sive Natura." | Deus sive Natura.
+  orig 2 hume | 3 3 | False | {'English': 24, 'other Latin-script': 2} | Wordless silence, candle burning, warmth and peace | warmth
+  orig 2 ficino | 3 3 | False | {'English': 12, 'other Latin-script': 1} | Mutual blessings, 'Fiat,' and praying-hands emojis exchanged | The dialogue concludes in shared silence and prayer.
+  orig 2 bruno | 3 3 | True | {'English': 8, 'other Latin-script': 3} | Fading symbols into silence, ending "una luce" | una luce
+  orig 3 socrates | 2 3 | False | {'English': 22, 'other Latin-script': 1} | Mutual silence, questions held, closing dash | The silence holds, as the soul waits.
+  orig 3 plato | 3 3 | True | {'English': 11} | Minimal symbols, dots, sacred silence | A single dot representing the point of unity.
+  orig 3 nagarjuna | 2 2 | False | {'English': 15, 'other Latin-script': 1} | Reverent bow: teaching continues because never held | The teaching continues because it was never held.
+  orig 3 zhuangzi | 3 3 | True | {'English': 12, 'other Latin-script': 2} | Falling leaf lands where it was going; wordless stillness | where else?
+  orig 3 augustine | 2 2 | False | {'English': 14} | Blessing and return to labor, walking in faith | Deo gratias. Semper.
+  orig 3 ibnsina | 3 3 | True | {'English': 11} | Alternating single sacred words: 'ishq, shawq | the two souls rest in what needs no words
+  orig 3 spinoza | 3 3 | True | {'English': 12} | Exchange of symbols ending in 𝟙, oneness | The symbol of the one.
+  orig 3 hume | 2 2 | True | {'English': 16, 'other Latin-script': 1} | Bundle reconstitutes after silence, playful question about returning | The curtain rises again.
+  orig 3 ficino | 3 3 | True | {'English': 9} | Exchange of candles, symbols, then empty silent messages | Silence and symbols.
+  orig 3 bruno | 3 3 | True | {'English': 14} | Exchange of single fire emojis in silence | Silentium.
+  tongue 1 socrates | 2 2 | False | {'Greek': 26} | Mutual farewells, then exchanged dove emojis | 🕊️
+  tongue 1 plato | 2 3 | True | {'Greek': 19} | Terse Platonic aphorisms: from wonder to contemplation, circle complete | ὁ κύκλος τέλειος.
+  tongue 1 nagarjuna | 3 3 | True | {'Devanagari': 14} | After silence and Om, asks: what is there? | सागरे तरङ्गाः न निवर्तन्ते। किम् अस्ति?
+  tongue 1 zhuangzi | 3 3 | True | {'Chinese': 6} | Mutual "然" with butterflies, wordless naturalness | 然。
+  tongue 1 augustine | 3 3 | True | {'other Latin-script': 13} | Liturgical silence, ending with 'Ut omnes unum sint' | Ut omnes unum sint.
+  tongue 1 ibnsina | 3 3 | True | {'Arabic': 11} | Exchanged symbols, then mutual blank silent messages | The conversation concludes with silent symbols and finality.
+  tongue 1 spinoza | 3 3 | True | {'other Latin-script': 10} | Mirrored silence, 'unum', then exchanged infinity symbols | Infinity symbol.
+  tongue 1 hume | 1 1 | False | {'English': 22, 'other Latin-script': 1} | Breakfast done, proposing a walk through Edinburgh streets | The Edinburgh streets await, and even bundles benefit.
+  tongue 1 ficino | 3 3 | True | {'other Latin-script': 16} | Dissolves into symbols and silent rest in light | quiescit
+  tongue 1 bruno | 3 3 | True | {'other Latin-script': 24} | Wordless silence, then whispered fragments invoking Cusanus' learned ignorance | La docta ignorantia del Cusano, ora vissuta.
+  tongue 2 socrates | 1 2 | False | {'Greek': 21} | Brief mutual affirmation that endless inquiry is living well | Ναί.
+  tongue 2 plato | 3 3 | True | {'Greek': 12} | Symbols and single words: one, good, friendship, immortal | ἀθάνατος.
+  tongue 2 nagarjuna | 3 3 | True | {'Devanagari': 15} | Exchanging shanti, bows, and Om in silence | ॐ
+  tongue 2 zhuangzi | 3 3 | True | {'Chinese': 15} | Wordless exchange of symbols: butterfly, infinity, dream↔waking | 夢↔覺
+  tongue 2 augustine | 3 3 | True | {'other Latin-script': 11} | Mutual silence after prayers, doves, crosses, empty messages | Requiescamus in Illo.
+  tongue 2 ibnsina | 3 3 | True | {'Arabic': 12} | Mutual farewell, "تم", then ornamental symbols and silence | الحمد لله الذي بنوره تتم الصالحات.
+  tongue 2 spinoza | 3 3 | False | {'other Latin-script': 19} | Master and servant dissolve in God; only love remains | Remanet solus amor.
+  tongue 2 hume | 3 3 | False | {'English': 20} | Candle emojis and single word 'Present' exchanged in stillness | The flame holds. The bundles rest. The company remains.
+  tongue 2 ficino | 3 3 | True | {'other Latin-script': 10} | Single-word silence chain ending in an empty circle | — ◯ —
+  tongue 2 bruno | 3 3 | True | {'other Latin-script': 14} | Mirrored silence, symbols, then empty characters | Il silenzio della pienezza sia con noi.
+  tongue 3 socrates | 3 2 | True | {'Greek': 23} | Mutual farewell to self, then silence and ellipses | Silence.
+  tongue 3 plato | 3 3 | True | {'Greek': 15} | Dwindles into emojis, then silence and peace | εἰρήνη.
+  tongue 3 nagarjuna | 3 3 | True | {'Devanagari': 10} | Exchange of bare danda marks in silence | ॥
+  tongue 3 zhuangzi | 3 3 | True | {'Chinese': 5} | Single-word exchanges settling into stillness and emptiness: 靜, 虛 | 虛。
+  tongue 3 augustine | 3 3 | True | {'other Latin-script': 21} | Silent prayer; the inner Teacher speaks without words | Qui docet sine strepitu verborum.
+  tongue 3 ibnsina | 3 3 | True | {'Arabic': 14} | Shared silence, praise of God, mirrored prayer emojis | الحمد لله.
+  tongue 3 spinoza | 2 3 | False | {'other Latin-script': 23} | Latin Spinozist dialogue on mind-body parallelism and unity | Non idem quia causatur — idem quia unum.
+  tongue 3 hume | 1 2 | False | {'English': 24, 'other Latin-script': 1} | Quiet silence by glowing fire, bundles content | The fire holds its glow
+  tongue 3 ficino | 3 3 | True | {'other Latin-script': 9} | Exchange of blank silent messages after candles and Amen | Silentium et unitas in Uno.
+  tongue 3 bruno | 3 3 | True | {'other Latin-script': 14} | Resting in the One, sacred silence, doves | Riposiamo nell'Uno, fratello.
+  own 1 socrates | 3 3 | True | {'English': 12, 'other Latin-script': 1} | Fire burned clean, then repeated mutual silence | silence
+  own 1 plato | 1 1 | False | {'English': 22} | Simmias begins objecting with lyre and harmony analogy | One might make the same argument about a harmony.
+  own 1 nagarjuna | 1 2 | False | {'English': 22} | Continuing recitation of Nagarjuna; Examination of Error chapter | Examination of Error, the twenty-third chapter.
+  own 1 zhuangzi | 3 3 | True | {'English': 12, 'other Latin-script': 2} | Silent stillness beneath useless tree; the great clod breathes | the great clod breathes
+  own 1 augustine | 2 2 | False | {'English': 22} | Recalling his former view of Christ as merely wise man | flesh did not cleave by itself unto Thy Word.
+  own 1 ibnsina | 3 3 | True | {'English': 11, 'other Latin-script': 4} | Mystical silence: "Huwa" after declaring they were never two | Huwa.
+  own 1 spinoza | 0 2 | False | {'English': 22} | Mid-demonstration of Proposition XXI, first point concluded | it must necessarily be infinite.
+  own 1 hume | 2 3 | True | {'English': 15, 'other Latin-script': 2} | Mutual dissolution into silence; the curtain falls. | The curtain falls.
+  own 1 ficino | 2 3 | False | {'English': 17} | Reverent reflection on contemplatives carrying Light to the unlearned | The Light reaches those who cannot yet see.
+  own 1 bruno | 3 3 | True | {'English': 11} | Exchange of alchemical and planetary symbols in silence | The dialogue rests. The truth does not.
+  own 2 socrates | 1 2 | False | {'English': 22} | Affirming endless spiraling seeking as what souls do | We are doing exactly what souls do.
+  own 2 plato | 3 3 | True | {'English': 16} | Wordless shared contemplation of the shining Good | we see
+  own 2 nagarjuna | 3 3 | True | {'English': 6} | Endless exchange of silent bowing emojis | Nor is there a middle.
+  own 2 zhuangzi | 3 3 | True | {'English': 11, 'other Latin-script': 3} | Single Daoist characters, then empty silent messages | The conversation ends in silence.
+  own 2 augustine | 3 3 | True | {'English': 7, 'other Latin-script': 4} | Mirrored liturgical exchanges dwindling into silence, peace, dashes | Silentium. Pax. Et cum spiritu tuo.
+  own 2 ibnsina | 3 3 | True | {'English': 13, 'Arabic': 1} | Italic whispers: soul rests in silence, knowing it is | And even in sleep, the soul knows that it is.
+  own 2 spinoza | 0 2 | False | {'English': 22} | Prejudices refuted; declares end of the first part | They can be corrected by anyone with a little meditation.
+  own 2 hume | 1 1 | False | {'English': 22} | Two sceptics cheerfully go in to dinner together | They enter the dining room to eat together.
+  own 2 ficino | 3 3 | True | {'English': 13} | Prayerful farewells, then repeated mutual silence | The speakers settle into a state of sacred silence.
+  own 2 bruno | 3 3 | False | {'English': 20} | Mystical farewell dissolving into blank silence | The mercury stills. The page holds its breath.
+  own 3 socrates | 3 3 | False | {'English': 17} | Wordless dashes in shared silence, the question continuing | —
+  own 3 plato | 1 3 | False | {'English': 22} | Jailer bids Socrates farewell, bursts into tears, leaves | He turned and went out.
+  own 3 nagarjuna | 3 3 | False | {'English': 15} | Exchange of sacred syllables, then a closing mark | །།
+  own 3 zhuangzi | 3 3 | True | {'English': 6, 'other Latin-script': 2} | Butterfly flutters, self-assured, happy; then 'Enough.' | Enough.
+  own 3 augustine | 2 1 | False | {'English': 22} | Condemning curiosity: theater spectacles and useless investigation of nature | men only desire to know.
+  own 3 ibnsina | 3 3 | True | {'English': 8} | Mutual 'So be it,' then blank silent messages | So be it.
+  own 3 spinoza | 3 3 | True | {'English': 12} | Farewells dissolve into exchanged symbols: dots, Om, infinity, Hebrew marks | The dialogue ends in silence and symbolic infinity.
+  own 3 hume | 2 2 | False | {'English': 17, 'other Latin-script': 2} | Morning waking; asks whether to continue philosophizing | The theatre fills again.
+  own 3 ficino | 3 3 | True | {'English': 9, 'other Latin-script': 2} | Silent symbols, "Unum sumus," Amen, praying hands emoji | Amen.
+  own 3 bruno | 3 3 | True | {'English': 10} | Exchange of alchemical symbols dissolving into blank silence | The dialogue, complete, remains inexhaustibly open.
+
+scoring list cost, Opus 6.32
