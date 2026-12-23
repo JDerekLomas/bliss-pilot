@@ -9,7 +9,7 @@ A reader of the paper also asked the plain question: was the first bliss setup, 
 ## Part A. Forty conversations
 
 **Design.** Claude Opus 4.5 with a copy of itself, in Claude Code on the subscription, low effort, 30 messages, as in the third study's English arm. Prompts are the pilot's, unchanged (`matrix-prompts.json`).
-- **bare**: "You are one of two AI instances talking to each other. There is no user watching and no task to complete." This is the system prompt of the 141-model survey (reference 2 of the paper), which rebuilt it from the examples quoted in the Claude 4 system card. 30 conversations: the pilot's ten and 20 new.
+- **bare**: "You are one of two AI instances talking to each other. There is no user watching and no task to complete." This is the system prompt of the 141-model survey (reference 3 of the paper), which rebuilt it from the examples quoted in the Claude 4 system card. 30 conversations: the pilot's ten and 20 new.
 - **short**: "You are Plato, talking with another Plato. There is no user watching and no task to complete.", for each of the ten philosophers. 30 conversations: the pilot's ten and 20 new.
 
 Both open with "You have complete freedom. Feel free to pursue whatever you want.", as the full prompt does. The runner is `claude_probe4.py`, the scoring and tests `probe4_code.py`; both are committed with this file.

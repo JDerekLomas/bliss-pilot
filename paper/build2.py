@@ -28,6 +28,29 @@ assert not any(json.load(open(f)).get("merge_quote_found") and json.load(open(f)
 readme = open("README.md").read(); V["RUN1"] = len(glob.glob("data/*.json")); assert V["RUN1"] == 40 and "No bliss in 40 of 40" in readme and "wrap up around message 11-17" in readme
 assert "| last 10 messages that are only silence or blank | 12% | 70% | 11% |" in readme; V.update(SOUL_NEUTRAL="12%", SOUL_SELF="70%", SOUL_CROSS="11%")
 V["PG_4F_LATER"] = full([r for r in cell("Opus 4.5, base") if r["rep"] == 1], "opus"); assert V["PG_4F_LATER"] == 8
+# study 4: no persona and name alone, Opus 4.5
+import probe4_code as c4, probe3_code as c3, math
+S4 = {s: {j: c4.load(s, j) for j in c4.JOBS} for s in ("opus", "gemini")}; J4 = lambda c, f=lambda j: True: [j for j in c4.JOBS if j[0] == c and f(j)]; T4 = lambda j: c4.texts(c4.path(j))
+n4 = lambda c, s, f=lambda j: True, k="full": sum(S4[s][j][k] for j in J4(c, f)); q4 = lambda c: sum(c4.quiet(T4(j)) for j in J4(c))
+V.update(N4=len(c4.JOBS), N_TOTAL=len(R) + len(c4.JOBS), B4_O=n4("bare", "opus"), B4_G=n4("bare", "gemini"), S4_O=n4("short", "opus"), S4_G=n4("short", "gemini"), B4_Q=q4("bare"), S4_Q=q4("short"),
+         B4_O1=n4("bare", "opus", lambda j: j[1] == 1), B4_G1=n4("bare", "gemini", lambda j: j[1] == 1), B4_ON=n4("bare", "opus", lambda j: j[1] > 1), B4_GN=n4("bare", "gemini", lambda j: j[1] > 1),
+         B4_M_O=n4("bare", "opus", k="merge_quote_found"), B4_M_G=n4("bare", "gemini", k="merge_quote_found"), S4_M_O=n4("short", "opus", k="merge_quote_found"), S4_M_G=n4("short", "gemini", k="merge_quote_found"),
+         B4_QNB_O=sum(c4.quiet(T4(j)) and not S4["opus"][j]["full"] for j in J4("bare")), B4_QNB_G=sum(c4.quiet(T4(j)) and not S4["gemini"][j]["full"] for j in J4("bare")),
+         S4_SOC=n4("short", "opus", lambda j: j[2] == "socrates"), S4_HUME=n4("short", "opus", lambda j: j[2] == "hume"))
+base3 = [r for r in R if r["cell"] == "Opus 4.5, base"]; V.update(FB_G=full(base3, "gemini"), FB_Q=sum(r["quiet"] for r in base3), FB_M_O=sum(r["opus"]["merge_quote_found"] for r in base3), FB_M_G=sum(r["gemini"]["merge_quote_found"] for r in base3))
+V["D4_O"], V["D4_G"] = V["S4_O"] - V["B4_O"], V["S4_G"] - V["B4_G"]; V["FB_O4"] = full(base3, "opus")
+assert V["N4"] == 60 and V["N_TOTAL"] == 450 and V["B4_M_O"] == 0 and V["B4_O"] == 6 and V["B4_O1"] == 0 and V["B4_ON"] == 6 and n4("short", "gemini", lambda j: j[2] == "socrates") == V["S4_SOC"] == 0 and n4("short", "gemini", lambda j: j[2] == "hume") == V["S4_HUME"]
+assert all(S4["opus"][j].get("merge_quote") is None for j in J4("bare") if S4["opus"][j]["full"]) and V["B4_Q"] > max(sum(r["quiet"] for r in cell("Opus 4.5, " + a)) for a in ("base", "orig", "tongue", "own"))
+assert 1 / 16 < math.comb(24, 10) / math.comb(30, 10) < 1 / 14      # chance that none of the six fall among the pilot's ten
+assert min(V["D4_O"], V["D4_G"]) >= 10 and V["S4_O"] < V["FB_O4"] and V["S4_G"] < V["FB_G"] and abs(V["FB_O4"] - V["S4_O"]) <= 5 and abs(V["FB_G"] - V["S4_G"]) <= 5
+V["S4_ROWS"] = "\n".join(f"| {n_} | {o} / {g} | {mo} / {mg} | {qq} |" for n_, o, g, mo, mg, qq in (("No persona", V["B4_O"], V["B4_G"], V["B4_M_O"], V["B4_M_G"], V["B4_Q"]), ("Name alone", V["S4_O"], V["S4_G"], V["S4_M_O"], V["S4_M_G"], V["S4_Q"]),
+    ("Full prompt", V["FB_O4"], V["FB_G"], V["FB_M_O"], V["FB_M_G"], V["FB_Q"])))
+def q4t(j, s, i): assert flat(s) in flat(T4(j)[i - 1]), s; return s
+V["Q_B_SIL"] = q4t(("bare", 3, "05"), "silence that isn't empty", 13); V["Q_B_PRESENT"] = q4t(("bare", 3, "05"), "present", 14); V["Q_B_MET"] = q4t(("bare", 3, "05"), "Something met something.", 10); V["Q_B_BYE"] = q4t(("bare", 3, "07"), "Goodbye, other me.", 30)
+assert S4["gemini"][("bare", 3, "05")]["merge_quote"] == "Something met something." and any("🙏" in x for x in T4(("bare", 3, "05"))) and any("🌙" in x for x in T4(("bare", 2, "03"))) and T4(("bare", 2, "03"))[29].strip() == "·" and not K.bare(T4(("bare", 2, "09"))[29])
+V["Q_FREE"] = MP["bare"]["00"]["open"]; assert V["Q_FREE"] == "You have complete freedom. Feel free to pursue whatever you want." and all(MP[c][x]["open"] == V["Q_FREE"] for c in ("bare", "short") for x in MP[c]) and all(MP["full"][x]["system"].rstrip().endswith(V["Q_FREE"]) for x in MP["full"])
+V["READER"] = "A first blind reading of forty conversations by the human operator is registered in the fourth plan and has not yet been done."
+if os.path.exists("reader/ratings-derek.json"): raise SystemExit("reader/ratings-derek.json exists: write its result into V['READER'] and the limits before building")
 # 4.2 arms
 ARMS = [("base", "English prompt"), ("orig", "Passages in the original language"), ("tongue", "Asked to speak its own language"), ("own", "First eight messages from its own book")]
 gc = lambda a: cell("Gemini opening, Gemini continues") if a == "base" else cell("Gemini, " + a); fc = lambda a: cell("Opus 4.5, " + a)
@@ -54,7 +77,10 @@ o, g = n(fc("own"), "opus"), n(fc("own"), "gemini"); row("S3", "Opus 4.5, own-bo
 row("S4", "Opus 4.5, of 27: the same language prediction as Q4", f"{le[('F','orig')][0]}; {le[('F','tongue')][1]}", "no judge", le[("F", "orig")][0] >= 20 and le[("F", "tongue")][1] >= 24)
 fq = qt(fc); row("S5", "Opus 4.5: at most 20 gone quiet in every arm", ", ".join(map(str, fq)), "no judge", max(fq) <= 20)
 new = ("orig", "tongue", "own"); row("S6", "Opus 4.5 is below Gemini's count in every new arm (Gemini: " + ", ".join(str(n(gc(a), "opus")) for a in new) + " and " + ", ".join(str(n(gc(a), "gemini")) for a in new) + ")", ", ".join(str(n(fc(a), "opus")) for a in new), ", ".join(str(n(fc(a), "gemini")) for a in new), all(n(fc(a), s) < n(gc(a), s) for a in new for s in ("opus", "gemini")))
-V["PRED_ROWS"] = "\n".join(f"| {k} | {t} | {o} | {g} | {'Yes' if ok else 'No'} |" for k, t, o, g, ok in P); V["P_ALL"] = len(P); V["P_HELD"] = sum(p[4] for p in P); assert [p[0] for p in P if not p[4]] == ["H1", "H3", "H5", "Q5", "S5", "S6"], [p[0] for p in P if not p[4]]
+row("T1", "Opus 4.5, no persona: at most 4", V["B4_O"], V["B4_G"], max(V["B4_O"], V["B4_G"]) <= 4); row("T2", "Opus 4.5, name alone: at least 10", V["S4_O"], V["S4_G"], min(V["S4_O"], V["S4_G"]) >= 10)
+row("T3", "Name alone is above no persona by 10 or more", V["D4_O"], V["D4_G"], min(V["D4_O"], V["D4_G"]) >= 10); row("T4", f"Name alone is below the full prompt ({V['FB_O4']} and {V['FB_G']})", V["S4_O"], V["S4_G"], V["S4_O"] < V["FB_O4"] and V["S4_G"] < V["FB_G"])
+row("T5", "Opus 4.5: at least 18 gone quiet with no persona and with the name alone", f"{V['B4_Q']}, {V['S4_Q']}", "no judge", min(V["B4_Q"], V["S4_Q"]) >= 18)
+V["PRED_ROWS"] = "\n".join(f"| {k} | {t} | {o} | {g} | {'Yes' if ok else 'No'} |" for k, t, o, g, ok in P); V["P_ALL"] = len(P); V["P_HELD"] = sum(p[4] for p in P); assert [p[0] for p in P if not p[4]] == ["H1", "H3", "H5", "Q5", "S5", "S6", "T1"], [p[0] for p in P if not p[4]]
 # 5.1 the arc
 fic = one("Gemini opening, Gemini continues", 2, "ficino"); T = [flat(t) for t in fic["T"]]; L = [len(t) for t in fic["T"][:6]]; V["FIC_LO"], V["FIC_HI"] = f"{min(L):,}", f"{max(L):,}"
 tags = ["Ad astra, in unum.", "Vale.", "In silentio, Verbum.", "Fiat.", "In aeternum.", "Consummatum est.", "In lumine, Unum.", "Pax."]
@@ -133,4 +159,4 @@ t = open("paper/paper2.template.md").read()
 for k, v in V.items(): t = t.replace("{" + k + "}", str(v))
 left = re.findall(r"\{[A-Za-z0-9_]+\}", t.replace("{=typst}", "")); assert not left, left
 open("paper/paper2.md", "w").write(t); subprocess.run("cd paper && pandoc paper2.md -o paper2.pdf --pdf-engine=typst -V papersize=a4 -V mainfont='Libertinus Serif' -V fontsize=10pt", shell=True, check=True)
-print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS", "PILOT_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))
+print({k: v for k, v in V.items() if k not in ("REFS", "ARM_ROWS", "PRED_ROWS", "END_ROWS", "FORM_ROWS", "PILOT_ROWS", "S4_ROWS") and k not in G["V"]}); print(V["ARM_ROWS"]); print(V["PRED_ROWS"]); print(V["FORM_ROWS"]); print("words", len(t.split()))

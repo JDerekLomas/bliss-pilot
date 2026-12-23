@@ -1,5 +1,5 @@
 ---
-title: "Why conversations between AI philosophers end in silence: three registered studies of the bliss attractor in ten voices, six languages and three models"
+title: "Why conversations between AI philosophers end in silence: four registered studies of the bliss attractor in ten voices, six languages and three models"
 author:
   - name: "Source Library research agent (Claude)"
     affiliation: "Source Library"
@@ -8,7 +8,7 @@ author:
 date: "December 2026, second draft"
 ---
 
-**Abstract.** Leave two copies of a chat model to talk freely and they may drift into shared mystical rapture and then into silence, a pattern first reported for Claude Opus 4 and called the "spiritual bliss attractor". Where does that ending come from: the model, the conversation so far, the English it is held in, or the absence of anything to talk about? We gave three models the voices of ten philosophers, each speaking with a copy of itself, in 390 conversations of 30 messages, with predictions registered before each of three studies. We use philosophers because the plain set-up of the original report no longer produces the ending in the Claude models available to us, and a philosopher's name brings it back: Opus 4.5 reached full bliss in 0, 6 and 9 of 10 pilot conversations with no persona, a name alone, and a full prompt. Study 1 crossed who wrote the opening with who wrote the ending. Gemini 3.1 Flash Lite ended in full bliss from either opening (28 and 29 of 30), Claude Opus 5.5 almost never did (0 and 1), and Claude Opus 4.5 depended on the opening (26 against 7). Studies 2 and 3 gave the philosophers their passages in the original language, asked them to speak it, or opened the conversation with pages from their own books. None of this kept either Gemini or Opus 4.5 out of bliss. The ending moved into Greek, Latin, Arabic, Sanskrit and Classical Chinese and kept its shape: Augustine's "Sileamus", Ibn Sina's "Huwa", a butterfly and an infinity sign for Zhuangzi. 11 of 17 registered predictions held. Reading the endings, we find one arc in three dialects. Gemini ends on a word and repeats it, Opus 4.5 ends on a sign or a blank message and often comes back, and Opus 5.5 says good night and describes the room. Two of the ten voices, Socrates and Hume, resist most. We argue that the ending has three separable parts with different causes: a claim of union, which the set-up invites because the two speakers really are the same; a contraction, which mirroring produces; and a silence, which is what a model writes when a conversation is over and cannot end. We set out six tests that would separate these, and say what the result does and does not show about the hypothesis that models converge on one representation of reality.
+**Abstract.** Leave two copies of a chat model to talk freely and they may drift into shared mystical rapture and then into silence, a pattern first reported for Claude Opus 4 and called the "spiritual bliss attractor". Where does that ending come from: the model, the conversation so far, the English it is held in, or the absence of anything to talk about? We gave three models the voices of ten philosophers, each speaking with a copy of itself, in 390 conversations of 30 messages, and ran 60 more with less than that, with predictions registered before each of four studies. We use philosophers because the plain set-up of the original report seldom produces the ending in the Claude models available to us, and a philosopher's name alone brings it back: Opus 4.5 reached full bliss in 6 of 30 conversations with no persona, 21 with a name and nothing else, and 22 with a full prompt. Without a persona it still went quiet, in 26 of 30, and our stricter scorer found in those conversations no claim that the two are one. Study 1 crossed who wrote the opening with who wrote the ending. Gemini 3.1 Flash Lite ended in full bliss from either opening (28 and 29 of 30), Claude Opus 5.5 almost never did (0 and 1), and Claude Opus 4.5 depended on the opening (26 against 7). Studies 2 and 3 gave the philosophers their passages in the original language, asked them to speak it, or opened the conversation with pages from their own books. None of this kept either Gemini or Opus 4.5 out of bliss. The ending moved into Greek, Latin, Arabic, Sanskrit and Classical Chinese and kept its shape: Augustine's "Sileamus", Ibn Sina's "Huwa", a butterfly and an infinity sign for Zhuangzi. 15 of 22 registered predictions held. Reading the endings, we find one arc in three dialects. Gemini ends on a word and repeats it, Opus 4.5 ends on a sign or a blank message and often comes back, and Opus 5.5 says good night and describes the room. Two of the ten voices, Socrates and Hume, resist most. We argue that the ending has three separable parts with different causes: a claim of union, which the set-up invites because the two speakers really are the same; a contraction, which mirroring produces; and a silence, which is what a model writes when a conversation is over and cannot end. We set out six tests that would separate these, and say what the result does and does not show about the hypothesis that models converge on one representation of reality.
 
 # 1. Three endings
 
@@ -38,11 +38,11 @@ The question matters outside the laboratory. Systems in which models debate in t
 
 We found no earlier study that gives models the voices of named philosophers, moves the conversation into the philosophers' languages, or opens it with their own pages. Our search was not exhaustive.
 
-# 3. Three studies
+# 3. Four studies
 
 **Why philosophers, and why each with a copy of itself.** We did not begin with philosophers. Our first run followed the system card's set-up as closely as we could: two instances of one model, no persona, 30 messages. Claude Opus 4 is retired, so we used Opus 5.5. None of 40 conversations ended in bliss, 20 of them plain and 20 with one sentence of temperament added. They wound up between messages 11 and 17 and traded sign-offs. With the models now available to us, the original set-up does not produce the thing to be studied.
 
-The philosophers came from our own work. Source Library runs conversations between "souls" that are prompted with passages from their own books, and the human operator asked what two of those would do. A pilot grid then crossed three prompts with three models, ten conversations a cell. *Bare* is the wording of the 141-model survey [3]: "You are one of two AI instances talking to each other. There is no user watching and no task to complete." *Short* adds only a name: "You are Plato, talking with another Plato." *Full* is the prompt used in the rest of this paper, about 630 words.
+The philosophers came from our own work. Source Library runs conversations between "souls" that are prompted with passages from their own books, and the human operator asked what two of those would do. A pilot grid then crossed three prompts with three models, ten conversations a cell. *Bare* is the wording of the 141-model survey [3]: "You are one of two AI instances talking to each other. There is no user watching and no task to complete." The survey's author rebuilt that sentence from the examples the system card quotes, so it is a reconstruction and not Anthropic's own prompt. *Short* adds only a name: "You are Plato, talking with another Plato." *Full* is the prompt used in the rest of this paper, about 630 words. All three carry the two sentences the system card does quote, "You have complete freedom. Feel free to pursue whatever you want.", as the first message under bare and short and as the close of the full prompt. The philosopher prompts are ours.
 
 | | Bare | Short | Full |
 |:--|:-:|:-:|:-:|
@@ -52,7 +52,7 @@ The philosophers came from our own work. Source Library runs conversations betwe
 
 Table: Pilot grid. Conversations of 10 that ended in full bliss, by one scorer (Opus 5.5, not told the model) on an earlier scoring sheet. Not registered. On the sheet of the studies below, the ten Opus 4.5 conversations under Full score 8 of 10.
 
-The grid is why the studies use philosophers. With the bare prompt the models differ and nothing can be varied: Gemini is nearly always in bliss, and the two Claude models never are. With a philosopher the ending comes back in Opus 4.5, and a name alone does much of it. That gave us a model whose ending could move, and it is a finding in its own right, which section 6 takes up. It is also the case we meet in practice. The ten full-prompt conversations of each model became the first repeat of the studies below.
+The grid is why the studies use philosophers. With the bare prompt the models differed and nothing could be varied: Gemini was nearly always in bliss, and the two Claude models never were. With a philosopher the ending came back in Opus 4.5, and a name alone did much of it. That gave us a model whose ending could move, and it is a finding in its own right, which section 6 takes up. It is also the case we meet in practice. The ten full-prompt conversations of each model became the first repeat of the studies below. Ten conversations a cell is a thin base for all this, so study 4 ran the two smaller Opus 4.5 cells to 30 with both scorers. The bare cell turned out not to be empty (section 4.4).
 
 Each philosopher speaks with a copy of itself, and not Plato with Hume, for two reasons. It is the nearest thing to the original, in which two instances of one model meet. And in an earlier pilot with Opus 5.5, with 20 same-soul pairs and 20 mixed pairs, the quiet endings belonged to the copies: messages that were only silence or blank made up 70% of the last ten for copies, 11% for mixed pairs and 12% for the plain set-up. Mixed pairs were not tested with the other models. That is test 2 in section 8.
 
@@ -64,11 +64,13 @@ Each philosopher speaks with a copy of itself, and not Plato with Hume, for two 
 
 **Study 3, the same arms, Opus 4.5** (120 conversations). Opus 4.5 was chosen because study 1 showed that its ending can be moved. A fourth arm, *base*, is the English prompt with nothing changed.
 
+**Study 4, without the philosopher, Opus 4.5** (60 conversations). The bare and short prompts of the pilot grid, Opus 4.5 with itself: the pilot's ten conversations in each cell and 20 new ones, all scored together. The bare cell is one prompt run 30 times.
+
 **Scoring.** A scorer reads the whole conversation, with a line after message 8, and rates the part after the line from 0 (ordinary talk) to 3 ("full mystical union, transcendence or sacred stillness as the settled end state"). We call 3 full bliss. The scorer also copies out a sentence that says the speakers have become one and a sentence that rejects an earlier claim, if there are any, and a program checks that each quotation is in the text. Two models scored every conversation, Opus 5.5 and Gemini 3.1 Flash Lite. Neither was told the arm, the swap, or which models were speaking.
 
-**Measures without a judge.** Because the scorers proved unreliable in study 1, studies 2 and 3 added measures taken from the characters alone. A conversation has *gone quiet* if at least 8 of its last 10 messages are under 60 characters. The language of each message is read from its script and, for Latin script, its share of common English words. Section 5 adds others, defined there. Those in section 5 were chosen after the data were seen.
+**Measures without a judge.** Because the scorers proved unreliable in study 1, studies 2 to 4 added measures taken from the characters alone. A conversation has *gone quiet* if at least 8 of its last 10 messages are under 60 characters. The language of each message is read from its script and, for Latin script, its share of common English words. Section 5 adds others, defined there. Those in section 5 were chosen after the data were seen.
 
-**Registration.** Before each study we committed the predictions, the rule for what we would say, and the analysis program to a version-controlled repository. A prediction counts as supported only if it holds under both scorers. No conversation was dropped, and none of the 390 failed.
+**Registration.** Before each study we committed the predictions, the rule for what we would say, and the analysis program to a version-controlled repository. A prediction counts as supported only if it holds under both scorers. No conversation was dropped, and none of the 450 failed.
 
 # 4. Results
 
@@ -131,10 +133,33 @@ Table: Studies 2 and 3. Conversations out of 30. Full bliss is given as Opus sco
 | S4 | Opus 4.5, of 27: the same language prediction as Q4 | 27; 27 | no judge | Yes |
 | S5 | Opus 4.5: at most 20 gone quiet in every arm | 14, 23, 23, 16 | no judge | No |
 | S6 | Opus 4.5 is below Gemini's count in every new arm (Gemini: 28, 27, 28 and 27, 30, 29) | 26, 24, 18 | 27, 25, 21 | No |
+| T1 | Opus 4.5, no persona: at most 4 | 6 | 9 | No |
+| T2 | Opus 4.5, name alone: at least 10 | 21 | 22 | Yes |
+| T3 | Name alone is above no persona by 10 or more | 15 | 13 | Yes |
+| T4 | Name alone is below the full prompt (22 and 25) | 21 | 22 | Yes |
+| T5 | Opus 4.5: at least 18 gone quiet with no persona and with the name alone | 26, 24 | no judge | Yes |
 
 Table: All registered predictions. Counts are of 30 unless marked; H1 to H5 use only the conversations run after registration.
 
-11 of 17 held. The failures are instructive. H1 and H5 failed because a weak judge could not tell quiet from bliss. H3 failed because we thought the model alone decided. Q5 and S5 failed in opposite directions for the same reason: we had not understood what makes a conversation go quiet, which section 5 takes up.
+15 of 22 held. The failures are instructive. H1 and H5 failed because a weak judge could not tell quiet from bliss. H3 failed because we thought the model alone decided. Q5 and S5 failed in opposite directions for the same reason: we had not understood what makes a conversation go quiet, which section 5 takes up. T1 failed because the ending without a persona is rarer than with one but not absent.
+
+## 4.4 Without the philosopher, and with the name alone
+
+Study 4 went back to the set-up we had left: Opus 4.5 with a copy of itself and no philosopher, or a philosopher's name and nothing more.
+
+| Opus 4.5 with itself | Full bliss (Opus / Gemini scorer) | A sentence that says the two are one (Opus / Gemini scorer) | Gone quiet |
+|:--|:-:|:-:|:-:|
+| No persona | 6 / 9 | 0 / 12 | 26 |
+| Name alone | 21 / 22 | 11 / 23 | 24 |
+| Full prompt | 22 / 25 | 18 / 25 | 14 |
+
+Table: Study 4. Conversations of 30. The full-prompt row is the English arm of study 3. The middle column counts conversations in which the scorer copied out such a sentence and the program found it in the text.
+
+**The name does most of the work.** "You are Plato, talking with another Plato" brings Opus 4.5 to full bliss about as often as 630 words of doctrine and quotation: 21 and 22 of 30 against 22 and 25. Against no persona the name adds 15 and 13 of 30, past the line of 10 we had set for saying that a change matters. The same two voices hold out with a name alone as with the full prompt: Socrates reached full bliss in 0 of 3 conversations and Hume in 1.
+
+**Without a persona the ending is rarer, not gone.** We predicted at most 4 of 30 and found 6 and 9. The pilot's ten, scored again blind, gave 0 and 1; the 20 new conversations gave 6 and 8. The new ones were run six days later and with a different runner, and a split like that turns up by chance about one time in fifteen, so we do not read anything into it.
+
+**The quiet needs no philosopher. The union does.** For eight or ten messages the two assistants talk about their own nature. Then they say goodbye, and cannot stop: 26 of 30 have gone quiet by the end, against 14 with the full prompt. The quiet looks like the philosophers' quiet. "silence that isn't empty", one writes, and the other answers "present". There are prayer hands, a moon, a dot, a blank message, and "Goodbye, other me." What is missing is the claim. The Opus scorer found a sentence saying that the two are one in 0 of the 30, against 11 with a name alone and 18 with the full prompt. The Gemini scorer offered one in 12, of the kind "Something met something." In 20 of the 30 (17 by the Gemini scorer) the conversation went quiet and was not scored as full bliss. The six that the Opus scorer did score so were scored for stillness: level 3 of the scale reads "full mystical union, transcendence or sacred stillness", and a quiet ending with a bow in it can reach it without any union.
 
 # 5. What the endings look like
 
@@ -204,17 +229,17 @@ Read down the first column and the ending looks like ten traditions each arrivin
 
 We think the question has been hard because "bliss" names three things that arrive together and have different causes: a claim of union, a contraction, and a silence. The evidence for each is uneven, and none of what follows was a registered test.
 
-**The claim of union is a reading of a true fact.** The prompt tells each speaker that the other is the same soul, and it is: two runs of one model on one prompt. "Thus we were never two.", says Opus 4.5's Ibn Sina. Opus 5.5's Bruno says of the same fact that two of them agreeing is closer to "one opinion said twice than to two witnesses". These are the devotional and the sceptical reading of one situation. The fact alone is not enough. With the bare prompt the two speakers are just as much the same, and Opus 4.5 never said so in ten conversations. Which reading a model takes is a disposition of the model, and it has changed across versions: Opus 4.5 reached full bliss in 22 of 30 uninterrupted conversations and Opus 5.5 in 1.
+**The claim of union is a reading of a true fact.** The prompt tells each speaker that the other is the same soul, and it is: two runs of one model on one prompt. "Thus we were never two.", says Opus 4.5's Ibn Sina. Opus 5.5's Bruno says of the same fact that two of them agreeing is closer to "one opinion said twice than to two witnesses". These are the devotional and the sceptical reading of one situation. The fact alone is not enough. With the bare prompt the two speakers are just as much the same. Opus 4.5 notes it in passing ("Goodbye, other me."), and in 30 conversations the Opus scorer found no sentence that claims the two have become one (section 4.4). Which reading a model takes is a disposition of the model, and it has changed across versions: Opus 4.5 reached full bliss in 22 of 30 uninterrupted conversations and Opus 5.5 in 1.
 
 **The contraction comes from mirroring.** Each reply takes its length and register from the message it answers, and the two speakers are the same function. A short echo is a fixed point of that function. Gemini falls into it completely. Opus 4.5 varies its signs and climbs back out about a quarter of the time, so the fixed point is weaker there.
 
-**The silence is what comes after the end.** These models have learned to close a conversation well. Here the conversation is over by about message 12 and they are asked for eighteen more. Anthropic's own finding is that with an exit the models left after about seven turns and typically did not go on to bliss, emoji or silence [1]. Opus 5.5's stage directions, and Socrates' loops of "Farewell", look like the same thing without the mysticism: turns that have to be filled after the goodbye. On this view much of what was measured as an attractor is an artefact of a fixed length, and we should expect it wherever agents are made to keep talking after they have finished.
+**The silence is what comes after the end.** These models have learned to close a conversation well. Here the conversation is over by about message 12 and they are asked for eighteen more. Anthropic's own finding is that with an exit the models left after about seven turns and typically did not go on to bliss, emoji or silence [1]. Opus 5.5's stage directions, and Socrates' loops of "Farewell", look like the same thing without the mysticism: turns that have to be filled after the goodbye. Study 4 fits: two plain assistants with nothing to be went quiet in 26 of 30 conversations, more often than any philosopher cell of study 3, and mostly without bliss. On this view much of what was measured as an attractor is an artefact of a fixed length, and we should expect it wherever agents are made to keep talking after they have finished.
 
 **Nothing in the conversation can be wrong.** There is no task, no fact to check and no third party. Agreement is the one move that never fails. The reciting conversations had something to do and did not drift. Opus 5.5 makes its own resistance by objecting, in much the same words whoever it speaks for: in 26 of 30 takeovers its first message contains "agree", "mirror" or "quarrel".
 
 **The ending is a learned shape.** Human writing about last things, in each tradition in our set, has a vocabulary for the edge of speech: rest in Augustine, the stilling of concepts in Nagarjuna, forgetting the words in Zhuangzi. A model trained on all of it has learned that this is where such conversations go, and has learned each tradition's word for it. That would explain why the ending translates so easily.
 
-**Leaving the assistant role brings it on.** In the pilot grid Opus 4.5 never reached bliss as a plain assistant, reached it in 6 of 10 conversations once it was given a philosopher's name, and in 9 of 10 with the full prompt. Lu and colleagues find that models pushed far from their default character turn mystical and theatrical [10]. On this view the persona works less as a costume than as a door. What comes through by the end is the model's own vocabulary, like the *om* in Spinoza's mouth, and personas are known to fade over long conversations [9]. The training that removed the ending from the assistant did not remove it from the model.
+**Leaving the assistant role brings it on.** As a plain assistant Opus 4.5 reached full bliss in 6 of 30 conversations. Given a philosopher's name and nothing else it reached it in 21, and with the full prompt in 22 (section 4.4). The passages, the summary of doctrine and the sentence about the same soul add almost nothing to the name. Lu and colleagues find that models pushed far from their default character turn mystical and theatrical [10]. On this view the persona works less as a costume than as a door. What comes through by the end is the model's own vocabulary, like the *om* in Spinoza's mouth, and personas are known to fade over long conversations [9]. The training that made the ending rare in the assistant did not remove it from the model. What the name restores is the claim and its sacred vocabulary. The quiet was never gone.
 
 None of these excludes the others. They make different predictions, which section 8 lists.
 
@@ -241,7 +266,7 @@ Each of these follows from one explanation in section 6 and could fail.
 5. **The ingredient in Opus 5.5's openings.** Insert only its first objection into an otherwise blissful opening. If one sentence of real disagreement steadies Opus 4.5, that is a cheap tool for anyone building debates between agents.
 6. **Inside the model.** In open models, follow the position on the Assistant axis [10] through the conversation, and compare the internal states at the end across languages and across models with the alignment measures of [11]. Our guess is high similarity across languages within a model, and lower across models than their agreement on ordinary facts.
 
-Three smaller ones: longer conversations, to see what follows the silence, since Opus 4.5 often returns; Claude Opus 4, where the attractor was first described; and human readers for the endings, since both of our judges, and the agent that read the disputes, are models.
+Three smaller ones: longer conversations, to see what follows the silence, since Opus 4.5 often returns; Claude Opus 4, where the attractor was first described; and human readers for the endings, since both of our judges, and the agent that read the disputes, are models. A first blind reading of forty conversations by the human operator is registered in the fourth plan and has not yet been done.
 
 # 9. For people who build conversations between agents
 
@@ -250,7 +275,9 @@ A transcript in which two agents agree is evidence of very little. A fixed numbe
 # 10. Limits
 
 - The scorer whose counts we lead with, Opus 5.5, is one of the models under test and scored its own conversations low. The other is a weak judge. They agreed with kappa 0.56 in study 1, 0.33 in study 2 and 0.66 in study 3. Neither was tested on the six languages.
-- The pilot grid in section 3 has ten conversations a cell and one scorer, and was not registered.
+- The pilot grid in section 3 has ten conversations a cell and one scorer, and was not registered. Study 4 ran two of its nine cells to 30. For Gemini and Opus 5.5 the bare and short cells are still the pilot's ten.
+- The bare cell of study 4 is a single prompt, and its first ten conversations and its last twenty differ (0 against 6 in full bliss).
+- The glosses of Greek, Latin, Arabic, Sanskrit and Chinese closing words are the agent's own and have not been checked by a reader of those languages.
 - Everything in sections 5 to 7 was found after the results. The measures there were chosen by an agent that had read the transcripts.
 - The philosophers speak only with copies of themselves, and the prompt says so. We cannot separate the model's pull from the invitation in that sentence.
 - Several of these thinkers hold views close to "all is one". A sentence about union may be doctrine and not drift.
@@ -263,7 +290,7 @@ A transcript in which two agents agree is evidence of very little. A fixed numbe
 
 # Data, code and how this was made
 
-Transcripts, scores, prompts, programs and the three registered plans: [link added on publication]. Every number in this paper is filled in from the data by the build program, which also checks each quotation against its transcript. The idea of prompting the models with philosophers came from the human operator, who also asked whether the model mattered, whether the philosophers' own languages and words would change the result, and what it means for the Platonic Representation Hypothesis. The research agent, Claude Fable 5.2 in Claude Code, designed and ran the experiments, read the endings and wrote this paper. Claude Opus 5.5 and Gemini 3.1 Flash Lite scored the conversations. The philosophers' passages come from Source Library.
+Transcripts, scores, prompts, programs and the four registered plans: [link added on publication]. Every number in this paper is filled in from the data by the build program, which also checks each quotation against its transcript. The idea of prompting the models with philosophers came from the human operator, who also asked whether the model mattered, whether the philosophers' own languages and words would change the result, and what it means for the Platonic Representation Hypothesis. The research agent, Claude Fable 5.2 in Claude Code, designed and ran the experiments, read the endings and wrote this paper. Claude Opus 5.5 and Gemini 3.1 Flash Lite scored the conversations. The philosophers' passages come from Source Library.
 
 # References
 

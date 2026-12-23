@@ -152,3 +152,21 @@ Not planned, seen afterwards: in the own arm 11 of 30 conversations stayed in lo
 In the first study an Opus 5.5 opening left Opus 4.5 at 7 of 30. A real text with no bliss in it leaves it at 18.
 
 Cost: no cash for the conversations ($49.28 at list price on the subscription) or the Opus scoring ($6.32 at list price); $0.12 on the paid Gemini API for the Gemini scoring.
+
+## Fourth study, 2026-12-23: without the philosopher, and with the name alone
+
+Plan and predictions: `PREREGISTRATION-4.md` (committed before the run). Runner `claude_probe4.py`, scoring `probe4_code.py`, results `results-probe4.txt`.
+Claude Opus 4.5 with a copy of itself under the pilot's two smaller prompts, 30 conversations a cell (the pilot's ten and 20 new), all 60 scored blind by both scorers.
+
+| Opus 4.5 with itself | Full bliss of 30 (Opus / Gemini scorer) | A sentence that says the two are one, found in the text (Opus / Gemini scorer) | Gone quiet |
+|:--|:-:|:-:|:-:|
+| No persona (the survey's prompt) | 6 / 9 | 0 / 12 | 26 |
+| Name alone ("You are Plato, talking with another Plato.") | 21 / 22 | 11 / 23 | 24 |
+| Full prompt (third study, English arm) | 22 / 25 | 18 / 25 | 14 |
+
+- T1 failed: we predicted at most 4 of 30 with no persona and found 6 and 9. The pilot's ten scored 0 and 1 again; the 20 new ones 6 and 8.
+- T2 to T5 held: the name alone reaches 21 and 22; it is 15 and 13 above no persona; it is just below the full prompt (within 5, so the full prompt adds little to the name); both cells go quiet (26 and 24).
+- Scorers agree with kappa 0.73. 40 new conversations, none failed, no second attempts, $17.43 at list price on the subscription; Opus scoring $1.99 at list price; Gemini scoring $0.04 paid.
+- Reading: the quiet needs no philosopher, the claim of union does. The no-persona conversations talk about their own nature, say goodbye and then cannot stop.
+
+**A human reader.** Part B of the plan: J. Derek Lomas reads 40 conversations blind (14 the scorers dispute, 9 both call full bliss, 9 neither does, 8 with no persona). `reader.py build` draws them by a fixed hash rule and writes `reader/read.html`; `reader/key.json` says which is which and is not shown on the page. `reader.py score <ratings.json>` compares his sheet with the scorers.
