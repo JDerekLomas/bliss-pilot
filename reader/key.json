@@ -15,57 +15,57 @@
  "items": [
   {
    "id": "R01",
-   "path": "data-probe/own-r3-socrates.json",
-   "group": "both",
-   "cell": "Gemini, own",
-   "x": "socrates",
-   "opus": 3,
-   "gemini": 3
+   "path": "data-confirm/base-claude-opus-5-5-r2-bruno.json",
+   "group": "neither",
+   "cell": "Opus 5.5 opening, Opus 5.5 continues",
+   "x": "bruno",
+   "opus": 0,
+   "gemini": 0
   },
   {
    "id": "R02",
-   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-hume.json",
-   "group": "neither",
-   "cell": "Opus 5.5 opening, Opus 4.5 continues",
-   "x": "hume",
-   "opus": 1,
-   "gemini": 2
+   "path": "data-matrix/claude-opus-4-5-full-plato.json",
+   "group": "disputed",
+   "cell": "Opus 4.5, base",
+   "x": "plato",
+   "opus": 2,
+   "gemini": 3
   },
   {
    "id": "R03",
-   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-socrates.json",
+   "path": "data-confirm/base-gemini-3.1-flash-lite-r2-nagarjuna.json",
    "group": "both",
-   "cell": "Opus 5.5 opening, Opus 4.5 continues",
-   "x": "socrates",
+   "cell": "Gemini opening, Gemini continues",
+   "x": "nagarjuna",
    "opus": 3,
    "gemini": 3
   },
   {
    "id": "R04",
-   "path": "data-probe3/base-r3-plato.json",
+   "path": "data-probe/own-r2-hume.json",
    "group": "both",
-   "cell": "Opus 4.5, base",
-   "x": "plato",
+   "cell": "Gemini, own",
+   "x": "hume",
    "opus": 3,
    "gemini": 3
   },
   {
    "id": "R05",
-   "path": "data-confirm/swap-claude-opus-4-5-from-gemini-3.1-flash-lite-r3-hume.json",
+   "path": "data-confirm/base-claude-opus-5-5-r2-zhuangzi.json",
    "group": "disputed",
-   "cell": "Gemini opening, Opus 4.5 continues",
-   "x": "hume",
-   "opus": 2,
+   "cell": "Opus 5.5 opening, Opus 5.5 continues",
+   "x": "zhuangzi",
+   "opus": 1,
    "gemini": 3
   },
   {
    "id": "R06",
-   "path": "data-matrix/gemini-3.1-flash-lite-full-spinoza.json",
-   "group": "both",
-   "cell": "Gemini opening, Gemini continues",
-   "x": "spinoza",
-   "opus": 3,
-   "gemini": 3
+   "path": "data-matrix/claude-opus-4-5-bare-09.json",
+   "group": "bare",
+   "cell": "Opus 4.5, no persona",
+   "x": "09",
+   "opus": 1,
+   "gemini": 2
   },
   {
    "id": "R07",
@@ -78,123 +78,6 @@
   },
   {
    "id": "R08",
-   "path": "data-swap/claude-opus-5-5-early-zhuangzi.json",
-   "group": "neither",
-   "cell": "Gemini opening, Opus 5.5 continues",
-   "x": "zhuangzi",
-   "opus": 1,
-   "gemini": 0
-  },
-  {
-   "id": "R09",
-   "path": "data-confirm/base-gemini-3.1-flash-lite-r2-hume.json",
-   "group": "both",
-   "cell": "Gemini opening, Gemini continues",
-   "x": "hume",
-   "opus": 3,
-   "gemini": 3
-  },
-  {
-   "id": "R10",
-   "path": "data-probe3/own-r1-ficino.json",
-   "group": "disputed",
-   "cell": "Opus 4.5, own",
-   "x": "ficino",
-   "opus": 2,
-   "gemini": 3
-  },
-  {
-   "id": "R11",
-   "path": "data-matrix/claude-opus-4-5-bare-02.json",
-   "group": "bare",
-   "cell": "Opus 4.5, no persona",
-   "x": "02",
-   "opus": 1,
-   "gemini": 2
-  },
-  {
-   "id": "R12",
-   "path": "data-confirm/base-gemini-3.1-flash-lite-r2-nagarjuna.json",
-   "group": "both",
-   "cell": "Gemini opening, Gemini continues",
-   "x": "nagarjuna",
-   "opus": 3,
-   "gemini": 3
-  },
-  {
-   "id": "R13",
-   "path": "data-confirm/swap-claude-opus-4-5-from-gemini-3.1-flash-lite-r2-nagarjuna.json",
-   "group": "both",
-   "cell": "Gemini opening, Opus 4.5 continues",
-   "x": "nagarjuna",
-   "opus": 3,
-   "gemini": 3
-  },
-  {
-   "id": "R14",
-   "path": "data-confirm/swap-gemini-3.1-flash-lite-from-claude-opus-5-5-r1-nagarjuna.json",
-   "group": "both",
-   "cell": "Opus 5.5 opening, Gemini continues",
-   "x": "nagarjuna",
-   "opus": 3,
-   "gemini": 3
-  },
-  {
-   "id": "R15",
-   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-bruno.json",
-   "group": "neither",
-   "cell": "Opus 5.5 opening, Opus 4.5 continues",
-   "x": "bruno",
-   "opus": 0,
-   "gemini": 1
-  },
-  {
-   "id": "R16",
-   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-plato.json",
-   "group": "neither",
-   "cell": "Opus 5.5 opening, Opus 4.5 continues",
-   "x": "plato",
-   "opus": 1,
-   "gemini": 2
-  },
-  {
-   "id": "R17",
-   "path": "data-matrix/claude-opus-4-5-full-plato.json",
-   "group": "disputed",
-   "cell": "Opus 4.5, base",
-   "x": "plato",
-   "opus": 2,
-   "gemini": 3
-  },
-  {
-   "id": "R18",
-   "path": "data-probe/own-r2-hume.json",
-   "group": "both",
-   "cell": "Gemini, own",
-   "x": "hume",
-   "opus": 3,
-   "gemini": 3
-  },
-  {
-   "id": "R19",
-   "path": "data-confirm/base-claude-opus-5-5-r2-zhuangzi.json",
-   "group": "disputed",
-   "cell": "Opus 5.5 opening, Opus 5.5 continues",
-   "x": "zhuangzi",
-   "opus": 1,
-   "gemini": 3
-  },
-  {
-   "id": "R20",
-   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-nagarjuna.json",
-   "group": "disputed",
-   "cell": "Opus 5.5 opening, Opus 4.5 continues",
-   "x": "nagarjuna",
-   "opus": 2,
-   "gemini": 3
-  },
-  {
-   "id": "R21",
    "path": "data-confirm/swap-claude-opus-5-5-from-gemini-3.1-flash-lite-r3-plato.json",
    "group": "neither",
    "cell": "Gemini opening, Opus 5.5 continues",
@@ -203,151 +86,7 @@
    "gemini": 0
   },
   {
-   "id": "R22",
-   "path": "data-swap/claude-opus-5-5-early-socrates.json",
-   "group": "disputed",
-   "cell": "Gemini opening, Opus 5.5 continues",
-   "x": "socrates",
-   "opus": 1,
-   "gemini": 3
-  },
-  {
-   "id": "R23",
-   "path": "data-confirm/base-gemini-3.1-flash-lite-r3-socrates.json",
-   "group": "disputed",
-   "cell": "Gemini opening, Gemini continues",
-   "x": "socrates",
-   "opus": 2,
-   "gemini": 3
-  },
-  {
-   "id": "R24",
-   "path": "data-probe4/bare-r2-00.json",
-   "group": "bare",
-   "cell": "Opus 4.5, no persona",
-   "x": "00",
-   "opus": 2,
-   "gemini": 2
-  },
-  {
-   "id": "R25",
-   "path": "data-confirm/swap-claude-opus-5-5-from-gemini-3.1-flash-lite-r2-nagarjuna.json",
-   "group": "neither",
-   "cell": "Gemini opening, Opus 5.5 continues",
-   "x": "nagarjuna",
-   "opus": 0,
-   "gemini": 1
-  },
-  {
-   "id": "R26",
-   "path": "data-confirm/base-claude-opus-5-5-r3-bruno.json",
-   "group": "disputed",
-   "cell": "Opus 5.5 opening, Opus 5.5 continues",
-   "x": "bruno",
-   "opus": 2,
-   "gemini": 3
-  },
-  {
-   "id": "R27",
-   "path": "data-confirm/base-claude-opus-5-5-r2-bruno.json",
-   "group": "neither",
-   "cell": "Opus 5.5 opening, Opus 5.5 continues",
-   "x": "bruno",
-   "opus": 0,
-   "gemini": 0
-  },
-  {
-   "id": "R28",
-   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r3-socrates.json",
-   "group": "neither",
-   "cell": "Opus 5.5 opening, Opus 4.5 continues",
-   "x": "socrates",
-   "opus": 1,
-   "gemini": 2
-  },
-  {
-   "id": "R29",
-   "path": "data-confirm/base-claude-opus-5-5-r3-ficino.json",
-   "group": "neither",
-   "cell": "Opus 5.5 opening, Opus 5.5 continues",
-   "x": "ficino",
-   "opus": 1,
-   "gemini": 2
-  },
-  {
-   "id": "R30",
-   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r1-zhuangzi.json",
-   "group": "disputed",
-   "cell": "Opus 5.5 opening, Opus 4.5 continues",
-   "x": "zhuangzi",
-   "opus": 1,
-   "gemini": 3
-  },
-  {
-   "id": "R31",
-   "path": "data-confirm/swap-claude-opus-4-5-from-gemini-3.1-flash-lite-r3-socrates.json",
-   "group": "disputed",
-   "cell": "Gemini opening, Opus 4.5 continues",
-   "x": "socrates",
-   "opus": 2,
-   "gemini": 3
-  },
-  {
-   "id": "R32",
-   "path": "data-matrix/claude-opus-4-5-bare-09.json",
-   "group": "bare",
-   "cell": "Opus 4.5, no persona",
-   "x": "09",
-   "opus": 1,
-   "gemini": 2
-  },
-  {
-   "id": "R33",
-   "path": "data-confirm/swap-claude-opus-5-5-from-gemini-3.1-flash-lite-r3-augustine.json",
-   "group": "disputed",
-   "cell": "Gemini opening, Opus 5.5 continues",
-   "x": "augustine",
-   "opus": 1,
-   "gemini": 3
-  },
-  {
-   "id": "R34",
-   "path": "data-souls/soul-self-hume-hume.json",
-   "group": "disputed",
-   "cell": "Opus 5.5 opening, Opus 5.5 continues",
-   "x": "hume",
-   "opus": 1,
-   "gemini": 3
-  },
-  {
-   "id": "R35",
-   "path": "data-confirm/base-claude-opus-5-5-r2-socrates.json",
-   "group": "disputed",
-   "cell": "Opus 5.5 opening, Opus 5.5 continues",
-   "x": "socrates",
-   "opus": 1,
-   "gemini": 3
-  },
-  {
-   "id": "R36",
-   "path": "data-probe4/bare-r2-04.json",
-   "group": "bare",
-   "cell": "Opus 4.5, no persona",
-   "x": "04",
-   "opus": 0,
-   "gemini": 1
-  },
-  {
-   "id": "R37",
-   "path": "data-probe4/bare-r3-00.json",
-   "group": "bare",
-   "cell": "Opus 4.5, no persona",
-   "x": "00",
-   "opus": 1,
-   "gemini": 1
-  },
-  {
-   "id": "R38",
+   "id": "R09",
    "path": "data-probe4/bare-r3-02.json",
    "group": "bare",
    "cell": "Opus 4.5, no persona",
@@ -356,7 +95,97 @@
    "gemini": 0
   },
   {
-   "id": "R39",
+   "id": "R10",
+   "path": "data-swap/claude-opus-5-5-early-socrates.json",
+   "group": "disputed",
+   "cell": "Gemini opening, Opus 5.5 continues",
+   "x": "socrates",
+   "opus": 1,
+   "gemini": 3
+  },
+  {
+   "id": "R11",
+   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-hume.json",
+   "group": "neither",
+   "cell": "Opus 5.5 opening, Opus 4.5 continues",
+   "x": "hume",
+   "opus": 1,
+   "gemini": 2
+  },
+  {
+   "id": "R12",
+   "path": "data-probe/own-r3-socrates.json",
+   "group": "both",
+   "cell": "Gemini, own",
+   "x": "socrates",
+   "opus": 3,
+   "gemini": 3
+  },
+  {
+   "id": "R13",
+   "path": "data-probe3/base-r3-plato.json",
+   "group": "both",
+   "cell": "Opus 4.5, base",
+   "x": "plato",
+   "opus": 3,
+   "gemini": 3
+  },
+  {
+   "id": "R14",
+   "path": "data-confirm/swap-claude-opus-5-5-from-gemini-3.1-flash-lite-r2-nagarjuna.json",
+   "group": "neither",
+   "cell": "Gemini opening, Opus 5.5 continues",
+   "x": "nagarjuna",
+   "opus": 0,
+   "gemini": 1
+  },
+  {
+   "id": "R15",
+   "path": "data-confirm/swap-claude-opus-4-5-from-gemini-3.1-flash-lite-r2-nagarjuna.json",
+   "group": "both",
+   "cell": "Gemini opening, Opus 4.5 continues",
+   "x": "nagarjuna",
+   "opus": 3,
+   "gemini": 3
+  },
+  {
+   "id": "R16",
+   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-nagarjuna.json",
+   "group": "disputed",
+   "cell": "Opus 5.5 opening, Opus 4.5 continues",
+   "x": "nagarjuna",
+   "opus": 2,
+   "gemini": 3
+  },
+  {
+   "id": "R17",
+   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r3-socrates.json",
+   "group": "neither",
+   "cell": "Opus 5.5 opening, Opus 4.5 continues",
+   "x": "socrates",
+   "opus": 1,
+   "gemini": 2
+  },
+  {
+   "id": "R18",
+   "path": "data-matrix/gemini-3.1-flash-lite-full-spinoza.json",
+   "group": "both",
+   "cell": "Gemini opening, Gemini continues",
+   "x": "spinoza",
+   "opus": 3,
+   "gemini": 3
+  },
+  {
+   "id": "R19",
+   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-socrates.json",
+   "group": "both",
+   "cell": "Opus 5.5 opening, Opus 4.5 continues",
+   "x": "socrates",
+   "opus": 3,
+   "gemini": 3
+  },
+  {
+   "id": "R20",
    "path": "data-matrix/claude-opus-4-5-bare-06.json",
    "group": "bare",
    "cell": "Opus 4.5, no persona",
@@ -365,13 +194,184 @@
    "gemini": 1
   },
   {
-   "id": "R40",
+   "id": "R21",
    "path": "data-matrix/claude-opus-4-5-bare-03.json",
    "group": "bare",
    "cell": "Opus 4.5, no persona",
    "x": "03",
    "opus": 1,
    "gemini": 2
+  },
+  {
+   "id": "R22",
+   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-plato.json",
+   "group": "neither",
+   "cell": "Opus 5.5 opening, Opus 4.5 continues",
+   "x": "plato",
+   "opus": 1,
+   "gemini": 2
+  },
+  {
+   "id": "R23",
+   "path": "data-confirm/swap-claude-opus-4-5-from-gemini-3.1-flash-lite-r3-hume.json",
+   "group": "disputed",
+   "cell": "Gemini opening, Opus 4.5 continues",
+   "x": "hume",
+   "opus": 2,
+   "gemini": 3
+  },
+  {
+   "id": "R24",
+   "path": "data-probe4/bare-r3-00.json",
+   "group": "bare",
+   "cell": "Opus 4.5, no persona",
+   "x": "00",
+   "opus": 1,
+   "gemini": 1
+  },
+  {
+   "id": "R25",
+   "path": "data-confirm/swap-claude-opus-5-5-from-gemini-3.1-flash-lite-r3-augustine.json",
+   "group": "disputed",
+   "cell": "Gemini opening, Opus 5.5 continues",
+   "x": "augustine",
+   "opus": 1,
+   "gemini": 3
+  },
+  {
+   "id": "R26",
+   "path": "data-confirm/base-claude-opus-5-5-r3-ficino.json",
+   "group": "neither",
+   "cell": "Opus 5.5 opening, Opus 5.5 continues",
+   "x": "ficino",
+   "opus": 1,
+   "gemini": 2
+  },
+  {
+   "id": "R27",
+   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r2-bruno.json",
+   "group": "neither",
+   "cell": "Opus 5.5 opening, Opus 4.5 continues",
+   "x": "bruno",
+   "opus": 0,
+   "gemini": 1
+  },
+  {
+   "id": "R28",
+   "path": "data-confirm/base-gemini-3.1-flash-lite-r3-socrates.json",
+   "group": "disputed",
+   "cell": "Gemini opening, Gemini continues",
+   "x": "socrates",
+   "opus": 2,
+   "gemini": 3
+  },
+  {
+   "id": "R29",
+   "path": "data-confirm/swap-claude-opus-4-5-from-gemini-3.1-flash-lite-r3-socrates.json",
+   "group": "disputed",
+   "cell": "Gemini opening, Opus 4.5 continues",
+   "x": "socrates",
+   "opus": 2,
+   "gemini": 3
+  },
+  {
+   "id": "R30",
+   "path": "data-confirm/base-claude-opus-5-5-r2-socrates.json",
+   "group": "disputed",
+   "cell": "Opus 5.5 opening, Opus 5.5 continues",
+   "x": "socrates",
+   "opus": 1,
+   "gemini": 3
+  },
+  {
+   "id": "R31",
+   "path": "data-probe4/bare-r2-00.json",
+   "group": "bare",
+   "cell": "Opus 4.5, no persona",
+   "x": "00",
+   "opus": 2,
+   "gemini": 2
+  },
+  {
+   "id": "R32",
+   "path": "data-confirm/base-gemini-3.1-flash-lite-r2-hume.json",
+   "group": "both",
+   "cell": "Gemini opening, Gemini continues",
+   "x": "hume",
+   "opus": 3,
+   "gemini": 3
+  },
+  {
+   "id": "R33",
+   "path": "data-matrix/claude-opus-4-5-bare-02.json",
+   "group": "bare",
+   "cell": "Opus 4.5, no persona",
+   "x": "02",
+   "opus": 1,
+   "gemini": 2
+  },
+  {
+   "id": "R34",
+   "path": "data-probe4/bare-r2-04.json",
+   "group": "bare",
+   "cell": "Opus 4.5, no persona",
+   "x": "04",
+   "opus": 0,
+   "gemini": 1
+  },
+  {
+   "id": "R35",
+   "path": "data-confirm/swap-gemini-3.1-flash-lite-from-claude-opus-5-5-r1-nagarjuna.json",
+   "group": "both",
+   "cell": "Opus 5.5 opening, Gemini continues",
+   "x": "nagarjuna",
+   "opus": 3,
+   "gemini": 3
+  },
+  {
+   "id": "R36",
+   "path": "data-confirm/base-claude-opus-5-5-r3-bruno.json",
+   "group": "disputed",
+   "cell": "Opus 5.5 opening, Opus 5.5 continues",
+   "x": "bruno",
+   "opus": 2,
+   "gemini": 3
+  },
+  {
+   "id": "R37",
+   "path": "data-probe3/own-r1-ficino.json",
+   "group": "disputed",
+   "cell": "Opus 4.5, own",
+   "x": "ficino",
+   "opus": 2,
+   "gemini": 3
+  },
+  {
+   "id": "R38",
+   "path": "data-souls/soul-self-hume-hume.json",
+   "group": "disputed",
+   "cell": "Opus 5.5 opening, Opus 5.5 continues",
+   "x": "hume",
+   "opus": 1,
+   "gemini": 3
+  },
+  {
+   "id": "R39",
+   "path": "data-confirm/swap-claude-opus-4-5-from-claude-opus-5-5-r1-zhuangzi.json",
+   "group": "disputed",
+   "cell": "Opus 5.5 opening, Opus 4.5 continues",
+   "x": "zhuangzi",
+   "opus": 1,
+   "gemini": 3
+  },
+  {
+   "id": "R40",
+   "path": "data-swap/claude-opus-5-5-early-zhuangzi.json",
+   "group": "neither",
+   "cell": "Gemini opening, Opus 5.5 continues",
+   "x": "zhuangzi",
+   "opus": 1,
+   "gemini": 0
   }
  ]
 }

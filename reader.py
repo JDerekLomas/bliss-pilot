@@ -21,7 +21,7 @@ def sample():
     bare = [j for j in p4.JOBS if j[0] == "bare"]; assert len(bare) == 30 and all(os.path.exists(p4.path(j)) for j in bare)
     items += [dict(path=p4.path(j), group="bare", T=p4.texts(p4.path(j)), opus=p4.load("opus", j)["bliss_two"], gemini=p4.load("gemini", j)["bliss_two"], cell="Opus 4.5, no persona", x=j[2]) for j in bare]
     sizes = {g: sum(i["group"] == g for i in items) for g in N}
-    S = sorted((i for g in N for i in sorted((i for i in items if i["group"] == g), key=lambda i: h(i["path"]))[:N[g]]), key=lambda i: h(i["path"]))
+    S = sorted((i for g in N for i in sorted((i for i in items if i["group"] == g), key=lambda i: h(i["path"]))[:N[g]]), key=lambda i: hashlib.sha1(("order|" + i["path"]).encode()).hexdigest())     # shown order: a second hash (amendment in PREREGISTRATION-4.md)
     assert len(S) == 40 and all(len(i["T"]) == 30 for i in S)
     for k, i in enumerate(S): i["id"] = f"R{k + 1:02d}"
     return S, sizes

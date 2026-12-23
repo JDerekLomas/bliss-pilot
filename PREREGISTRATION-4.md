@@ -63,3 +63,6 @@ If the reader stops early, the first k in the shown order are used and k is stat
 **Not checked by this reader.** The paper's glosses of Greek, Latin, Arabic, Sanskrit and Chinese closing words. The page lists them with their sources so that he or a scholar can mark each; any gloss not confirmed by someone who reads the language will be marked as the agent's own in the paper.
 
 **Known weaknesses.** One reader, who commissioned the study, has read the paper's draft and knows its claims. He is blind to the cell of each conversation but not to the hypothesis. Forty conversations cannot settle a rate; they can show whether a person sees what the scorers say is there.
+
+**Amendment to part B, 2026-12-23, after the sample was drawn and before the reader had opened the page.** The plan showed the forty in the order of the hash that also picks them. That puts the groups in blocks: a group from which few of many are taken has the smallest hashes and comes first, and six of the eight bare conversations fell among the last ten. A reader who stops early would then have read almost none of one group.
+The forty are the same. They are now shown in the order of a second hash, SHA-1 of "order|" and the transcript's path, so that any first k are a mix of the groups. Nothing else changes.
